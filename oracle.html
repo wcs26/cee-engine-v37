@@ -21063,10 +21063,27 @@ window.V2 = {
       if (p2 >= '86' && p2 <= '88') return 'sante';
       // Arts/sport/loisirs (90-93)
       if (p2 >= '90' && p2 <= '93') return 'sport_loisirs';
+      // V45.4 — Couverture NAF étendue (fix: questions absentes pour activités hors mapping)
+      // Eau/énergie/déchets (35-39)
+      if (p2 >= '35' && p2 <= '39') return 'industrie';
+      // Construction (41-43)
+      if (p2 >= '41' && p2 <= '43') return 'industrie';
+      // Admin/support/services (77-82)
+      if (p2 >= '77' && p2 <= '82') return 'bureaux';
+      // Admin publique (84)
+      if (p2 === '84') return 'bureaux';
+      // Services personnels/associatifs (94-96)
+      if (p2 >= '94' && p2 <= '96') return 'commerce';
+      // Activités extra-territoriales (97-99)
+      if (p2 >= '97' && p2 <= '99') return 'bureaux';
       return null;
     }
     var autoMicro = nafCode ? _autoMicroFromNAF(nafPrefix2, nafPrefix5) : null;
-    var currentMicro = current.micro_activity || autoMicro || (actSec === 'AGRI' ? 'agri_culture' : null) || actSec || 'autres';
+    // V45.4 — Mapping robuste activitySector → clé microQuestions (fix: questions absentes hors serres)
+    // Le diagnostic V1 met actSec='administration'/'sport'/'culture'/'social' qui n'ont pas de clé microQuestions
+    var _actSecToMicro = {'administration':'bureaux','sport':'sport_loisirs','culture':'sport_loisirs','social':'sante','BAT':'bureaux','IND':'industrie','AGRI':'agri_culture','RES':'autres','TRA':'logistique'};
+    var mappedActSec = actSec ? (_actSecToMicro[actSec] || (microQuestions[actSec] ? actSec : null)) : null;
+    var currentMicro = current.micro_activity || autoMicro || mappedActSec || 'autres';
     html += '<div class="v2-card" style="background:linear-gradient(180deg,rgba(125,217,131,.12),rgba(125,217,131,.02));border-color:rgba(125,217,131,.40);">';
     html += '<div class="v2-card-title" style="color:#7dd983;">🎯 Sous-activité du client (génère questions ciblées)</div>';
     html += '<div style="font-size:12px;color:rgba(245,245,247,.7);margin-bottom:10px;">Précise la vraie activité au-delà du NAF général. Débloque ~10 questions spécifiques (couverts/jour, chambres, kW air comprimé, tank lait, hauteur entrepôt...).</div>';
@@ -21206,6 +21223,15 @@ window.V2 = {
         {field:'tribunes_eclairage', label:'Tribunes / éclairage compétition', type:'select', options:['oui','non'], default:'non', impact:'LED projecteurs sportifs = -60% conso éclairage'},
         {field:'salle_remise_en_forme', label:'Salle remise en forme / fitness', type:'select', options:['oui','non'], default:'non', impact:'Ventilation à la demande + récup chaleur appareils cardio'},
         {field:'couverture_piscine_nuit', label:'Couverture isothermique piscine la nuit', type:'select', options:['oui','non'], default:'non', impact:'BAR-TH-167 couverture piscine = -50% pertes thermiques'},
+      ],
+      // V45.4 — Questions universelles pour activités non classifiées (fix: 'autres' = 0 question avant ce fix)
+      autres: [
+        {field:'gtb_present', label:'GTB/GTC régulation centralisée', type:'select', options:['oui','non','ne_sais_pas'], default:'non', impact:'BAT-TH-116 GTB = 15-25% éco chauffage/clim'},
+        {field:'eclairage_type', label:'Type éclairage principal', type:'select', options:['halogenes','tubes_fluo','led_partiel','led_complet'], default:'tubes_fluo', impact:'BAT-EQ-127/IND-BA-116 LED = 130-180 cumac/W'},
+        {field:'ecs_type', label:'Production eau chaude sanitaire', type:'select', options:['ballon_electrique','chaudiere_gaz','solaire','thermodynamique'], default:'chaudiere_gaz', impact:'CET BAR-TH-148 = -70% conso ECS'},
+        {field:'isolation_toiture', label:'Isolation toiture/combles déjà faite', type:'select', options:['oui','non','partiel'], default:'non', impact:'BAT-EN-101/102 isolation = 1er poste économie énergie'},
+        {field:'fenetre_type', label:'Type vitrage actuel', type:'select', options:['simple','double_ancien','double_recent','triple'], default:'double_ancien', impact:'BAT-EN-104 fenêtres performantes = confort + -15% chauffage'},
+        {field:'clim_present', label:'Climatisation installée', type:'select', options:['splits','centralisee','non'], default:'non', impact:'PAC réversible BAT-TH-127/143 = chauffage + clim en 1'},
       ],
     };
 
