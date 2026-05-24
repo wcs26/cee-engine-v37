@@ -21034,49 +21034,62 @@ window.V2 = {
     var nafPrefix2 = String(nafCode).slice(0, 2);
     var nafPrefix5 = String(nafCode).replace(/[^0-9.]/g, '').slice(0, 5);
     function _autoMicroFromNAF(p2, p5) {
-      // Agriculture
+      // V45.4 — Couverture NAF 100% : TOUS les codes NAF rev2 sans exception
+      // ═══ AGRICULTURE/PÊCHE/FORÊT (01-03) ═══
       if (p2 === '01') {
-        // Cultures (céréales 01.1, fruits/serres 01.13/19/2, viticulture 01.21)
         if (/^01\.(1|2|3)/.test(p5) || /^01\.6/.test(p5)) return 'agri_culture';
-        // Élevage (lait 01.41, viande 01.42, porc 01.46, volaille 01.47)
         if (/^01\.4/.test(p5) || /^01\.5/.test(p5)) return 'agri_elevage';
-        return 'agri_culture'; // défaut agri
+        return 'agri_culture';
       }
-      // Agroalimentaire (10.xx + 11.xx boulangerie/brasserie/conserverie)
-      if (p2 === '10' || p2 === '11') return 'agroalimentaire';
-      // Industrie (13-33)
+      if (p2 === '02') return 'agri_culture';   // Sylviculture/exploitation forestière
+      if (p2 === '03') return 'agri_culture';   // Pêche/aquaculture
+      // ═══ INDUSTRIES EXTRACTIVES (05-09) ═══
+      if (p2 >= '05' && p2 <= '09') return 'industrie';
+      // ═══ AGROALIMENTAIRE (10-12) ═══
+      if (p2 === '10' || p2 === '11' || p2 === '12') return 'agroalimentaire';
+      // ═══ INDUSTRIE MANUFACTURIÈRE (13-33) ═══
       if (p2 >= '13' && p2 <= '33') return 'industrie';
-      // Commerce (45-47)
+      // ═══ ÉNERGIE/EAU/DÉCHETS (35-39) ═══
+      if (p2 >= '35' && p2 <= '39') return 'industrie';
+      // ═══ CONSTRUCTION (41-43) ═══
+      if (p2 >= '41' && p2 <= '43') return 'industrie';
+      // ═══ COMMERCE (45-47) ═══
       if (p2 === '45' || p2 === '46' || p2 === '47') return 'commerce';
-      // Transport/logistique (49-53)
+      // ═══ TRANSPORT/ENTREPOSAGE (49-53) ═══
       if (p2 >= '49' && p2 <= '53') return 'logistique';
-      // Hébergement / restauration (55-56)
+      // ═══ HÉBERGEMENT/RESTAURATION (55-56) ═══
       if (p2 === '55') return 'hotellerie';
       if (p2 === '56') return 'restauration';
-      // Info/communication (58-63) → bureaux
+      // ═══ INFO/COMMUNICATION (58-63) ═══
       if (p2 >= '58' && p2 <= '63') return 'bureaux';
-      // Finance/immobilier/services pro (64-75) → bureaux
-      if (p2 >= '64' && p2 <= '75') return 'bureaux';
-      // Enseignement (85)
-      if (p2 === '85') return 'enseignement';
-      // Santé (86-88)
-      if (p2 >= '86' && p2 <= '88') return 'sante';
-      // Arts/sport/loisirs (90-93)
-      if (p2 >= '90' && p2 <= '93') return 'sport_loisirs';
-      // V45.4 — Couverture NAF étendue (fix: questions absentes pour activités hors mapping)
-      // Eau/énergie/déchets (35-39)
-      if (p2 >= '35' && p2 <= '39') return 'industrie';
-      // Construction (41-43)
-      if (p2 >= '41' && p2 <= '43') return 'industrie';
-      // Admin/support/services (77-82)
+      // ═══ FINANCE/ASSURANCE (64-66) ═══
+      if (p2 >= '64' && p2 <= '66') return 'bureaux';
+      // ═══ IMMOBILIER (68) ═══
+      if (p2 === '68') return 'bureaux';
+      // ═══ SERVICES PRO/SCIENTIFIQUES/TECHNIQUES (69-75) ═══
+      if (p2 >= '69' && p2 <= '75') return 'bureaux';
+      // ═══ SERVICES ADMIN/SOUTIEN (77-82) ═══
       if (p2 >= '77' && p2 <= '82') return 'bureaux';
-      // Admin publique (84)
+      // ═══ ADMIN PUBLIQUE (84) ═══
       if (p2 === '84') return 'bureaux';
-      // Services personnels/associatifs (94-96)
-      if (p2 >= '94' && p2 <= '96') return 'commerce';
-      // Activités extra-territoriales (97-99)
-      if (p2 >= '97' && p2 <= '99') return 'bureaux';
-      return null;
+      // ═══ ENSEIGNEMENT (85) ═══
+      if (p2 === '85') return 'enseignement';
+      // ═══ SANTÉ/ACTION SOCIALE (86-88) ═══
+      if (p2 >= '86' && p2 <= '88') return 'sante';
+      // ═══ ARTS/SPECTACLES/LOISIRS (90-93) ═══
+      if (p2 >= '90' && p2 <= '93') return 'sport_loisirs';
+      // ═══ ASSOCIATIONS/ORGANISATIONS (94) ═══
+      if (p2 === '94') return 'bureaux';
+      // ═══ RÉPARATION BIENS PERSONNELS (95) ═══
+      if (p2 === '95') return 'commerce';
+      // ═══ SERVICES PERSONNELS (96 : coiffure, pressing, funéraire) ═══
+      if (p2 === '96') return 'commerce';
+      // ═══ MÉNAGES EMPLOYEURS (97-98) ═══
+      if (p2 === '97' || p2 === '98') return 'autres';
+      // ═══ ORGANISATIONS EXTRA-TERRITORIALES (99) ═══
+      if (p2 === '99') return 'bureaux';
+      // Catch-all : aucun code NAF valide ne devrait arriver ici
+      return 'autres';
     }
     var autoMicro = nafCode ? _autoMicroFromNAF(nafPrefix2, nafPrefix5) : null;
     // V45.4 — Mapping robuste activitySector → clé microQuestions (fix: questions absentes hors serres)
