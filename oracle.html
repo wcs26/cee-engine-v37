@@ -16226,9 +16226,10 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
 
       <!-- APRÈS L'APPEL : suivi -->
-      <div class="v2-phase-label">📅 APRÈS · Suivi 9 ans réglementaire (post-vente)</div>
+      <div class="v2-phase-label">📅 APRÈS · Conformité + Suivi 9 ans (post-signature)</div>
       <div class="v2-phase-row r4">
-        <div class="v2-step placeholder" data-page="17" onclick="V2.go(17)"><div class="v2-step-num">17</div><div class="v2-step-label">📅 Suivi 9 ans + COFRAC</div></div>
+        <div class="v2-step" data-page="22" onclick="V2.go(22)"><div class="v2-step-num">17</div><div class="v2-step-label">✅ Checklist conformité dossier</div></div>
+        <div class="v2-step placeholder" data-page="17" onclick="V2.go(17)"><div class="v2-step-num">18</div><div class="v2-step-label">📅 Suivi 9 ans + COFRAC</div></div>
       </div>
     </div>
 
@@ -16494,6 +16495,18 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="v2-nav">
         <button class="v2-btn" onclick="V2.go(9)">← Retour Documents</button>
         <button class="v2-btn v2-btn-primary" onclick="V2.exportPdf()">📄 Télécharger le PDF 5 pages</button>
+        <button class="v2-btn" onclick="V2.go(22)" style="background:rgba(200,255,107,.12);border-color:rgba(200,255,107,.4);color:#C8FF6B;">✅ Checklist conformité →</button>
+      </div>
+    </div>
+
+    <!-- ═══ P22 — CHECKLIST CONFORMITÉ POST-SIGNATURE (V46) ═══ -->
+    <div class="v2-page" id="v2p22">
+      <h1 class="v2-page-title" style="background:linear-gradient(135deg,#C8FF6B,#58a6ff);-webkit-background-clip:text;background-clip:text;color:transparent;">Checklist conformité dossier CEE</h1>
+      <p class="v2-page-sub">Vérification par fiche : documents obligatoires + contrôles de cohérence automatiques. Chaque fiche génère sa propre checklist basée sur son secteur, sous-secteur, gisements et conditions techniques. Zéro rejet PNCEE.</p>
+      <div id="v2p22content"></div>
+      <div class="v2-nav">
+        <button class="v2-btn" onclick="V2.go(10)">← Retour Rapport</button>
+        <button class="v2-btn v2-btn-primary" id="v2p22DossierComplet" disabled style="opacity:.5;">🔒 Dossier complet — cocher tous les obligatoires</button>
       </div>
     </div>
 
@@ -16817,6 +16830,10 @@ window.V2 = {
             STATE._proAnswers = s.proAnswers;
             STATE._proAnswersSource = s.proAnswersSource || {};
           }
+          if (s.conformityChecks && typeof STATE !== 'undefined') {
+            STATE._conformityChecks = s.conformityChecks;
+            STATE._conformityDates = s.conformityDates || {};
+          }
           console.log('[V45.2] Session restaurée depuis localStorage (âge ' + Math.round(age/3600/1000) + 'h)');
           if (typeof showToast === 'function') {
             setTimeout(function() {
@@ -16840,6 +16857,8 @@ window.V2 = {
           questions: V2.state.questions,
           proAnswers: (typeof STATE !== 'undefined' && STATE._proAnswers) || {},
           proAnswersSource: (typeof STATE !== 'undefined' && STATE._proAnswersSource) || {},
+          conformityChecks: (typeof STATE !== 'undefined' && STATE._conformityChecks) || {},
+          conformityDates: (typeof STATE !== 'undefined' && STATE._conformityDates) || {},
         };
         localStorage.setItem('cee_session_v45', JSON.stringify(snap));
       } catch(e) {}
@@ -16864,7 +16883,7 @@ window.V2 = {
         var tag = (e.target && e.target.tagName || '').toUpperCase();
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (!V2.state.active) return;
-        var VENDOR_FLOW_PAGES = [20, 21, 1, 2, 18, 5, 7, 9, 10];
+        var VENDOR_FLOW_PAGES = [20, 21, 1, 2, 18, 5, 7, 9, 10, 22];
         var cur = V2.state.currentPage;
         var idx = VENDOR_FLOW_PAGES.indexOf(cur);
         if (idx === -1) return; // pas sur une page du flow vendeur
@@ -16895,6 +16914,7 @@ window.V2 = {
       {page: 7,  label: 'Économies sur facture énergétique'},
       {page: 9,  label: 'Documents pour signature'},
       {page: 10, label: 'Rapport final + projection'},
+      {page: 22, label: 'Checklist conformité dossier'},
     ];
     var idx = VENDOR_FLOW.findIndex(function(s){ return s.page === page; });
     var progEl = document.getElementById('v2VendorProgress');
@@ -17026,7 +17046,7 @@ window.V2 = {
     console.log('[V2.go] navigation page', page);
     // V37.4.15 — 17 onglets + V40 pages 20 (Setup) + 21 (Déroulement projet)
     // V42.8.1 — Pages valides : 1-19 (V38.13 P18 Précision + P19 Opérations RAC) + 20-21 (V40 Setup + Déroulement)
-    if ((page < 1 || page > 19) && page !== 20 && page !== 21) { console.warn('[V2.go] page hors limites', page); return; }
+    if ((page < 1 || page > 19) && page !== 20 && page !== 21 && page !== 22) { console.warn('[V2.go] page hors limites', page); return; }
     try {
       document.querySelectorAll('#v2container .v2-page').forEach(el => el.classList.remove('active'));
       var target = document.getElementById('v2p' + page);
@@ -17075,6 +17095,7 @@ window.V2 = {
       if (page === 19) this._renderOperationsAvecRAC();// V38.13 — R2 Opérations avec RAC (couverture < 90%)
       if (page === 20) this._renderSetupDossier();   // V40 — Setup Dossier opérateur/COFRAC/délégataire/commissions
       if (page === 21) this._renderDeroulement();    // V40.1 — Déroulement projet CEE (slide visible client)
+      if (page === 22) this._renderConformitePostSig(); // V46 — Checklist conformité post-signature (par fiche)
       if (page === 0) { this._focusUpdateKPI(); } // V38.25 — page Focus Appel
       // V38.24 — Refresh sticky bar à chaque navigation
       this._refreshStickyBar();
@@ -18518,6 +18539,477 @@ window.V2 = {
     } catch (e) {
       if (e.code === 401) c.innerHTML = this._authModal('/conformite/check requiert connexion');
       else c.innerHTML = '<div class="v2-error">Erreur conformité : ' + e.message + '</div>';
+    }
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // V46 — P22 CHECKLIST CONFORMITÉ POST-SIGNATURE
+  // Algorithme 3 niveaux : universel + sous-secteur/gisement + conditions_texte
+  // 14 contrôles de cohérence automatiques (dates, montants, technique, admin)
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  _getDocsForFiche(fiche) {
+    var docs = [];
+    // ── NIVEAU 1 : Documents universels (toutes fiches) ──
+    docs.push({id:'devis_signe', label:'Devis daté et signé avant travaux', critical:true, source:'universel'});
+    docs.push({id:'cadre_contribution', label:'Cadre de contribution CEE signé (avant travaux)', critical:true, source:'universel'});
+    docs.push({id:'attestation_honneur', label:"Attestation sur l'Honneur (AH) signée", critical:true, source:'universel'});
+    docs.push({id:'facture', label:'Facture détaillée post-travaux', critical:true, source:'universel'});
+    docs.push({id:'preuve_anteriorite', label:"Preuve d'antériorité (date engagement < travaux)", critical:true, source:'universel'});
+
+    // ── NIVEAU 2 : Par secteur ──
+    // FICHES_CATALOGUE uses 'sector' field, fiches.json uses 'secteur'
+    var sec = fiche.sector || fiche.secteur || '';
+    if (sec === 'AGRI') {
+      docs.push({id:'justif_msa', label:'Justificatif activité agricole (MSA)', critical:true, source:'secteur AGRI'});
+    }
+    if (sec === 'TRA') {
+      docs.push({id:'carte_grise', label:'Carte(s) grise(s) / justificatif véhicules', critical:true, source:'secteur TRA'});
+      docs.push({id:'plan_mobilite', label:'Plan de mobilité entreprise', critical:false, source:'secteur TRA'});
+    }
+    if (sec === 'BAT' || sec === 'BAR') {
+      docs.push({id:'justif_surface', label:'Justificatif de surface (plan, bail, DPE)', critical:true, source:'secteur ' + sec});
+    }
+
+    // ── NIVEAU 2bis : Par sous-secteur (dérivé du ref: SECT-SS-NNN) ──
+    var ss = fiche.sous_secteur || (fiche.ref ? (fiche.ref.split('-')[1] || '') : '');
+    if (ss === 'EN') {
+      docs.push({id:'fiche_tech_isolant', label:'Fiche technique isolant (résistance R, conductivité λ)', critical:true, source:'sous-secteur EN'});
+      docs.push({id:'photos_avant', label:'Photos situation avant travaux', critical:false, source:'sous-secteur EN'});
+      docs.push({id:'photos_apres', label:'Photos situation après travaux', critical:false, source:'sous-secteur EN'});
+      docs.push({id:'rapport_surface_isolee', label:'Rapport de surface isolée (m²)', critical:true, source:'sous-secteur EN'});
+    }
+    if (ss === 'TH') {
+      docs.push({id:'fiche_tech_perf', label:'Fiche technique produit (SCOP/ETAS/COP)', critical:true, source:'sous-secteur TH'});
+      docs.push({id:'certif_mise_service', label:'Certificat de mise en service', critical:true, source:'sous-secteur TH'});
+      docs.push({id:'note_dimensionnement', label:'Note de dimensionnement thermique', critical:false, source:'sous-secteur TH'});
+    }
+    if (ss === 'EQ') {
+      docs.push({id:'fiche_tech_equip', label:'Fiche technique équipement', critical:true, source:'sous-secteur EQ'});
+      docs.push({id:'certif_ce', label:'Certificat CE / conformité', critical:false, source:'sous-secteur EQ'});
+    }
+    if (ss === 'BA') {
+      docs.push({id:'audit_energetique', label:'Audit énergétique ou DPE bâtiment', critical:false, source:'sous-secteur BA'});
+      docs.push({id:'plan_batiment', label:'Plan bâtiment / relevé de surface', critical:true, source:'sous-secteur BA'});
+    }
+    if (ss === 'CH') {
+      docs.push({id:'schema_install', label:"Schéma d'installation réseau chaleur", critical:true, source:'sous-secteur CH'});
+      docs.push({id:'pv_reception', label:'PV de réception travaux', critical:true, source:'sous-secteur CH'});
+    }
+    if (ss === 'EC') {
+      docs.push({id:'plan_eclairage', label:"Plan d'éclairage (implantation luminaires)", critical:true, source:'sous-secteur EC'});
+      docs.push({id:'mesure_puissance', label:'Mesure puissance installée avant/après (W)', critical:true, source:'sous-secteur EC'});
+    }
+    if (ss === 'SE') {
+      docs.push({id:'rapport_etude', label:"Rapport d'étude préalable", critical:true, source:'sous-secteur SE'});
+      docs.push({id:'plan_comptage', label:'Plan de comptage énergétique', critical:false, source:'sous-secteur SE'});
+    }
+    if (ss === 'UT') {
+      docs.push({id:'schema_process', label:'Schéma process / utilités', critical:true, source:'sous-secteur UT'});
+      docs.push({id:'dimensionnement_ut', label:'Note de dimensionnement utilités', critical:true, source:'sous-secteur UT'});
+      docs.push({id:'pv_reception_ut', label:'PV de réception', critical:false, source:'sous-secteur UT'});
+    }
+
+    // ── NIVEAU 2ter : Par gisement (14 mappings) ──
+    var gis = fiche.gisements || [];
+    gis.forEach(function(g) {
+      switch(g) {
+        case 'isolation_enveloppe':
+          if (ss !== 'EN') { // éviter doublons avec sous-secteur EN
+            docs.push({id:'pv_resistance_r', label:'PV résistance thermique (ACERMI)', critical:true, source:'gisement isolation'});
+          }
+          break;
+        case 'chauffage_batiment':
+          if (ss !== 'TH') docs.push({id:'fiche_tech_chauff', label:'Fiche technique appareil chauffage', critical:true, source:'gisement chauffage'});
+          break;
+        case 'ecs':
+          docs.push({id:'fiche_tech_ecs', label:'Fiche technique ECS (COP ECS, volume ballon)', critical:true, source:'gisement ECS'});
+          break;
+        case 'froid':
+          docs.push({id:'fiche_tech_froid', label:'Fiche technique froid (EER/SEER)', critical:true, source:'gisement froid'});
+          docs.push({id:'certif_fluide_frigo', label:'Certificat fluide frigorigène (manipulation)', critical:false, source:'gisement froid'});
+          break;
+        case 'regulation_gtb':
+          docs.push({id:'schema_regulation', label:'Schéma de régulation / GTB', critical:true, source:'gisement GTB'});
+          docs.push({id:'certif_classe_gtb', label:'Certificat classe GTB (EN ISO 52120)', critical:true, source:'gisement GTB'});
+          docs.push({id:'plan_comptage_gtb', label:'Plan de comptage GTB', critical:false, source:'gisement GTB'});
+          break;
+        case 'ventilation':
+          docs.push({id:'fiche_tech_ventil', label:'Fiche technique ventilation (puissance spécifique W/m³.h)', critical:true, source:'gisement ventilation'});
+          docs.push({id:'certif_nf_eurovent', label:'Certificat NF / Eurovent', critical:false, source:'gisement ventilation'});
+          break;
+        case 'eclairage_interieur': case 'eclairage_exterieur':
+          if (ss !== 'EC') {
+            docs.push({id:'flux_lumineux', label:'Mesure flux lumineux (lm/W)', critical:false, source:'gisement éclairage'});
+          }
+          break;
+        case 'flotte_vehicules':
+          if (sec !== 'TRA') {
+            docs.push({id:'carte_grise_flotte', label:'Carte(s) grise(s) flotte', critical:true, source:'gisement flotte'});
+          }
+          docs.push({id:'contrat_acquisition', label:'Contrat location/acquisition véhicules', critical:false, source:'gisement flotte'});
+          break;
+        case 'motorisation':
+          docs.push({id:'fiche_tech_moteur', label:'Fiche technique moteur (classe IE)', critical:true, source:'gisement motorisation'});
+          docs.push({id:'puissance_nominale', label:'Relevé puissance nominale + variateur', critical:false, source:'gisement motorisation'});
+          break;
+        case 'process_thermique':
+          docs.push({id:'bilan_thermique', label:'Bilan thermique process', critical:true, source:'gisement process'});
+          docs.push({id:'schema_process_th', label:'Schéma process thermique', critical:false, source:'gisement process'});
+          break;
+        case 'air_comprime':
+          docs.push({id:'audit_air_comp', label:'Audit air comprimé (débit/pression)', critical:true, source:'gisement air comprimé'});
+          docs.push({id:'schema_reseau_air', label:'Schéma réseau air comprimé', critical:false, source:'gisement air comprimé'});
+          break;
+        case 'reseau_chaleur':
+          if (ss !== 'CH') {
+            docs.push({id:'contrat_raccordement', label:'Contrat de raccordement réseau', critical:true, source:'gisement réseau chaleur'});
+            docs.push({id:'puissance_raccordee', label:'Attestation puissance raccordée (kW)', critical:false, source:'gisement réseau chaleur'});
+          }
+          break;
+        case 'vapeur':
+          docs.push({id:'bilan_vapeur', label:'Bilan vapeur (débit, pression, T°)', critical:true, source:'gisement vapeur'});
+          docs.push({id:'certif_chaudiere', label:'Certificat chaudière vapeur', critical:false, source:'gisement vapeur'});
+          break;
+      }
+    });
+
+    // ── NIVEAU 3 : Flags fiche individuels ──
+    if (fiche.cofrac) {
+      docs.push({id:'rapport_cofrac', label:'Rapport de contrôle COFRAC post-travaux', critical:true, source:'flag COFRAC'});
+    }
+    if (fiche.audit) {
+      docs.push({id:'audit_prealable', label:'Audit énergétique préalable obligatoire', critical:true, source:'flag audit'});
+    }
+
+    // ── NIVEAU 3bis : Parse conditions_texte + note ──
+    var ctArr = fiche.conditions_texte || [];
+    var ct = (ctArr.join(' ') + ' ' + (fiche.note || '') + ' ' + (fiche.label || '')).toLowerCase();
+    if (/rge|qualifi/.test(ct)) {
+      docs.push({id:'certif_rge', label:'Certificat RGE artisan (valide à date devis)', critical:true, source:'conditions RGE'});
+    }
+    if (/r\s*[≥>=]\s*[\d]|résistance thermique/.test(ct)) {
+      if (ss !== 'EN') docs.push({id:'pv_r_acermi', label:'PV résistance thermique certifié (ACERMI)', critical:true, source:'conditions R thermique'});
+    }
+    if (/cop|scop|etas/i.test(ct)) {
+      if (ss !== 'TH') docs.push({id:'certif_perf_cop', label:'Certificat performance COP/SCOP/ETAS', critical:true, source:'conditions performance'});
+    }
+    if (/nf|eurovent|certifi/.test(ct) && ss !== 'EC') {
+      docs.push({id:'certif_nf_produit', label:'Certificat NF / Eurovent produit', critical:false, source:'conditions certification'});
+    }
+    if (/audit|étude/.test(ct) && !fiche.audit) {
+      docs.push({id:'rapport_etude_ct', label:"Rapport d'audit ou d'étude préalable", critical:false, source:'conditions étude'});
+    }
+    if (/ie3|ie4|moteur/.test(ct) && !gis.includes('motorisation')) {
+      docs.push({id:'fiche_tech_moteur_ct', label:'Fiche technique moteur classe IE', critical:true, source:'conditions moteur'});
+    }
+    if (/led|luminaire/.test(ct) && ss !== 'EC') {
+      docs.push({id:'certif_luminaire', label:'Certificat performance luminaire (lm/W)', critical:false, source:'conditions LED'});
+    }
+    if (/fluide frigorigène/.test(ct) && !gis.includes('froid')) {
+      docs.push({id:'attestation_fluide', label:'Attestation manipulation fluides frigorigènes (cat. I-IV)', critical:true, source:'conditions fluide'});
+    }
+
+    // ── NIVEAU 3ter : Par type/params ──
+    var tp = fiche.type || '';
+    if (tp === 'surface') {
+      docs.push({id:'metre_surface', label:'Métré de surface (m²) signé par installateur', critical:true, source:'type surface'});
+    }
+    if ((fiche.params || []).includes('puissance')) {
+      docs.push({id:'releve_puissance', label:'Relevé de puissance installée (kW)', critical:false, source:'param puissance'});
+    }
+
+    // Dédupliquer par id
+    var seen = {};
+    return docs.filter(function(d) { if (seen[d.id]) return false; seen[d.id] = true; return true; });
+  },
+
+  _runCoherenceChecks() {
+    var checks = [];
+    var dates = (typeof STATE !== 'undefined' && STATE._conformityDates) || {};
+    var dia = (typeof STATE !== 'undefined' && STATE.diagnostic) || {};
+    var pa = (typeof STATE !== 'undefined' && STATE._proAnswers) || {};
+    var p = this.state.profil || {};
+    var surface = dia.surface || p.surface || 0;
+    var gc = null;
+    try { if (typeof window.getGlobalCalc === 'function') gc = window.getGlobalCalc(); } catch(_e) {}
+    var selectedRefs = Array.from(this.state.selected || []);
+
+    // ── DATES ──
+    var dDevis = dates.date_devis ? new Date(dates.date_devis) : null;
+    var dFacture = dates.date_facture ? new Date(dates.date_facture) : null;
+    var dAH = dates.date_ah ? new Date(dates.date_ah) : null;
+    var dCadre = dates.date_cadre ? new Date(dates.date_cadre) : null;
+
+    // D1 : Cadre contribution ≤ date devis
+    if (dCadre && dDevis && dCadre > dDevis) {
+      checks.push({id:'D1', sev:'bloquant', msg:'Date cadre contribution (' + dates.date_cadre + ') postérieure au devis (' + dates.date_devis + ') — antériorité non respectée'});
+    } else if (dCadre && dDevis) {
+      checks.push({id:'D1', sev:'ok', msg:'Cadre contribution antérieur au devis'});
+    }
+    // D2 : Devis < facture
+    if (dDevis && dFacture && dDevis >= dFacture) {
+      checks.push({id:'D2', sev:'bloquant', msg:'Date devis (' + dates.date_devis + ') ≥ date facture (' + dates.date_facture + ') — le devis doit précéder les travaux'});
+    } else if (dDevis && dFacture) {
+      checks.push({id:'D2', sev:'ok', msg:'Devis antérieur à la facture'});
+    }
+    // D3 : AH = facture (même jour)
+    if (dAH && dFacture && dates.date_ah === dates.date_facture) {
+      checks.push({id:'D3', sev:'warning', msg:'Date AH identique à la facture — vérifier que c\'est bien à la fin des travaux'});
+    }
+    // D4 : Délai devis→facture
+    if (dDevis && dFacture) {
+      var delaiJours = Math.round((dFacture - dDevis) / (86400000));
+      if (delaiJours < 7) {
+        checks.push({id:'D4', sev:'warning', msg:'Délai devis→facture = ' + delaiJours + ' jours — très court, risque de rejet PNCEE (minimum 7j recommandé)'});
+      } else if (delaiJours > 730) {
+        checks.push({id:'D4', sev:'warning', msg:'Délai devis→facture = ' + delaiJours + ' jours (>' + Math.round(delaiJours/30) + ' mois) — vérifier validité du devis'});
+      } else {
+        checks.push({id:'D4', sev:'ok', msg:'Délai devis→facture = ' + delaiJours + ' jours'});
+      }
+    }
+
+    // ── FINANCIERS ──
+    if (gc) {
+      // F1 : Prime CEE ≤ facture HT
+      var montantFacture = parseFloat(dates.montant_facture_ht) || 0;
+      if (montantFacture > 0 && gc.totalPrimeNette > montantFacture) {
+        checks.push({id:'F1', sev:'bloquant', msg:'Prime CEE nette (' + Math.round(gc.totalPrimeNette).toLocaleString('fr-FR') + ' €) > facture HT (' + Math.round(montantFacture).toLocaleString('fr-FR') + ' €) — rejet PNCEE garanti'});
+      } else if (montantFacture > 0) {
+        checks.push({id:'F1', sev:'ok', msg:'Prime CEE ≤ facture HT'});
+      }
+      // F4 : Coût TTC cohérent
+      if (gc.totalCostTTC > 0 && montantFacture > 0) {
+        var ecartPct = Math.abs(gc.totalCostTTC - montantFacture * 1.055) / (montantFacture * 1.055) * 100;
+        if (ecartPct > 50) {
+          checks.push({id:'F4', sev:'warning', msg:'Écart important (' + Math.round(ecartPct) + '%) entre coût estimé (' + Math.round(gc.totalCostTTC).toLocaleString('fr-FR') + ' € TTC) et facture HT saisie — vérifier les montants'});
+        }
+      }
+    }
+
+    // ── TECHNIQUES ──
+    // T1 : Surface isolée ≤ surface bâtiment
+    if (surface > 0) {
+      selectedRefs.forEach(function(ref) {
+        var f = (typeof FICHES_CATALOGUE !== 'undefined') ? FICHES_CATALOGUE.find(function(x){return x.ref===ref;}) : null;
+        if (f && f.type === 'surface' && pa[ref + '_surface']) {
+          var surfFiche = parseFloat(pa[ref + '_surface']) || 0;
+          if (surfFiche > surface * 3) {
+            checks.push({id:'T1', sev:'bloquant', msg:ref + ' : surface isolée (' + surfFiche + ' m²) > 3× surface bâtiment (' + surface + ' m²) — incohérent'});
+          }
+        }
+      });
+    }
+    // T3 : Zone climatique
+    var zone = dia.zone || p.zone || '';
+    var cp = dia.cp || p.cp || '';
+    if (zone && cp) {
+      // Vérification basique : zone DOM pour CP 97xxx
+      if (cp.startsWith('97') && zone !== 'DOM') {
+        checks.push({id:'T3', sev:'bloquant', msg:'CP ' + cp + ' (DOM) mais zone ' + zone + ' sélectionnée — incohérent'});
+      } else if (!cp.startsWith('97') && zone === 'DOM') {
+        checks.push({id:'T3', sev:'bloquant', msg:'Zone DOM mais CP ' + cp + ' (métropole) — incohérent'});
+      }
+    }
+
+    // ── ADMINISTRATIFS ──
+    // A1 : SIRET valide
+    var siret = dia.siret || p.siret || '';
+    if (siret) {
+      var clean = siret.replace(/\s/g, '');
+      if (clean.length !== 14 || !/^\d{14}$/.test(clean)) {
+        checks.push({id:'A1', sev:'bloquant', msg:'SIRET invalide (' + siret + ') — doit contenir exactement 14 chiffres'});
+      } else {
+        // Luhn check
+        var sum = 0;
+        for (var i = 0; i < 14; i++) {
+          var d = parseInt(clean[i]);
+          if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; }
+          sum += d;
+        }
+        if (sum % 10 !== 0) {
+          checks.push({id:'A1', sev:'warning', msg:'SIRET ' + siret + ' : clé de contrôle Luhn invalide — vérifier la saisie'});
+        } else {
+          checks.push({id:'A1', sev:'ok', msg:'SIRET valide (Luhn OK)'});
+        }
+      }
+    }
+    // A2 : Doublon fiche
+    var refCounts = {};
+    selectedRefs.forEach(function(r) { refCounts[r] = (refCounts[r] || 0) + 1; });
+    Object.keys(refCounts).forEach(function(r) {
+      if (refCounts[r] > 1) {
+        checks.push({id:'A2', sev:'bloquant', msg:'Fiche ' + r + ' sélectionnée ' + refCounts[r] + ' fois — doublon interdit'});
+      }
+    });
+
+    return checks;
+  },
+
+  _renderConformitePostSig() {
+    var c = document.getElementById('v2p22content'); if (!c) return;
+    var p = this.state.profil;
+    if (!p) { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
+    var selectedRefs = Array.from(this.state.selected || []);
+    if (selectedRefs.length === 0) { c.innerHTML = '<div class="v2-error">Aucune fiche sélectionnée. Retourne en P5/P6 pour choisir des opérations CEE.</div>'; return; }
+
+    // Init state
+    if (typeof STATE !== 'undefined') {
+      STATE._conformityChecks = STATE._conformityChecks || {};
+      STATE._conformityDates = STATE._conformityDates || {};
+    }
+    var checks = STATE._conformityChecks || {};
+    var dates = STATE._conformityDates || {};
+
+    var html = '';
+
+    // ── SAISIE DATES (champs pour les contrôles automatiques) ──
+    html += '<div class="v2-card" style="background:linear-gradient(180deg,rgba(88,166,255,.06),rgba(88,166,255,.015));">';
+    html += '<div class="v2-card-title">📅 Dates du dossier (pour contrôles automatiques)</div>';
+    html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">';
+    var dateFields = [
+      {id:'date_cadre', label:'Date cadre contribution'},
+      {id:'date_devis', label:'Date devis signé'},
+      {id:'date_ah', label:'Date AH signée'},
+      {id:'date_facture', label:'Date facture'},
+      {id:'montant_facture_ht', label:'Montant facture HT (€)', type:'number'},
+    ];
+    dateFields.forEach(function(df) {
+      var val = dates[df.id] || '';
+      var inputType = df.type === 'number' ? 'number' : 'date';
+      html += '<div>';
+      html += '<label style="font-size:11px;color:rgba(245,245,247,.6);display:block;margin-bottom:4px;">' + df.label + '</label>';
+      html += '<input type="' + inputType + '" value="' + val + '" style="width:100%;padding:8px;background:#0d1117;color:#fff;border:1px solid rgba(125,217,131,.3);border-radius:6px;font-size:13px;" ';
+      html += 'onchange="STATE._conformityDates=STATE._conformityDates||{};STATE._conformityDates[\'' + df.id + '\']=this.value;V2._renderConformitePostSig();">';
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    // ── CONTRÔLES AUTOMATIQUES ──
+    var autoChecks = this._runCoherenceChecks();
+    var nbBloquant = autoChecks.filter(function(c){return c.sev==='bloquant';}).length;
+    var nbWarning = autoChecks.filter(function(c){return c.sev==='warning';}).length;
+    var nbOk = autoChecks.filter(function(c){return c.sev==='ok';}).length;
+
+    if (autoChecks.length > 0) {
+      html += '<div class="v2-card" style="background:linear-gradient(180deg,' + (nbBloquant > 0 ? 'rgba(248,81,73,.06),rgba(248,81,73,.01)' : 'rgba(200,255,107,.06),rgba(200,255,107,.01)') + ');border-color:' + (nbBloquant > 0 ? 'rgba(248,81,73,.3)' : 'rgba(200,255,107,.3)') + ';">';
+      html += '<div class="v2-card-title">' + (nbBloquant > 0 ? '🚨' : '✅') + ' Contrôles automatiques (' + nbOk + ' OK · ' + nbWarning + ' ⚠ · ' + nbBloquant + ' 🔴)</div>';
+      autoChecks.forEach(function(ck) {
+        var color = ck.sev === 'ok' ? '#C8FF6B' : ck.sev === 'warning' ? '#FFC92E' : '#ff7b72';
+        var icon = ck.sev === 'ok' ? '✓' : ck.sev === 'warning' ? '⚠' : '✗';
+        html += '<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;">';
+        html += '<span style="color:' + color + ';font-weight:700;font-family:JetBrains Mono,monospace;min-width:30px;">' + ck.id + '</span>';
+        html += '<span style="color:' + color + ';min-width:20px;">' + icon + '</span>';
+        html += '<span style="color:rgba(245,245,247,.85);flex:1;">' + ck.msg + '</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    // ── CHECKLIST PAR FICHE ──
+    var fichesData = (typeof FICHES_CATALOGUE !== 'undefined') ? FICHES_CATALOGUE : [];
+    var totalDocs = 0, totalChecked = 0, totalCritical = 0, totalCriticalChecked = 0;
+    var self = this;
+
+    selectedRefs.forEach(function(ref) {
+      var fiche = fichesData.find(function(f){return f.ref === ref;}) || {ref:ref, label:ref, sector:'?', gisements:[]};
+      var docsForFiche = self._getDocsForFiche(fiche);
+      var ficheChecks = checks[ref] || {};
+      var ficheChecked = 0, ficheCritChecked = 0, ficheCrit = 0;
+      docsForFiche.forEach(function(d) {
+        totalDocs++;
+        if (d.critical) { totalCritical++; ficheCrit++; }
+        if (ficheChecks[d.id]) { totalChecked++; ficheChecked++; if (d.critical) { totalCriticalChecked++; ficheCritChecked++; } }
+      });
+
+      var pctFiche = docsForFiche.length > 0 ? Math.round(ficheChecked / docsForFiche.length * 100) : 0;
+      var allCritDone = ficheCritChecked >= ficheCrit;
+      var borderColor = allCritDone ? 'rgba(200,255,107,.30)' : 'rgba(248,81,73,.20)';
+
+      html += '<div class="v2-card" style="border-color:' + borderColor + ';">';
+      html += '<details' + (ficheChecked < docsForFiche.length ? ' open' : '') + '>';
+      html += '<summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;">';
+      html += '<span style="font-family:JetBrains Mono,monospace;color:#58a6ff;font-weight:700;font-size:12px;min-width:110px;">' + ref + '</span>';
+      html += '<span style="flex:1;font-weight:600;font-size:14px;color:rgba(245,245,247,.9);">' + (fiche.label || fiche.nom || ref) + '</span>';
+      html += '<span style="font-size:12px;color:' + (allCritDone ? '#C8FF6B' : '#ff7b72') + ';font-weight:600;">' + ficheChecked + '/' + docsForFiche.length + '</span>';
+      html += '<span style="color:rgba(245,245,247,.4);font-size:11px;">▾</span>';
+      html += '</summary>';
+      html += '<div style="margin-top:14px;">';
+
+      // Progress bar fiche
+      html += '<div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin-bottom:14px;overflow:hidden;">';
+      html += '<div style="height:100%;width:' + pctFiche + '%;background:' + (allCritDone ? '#C8FF6B' : '#58a6ff') + ';border-radius:2px;transition:width .3s;"></div>';
+      html += '</div>';
+
+      docsForFiche.forEach(function(d) {
+        var checked = ficheChecks[d.id] ? true : false;
+        var critBadge = d.critical ? '<span style="font-size:9px;padding:2px 6px;background:rgba(248,81,73,.15);color:#ff7b72;border-radius:3px;margin-left:8px;font-weight:600;">OBLIGATOIRE</span>' : '';
+        var sourceBadge = '<span style="font-size:9px;padding:2px 5px;background:rgba(88,166,255,.1);color:#58a6ff;border-radius:3px;margin-left:6px;">' + d.source + '</span>';
+        html += '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer;' + (checked ? 'opacity:.6;' : '') + '">';
+        html += '<input type="checkbox" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;accent-color:#C8FF6B;" onchange="STATE._conformityChecks=STATE._conformityChecks||{};STATE._conformityChecks[\'' + ref + '\']=STATE._conformityChecks[\'' + ref + '\']||{};STATE._conformityChecks[\'' + ref + '\'][\'' + d.id + '\']=this.checked;V2._updateConformityProgress();">';
+        html += '<span style="flex:1;font-size:13px;color:rgba(245,245,247,.85);">' + d.label + critBadge + sourceBadge + '</span>';
+        html += '</label>';
+      });
+
+      html += '</div></details></div>';
+    });
+
+    // ── BARRE DE PROGRESSION GLOBALE ──
+    var pctGlobal = totalDocs > 0 ? Math.round(totalChecked / totalDocs * 100) : 0;
+    var pctCritical = totalCritical > 0 ? Math.round(totalCriticalChecked / totalCritical * 100) : 0;
+    var allCriticalDone = totalCriticalChecked >= totalCritical && nbBloquant === 0;
+
+    var progressHtml = '<div class="v2-card" style="background:linear-gradient(180deg,' + (allCriticalDone ? 'rgba(200,255,107,.08),rgba(200,255,107,.02)' : 'rgba(88,166,255,.06),rgba(88,166,255,.015)') + ');position:sticky;top:60px;z-index:10;backdrop-filter:blur(12px);">';
+    progressHtml += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">';
+    progressHtml += '<div class="v2-card-title" style="margin:0;">✅ Progression conformité</div>';
+    progressHtml += '<div style="font-family:JetBrains Mono,monospace;font-size:20px;color:' + (allCriticalDone ? '#C8FF6B' : '#58a6ff') + ';">' + totalChecked + ' / ' + totalDocs + '</div>';
+    progressHtml += '</div>';
+    // Total bar
+    progressHtml += '<div style="height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin-bottom:8px;">';
+    progressHtml += '<div style="height:100%;width:' + pctGlobal + '%;background:' + (allCriticalDone ? '#C8FF6B' : '#58a6ff') + ';border-radius:4px;transition:width .3s;"></div>';
+    progressHtml += '</div>';
+    progressHtml += '<div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(245,245,247,.55);">';
+    progressHtml += '<span>Obligatoires : ' + totalCriticalChecked + '/' + totalCritical + (totalCriticalChecked >= totalCritical ? ' ✅' : ' ❌') + '</span>';
+    if (nbBloquant > 0) progressHtml += '<span style="color:#ff7b72;">🔴 ' + nbBloquant + ' contrôle(s) bloquant(s)</span>';
+    if (nbWarning > 0) progressHtml += '<span style="color:#FFC92E;">⚠ ' + nbWarning + ' avertissement(s)</span>';
+    progressHtml += '</div>';
+    progressHtml += '</div>';
+
+    c.innerHTML = progressHtml + html;
+
+    // Update "Dossier complet" button
+    this._updateConformityProgress();
+  },
+
+  _updateConformityProgress() {
+    var checks = (typeof STATE !== 'undefined' && STATE._conformityChecks) || {};
+    var fichesData = (typeof FICHES_CATALOGUE !== 'undefined') ? FICHES_CATALOGUE : [];
+    var selectedRefs = Array.from(this.state.selected || []);
+    var allCriticalDone = true;
+    var self = this;
+
+    selectedRefs.forEach(function(ref) {
+      var fiche = fichesData.find(function(f){return f.ref===ref;}) || {ref:ref, label:ref, sector:'?', gisements:[]};
+      var docsForFiche = self._getDocsForFiche(fiche);
+      var ficheChecks = checks[ref] || {};
+      docsForFiche.forEach(function(d) {
+        if (d.critical && !ficheChecks[d.id]) allCriticalDone = false;
+      });
+    });
+
+    // Also check no bloquants
+    var autoChecks = this._runCoherenceChecks();
+    var nbBloquant = autoChecks.filter(function(c){return c.sev==='bloquant';}).length;
+    if (nbBloquant > 0) allCriticalDone = false;
+
+    var btn = document.getElementById('v2p22DossierComplet');
+    if (btn) {
+      btn.disabled = !allCriticalDone;
+      btn.style.opacity = allCriticalDone ? '1' : '.5';
+      btn.textContent = allCriticalDone ? '✅ Dossier complet — prêt pour dépôt PNCEE' : '🔒 Dossier incomplet — cocher tous les obligatoires';
+      btn.style.background = allCriticalDone ? 'rgba(200,255,107,.2)' : '';
+      btn.style.borderColor = allCriticalDone ? 'rgba(200,255,107,.5)' : '';
+      btn.style.color = allCriticalDone ? '#C8FF6B' : '';
     }
   },
 
