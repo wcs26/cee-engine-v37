@@ -13039,11 +13039,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Hub local optionnel (dev)
     fetch('http://localhost:3777/keys').then(r => r.json()).then(d => {
-      if (d.groq)   { V32_GROQ_KEY = d.groq;     localStorage.setItem('jarvis_groq_key', d.groq); }
-      if (d.gemini) { V32_GEMINI_KEY = d.gemini; localStorage.setItem('jarvis_gemini_key', d.gemini); }
-      if (d.claude || d.anthropic) { V32_CLAUDE_KEY = d.claude || d.anthropic; localStorage.setItem('jarvis_claude_key', V32_CLAUDE_KEY); }
-      if (d.kimi || d.moonshot) { V32_KIMI_KEY = d.kimi || d.moonshot; localStorage.setItem('jarvis_kimi_key', V32_KIMI_KEY); }
-      if (d.openai || d.gpt) { V32_OPENAI_KEY = d.openai || d.gpt; localStorage.setItem('jarvis_openai_key', V32_OPENAI_KEY); }
+      try {
+        if (d.groq)   { V32_GROQ_KEY = d.groq;     localStorage.setItem('jarvis_groq_key', d.groq); }
+        if (d.gemini) { V32_GEMINI_KEY = d.gemini; localStorage.setItem('jarvis_gemini_key', d.gemini); }
+        if (d.claude || d.anthropic) { V32_CLAUDE_KEY = d.claude || d.anthropic; localStorage.setItem('jarvis_claude_key', V32_CLAUDE_KEY); }
+        if (d.kimi || d.moonshot) { V32_KIMI_KEY = d.kimi || d.moonshot; localStorage.setItem('jarvis_kimi_key', V32_KIMI_KEY); }
+        if (d.openai || d.gpt) { V32_OPENAI_KEY = d.openai || d.gpt; localStorage.setItem('jarvis_openai_key', V32_OPENAI_KEY); }
+      } catch(e) {}
     }).catch(function(){});
   })();
 
@@ -13071,29 +13073,31 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function v32SetKeys() {
-    var groq = prompt('Clé GROQ (gsk_...):', V32_GROQ_KEY);
-    if (groq) { V32_GROQ_KEY = groq; localStorage.setItem('jarvis_groq_key', groq); }
-    var gemini = prompt('Clé GEMINI (AIza...):', V32_GEMINI_KEY);
-    if (gemini) { V32_GEMINI_KEY = gemini; localStorage.setItem('jarvis_gemini_key', gemini); }
-    var claude = prompt('Clé CLAUDE Anthropic (sk-ant-...) — vide = env serveur:', V32_CLAUDE_KEY);
-    if (claude !== null) {
-      V32_CLAUDE_KEY = claude || '';
-      if (claude) localStorage.setItem('jarvis_claude_key', claude);
-      else localStorage.removeItem('jarvis_claude_key');
-    }
-    var kimi = prompt('Clé KIMI Moonshot (sk-...) — vide = env serveur:', V32_KIMI_KEY);
-    if (kimi !== null) {
-      V32_KIMI_KEY = kimi || '';
-      if (kimi) localStorage.setItem('jarvis_kimi_key', kimi);
-      else localStorage.removeItem('jarvis_kimi_key');
-    }
-    var openai = prompt('Clé OpenAI ChatGPT (sk-...) — vide = env serveur:', V32_OPENAI_KEY);
-    if (openai !== null) {
-      V32_OPENAI_KEY = openai || '';
-      if (openai) localStorage.setItem('jarvis_openai_key', openai);
-      else localStorage.removeItem('jarvis_openai_key');
-    }
-    alert('Clés sauvegardées — Penta-IA prête!');
+    try {
+      var groq = prompt('Clé GROQ (gsk_...):', V32_GROQ_KEY);
+      if (groq) { V32_GROQ_KEY = groq; localStorage.setItem('jarvis_groq_key', groq); }
+      var gemini = prompt('Clé GEMINI (AIza...):', V32_GEMINI_KEY);
+      if (gemini) { V32_GEMINI_KEY = gemini; localStorage.setItem('jarvis_gemini_key', gemini); }
+      var claude = prompt('Clé CLAUDE Anthropic (sk-ant-...) — vide = env serveur:', V32_CLAUDE_KEY);
+      if (claude !== null) {
+        V32_CLAUDE_KEY = claude || '';
+        if (claude) localStorage.setItem('jarvis_claude_key', claude);
+        else localStorage.removeItem('jarvis_claude_key');
+      }
+      var kimi = prompt('Clé KIMI Moonshot (sk-...) — vide = env serveur:', V32_KIMI_KEY);
+      if (kimi !== null) {
+        V32_KIMI_KEY = kimi || '';
+        if (kimi) localStorage.setItem('jarvis_kimi_key', kimi);
+        else localStorage.removeItem('jarvis_kimi_key');
+      }
+      var openai = prompt('Clé OpenAI ChatGPT (sk-...) — vide = env serveur:', V32_OPENAI_KEY);
+      if (openai !== null) {
+        V32_OPENAI_KEY = openai || '';
+        if (openai) localStorage.setItem('jarvis_openai_key', openai);
+        else localStorage.removeItem('jarvis_openai_key');
+      }
+      alert('Clés sauvegardées — Penta-IA prête!');
+    } catch(e) { alert('Erreur sauvegarde clés: ' + e.message); }
   }
 
   function v32BuildPrompt(context) {
@@ -13176,7 +13180,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (data.error) { console.warn('GEMINI error:', data.error); return null; }
     var text = data.candidates[0].content.parts[0].text;
     text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').replace(/,\s*}/g, '}').replace(/,\s*]/g, ']').trim();
-    return JSON.parse(text);
+    try { return JSON.parse(text); } catch(e) { console.warn('GEMINI JSON parse error:', e.message, text.substring(0, 200)); return null; }
   }
 
   // ═══════════════════════════════════════════════════════════════════
@@ -14409,14 +14413,14 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!suivi[ref]) suivi[ref] = { statut: 'diagnostic', date: new Date().toISOString().split('T')[0], notes: '' };
     suivi[ref][field] = value;
     if (field === 'statut') suivi[ref].date = new Date().toISOString().split('T')[0];
-    localStorage.setItem(storageKey, JSON.stringify(suivi));
+    try { localStorage.setItem(storageKey, JSON.stringify(suivi)); } catch(e) {}
     renderSuiviDossier(); // Re-render pour MAJ couleurs
   }
 
   function saveSuiviToLocal() {
     var storageKey = 'cee_suivi_' + (STATE.diagnostic.siret || 'tmp');
     var suivi = localStorage.getItem(storageKey);
-    if (suivi) alert('Suivi sauvegardé pour SIRET ' + (STATE.diagnostic.siret || 'temporaire') + ' (' + Object.keys(JSON.parse(suivi)).length + ' opérations)');
+    if (suivi) { try { alert('Suivi sauvegardé pour SIRET ' + (STATE.diagnostic.siret || 'temporaire') + ' (' + Object.keys(JSON.parse(suivi)).length + ' opérations)'); } catch(e) { alert('Suivi sauvegardé (données corrompues, réinitialisation).'); localStorage.removeItem(storageKey); } }
   }
 
   function exportSuiviCSV() {
@@ -14605,7 +14609,7 @@ document.addEventListener('DOMContentLoaded', function() {
     list = list.filter(function(c) { return c.siret !== client.siret; });
     list.unshift(client);
     if (list.length > CRM_MAX) list = list.slice(0, CRM_MAX);
-    localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(list));
+    try { localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(list)); } catch(e) {}
     renderClientsHistory();
   }
 
@@ -14614,7 +14618,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var list = getClientsHistory();
     if (!list.length) return;
     Object.assign(list[0], resultsSummary);
-    localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(list));
+    try { localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(list)); } catch(e) {}
     renderClientsHistory();
   }
 
@@ -14990,7 +14994,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function dismissOnboarding() {
     var g = document.getElementById('onboardingGuide');
     if (g) g.style.display = 'none';
-    localStorage.setItem('cee_onboarding_done', '1');
+    try { localStorage.setItem('cee_onboarding_done', '1'); } catch(e) {}
   }
 
   function applySellerModeVisibility() {
