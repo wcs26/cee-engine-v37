@@ -21587,7 +21587,10 @@ window.V2 = {
     // V45.4 — Mapping robuste activitySector → clé microQuestions (fix: questions absentes hors serres)
     // Le diagnostic V1 met actSec='administration'/'sport'/'culture'/'social' qui n'ont pas de clé microQuestions
     var _actSecToMicro = {'administration':'bureaux','sport':'sport_loisirs','culture':'sport_loisirs','social':'sante','BAT':'bureaux','IND':'industrie','AGRI':'agri_culture','RES':'autres','TRA':'logistique'};
-    var mappedActSec = actSec ? (_actSecToMicro[actSec] || (microQuestions[actSec] ? actSec : null)) : null;
+    // V46.1 fix — microQuestions n'est pas encore déclaré à ce stade (var hoisting = undefined)
+    // Utiliser un Set de clés valides au lieu de microQuestions[actSec]
+    var _validMicroKeys = new Set(['commerce','restauration','hotellerie','sante','bureaux','enseignement','industrie','logistique','agri_culture','agri_elevage','agroalimentaire','sport_loisirs','autres']);
+    var mappedActSec = actSec ? (_actSecToMicro[actSec] || (_validMicroKeys.has(actSec) ? actSec : null)) : null;
     var currentMicro = current.micro_activity || autoMicro || mappedActSec || 'autres';
     html += '<div class="v2-card" style="background:linear-gradient(180deg,rgba(125,217,131,.12),rgba(125,217,131,.02));border-color:rgba(125,217,131,.40);">';
     html += '<div class="v2-card-title" style="color:#7dd983;">🎯 Sous-activité du client (génère questions ciblées)</div>';
