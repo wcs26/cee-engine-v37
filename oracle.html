@@ -17881,6 +17881,9 @@ window.V2 = {
 
   // ═══════════════════════════════════════════════════════════════════
   // P2 — AFFINER : appel /expert avec contexte → result.questions
+  // ⚠ V46.4 NOTE : renderP2 n'est PAS appelé depuis go() — dead code.
+  //   go() appelle _renderEnergie() pour page 2. Le pack est peuplé
+  //   par _ensurePack() (V46.3) depuis P18/P5/P6/P7/P19/P22.
   // ═══════════════════════════════════════════════════════════════════
   async renderP2() {
     var c = document.getElementById('v2p2content');
@@ -21493,8 +21496,12 @@ window.V2 = {
   // (depuis _batThInputsCache fusionné 6 JSON), affiche un input/select pour
   // chaque, met à jour STATE._proAnswers en live → calculs officiels exacts.
   // ════════════════════════════════════════════════════════════════
-  _renderPrecisionInputs() {
+  async _renderPrecisionInputs() {
     var c = document.getElementById('v2p18content'); if (!c) return;
+    // V46.4 — Auto-fetch pack si manquant (vendor flow passe P2→P18 sans P4)
+    if (this.state.profil && (!this.state.pack || !this.state.pack.length)) {
+      await this._ensurePack('v2p18content');
+    }
     this._syncToV1State();
     // V38.22 — Ne PAS bloquer le render si cache pas chargé (questions V1 hardcodées affichables sans cache)
     // Lazy-load en arrière plan, render quand prêt
@@ -22284,11 +22291,15 @@ window.V2 = {
   // ═══════════════════════════════════════════════════════════════════
   // P5 — ÉCONOMIES
   // ═══════════════════════════════════════════════════════════════════
-  renderP5() {
+  async renderP5() {
     // V37.4.3 — utilise getGlobalCalc() V1 (mêmes calculs que step 4 V1)
     // V37.4.8 — cible v2p7content (P7 Économies en archi 10 pages)
     var c = document.getElementById('v2p7content');
-    if (!this._syncToV1State()) { c.innerHTML = '<div class="v2-error">Calculs V1 indisponibles. Vérifie P1+P2+P4 d\'abord.</div>'; return; }
+    // V46.4 — Auto-fetch pack si manquant
+    if (this.state.profil && (!this.state.pack || !this.state.pack.length)) {
+      var ok = await this._ensurePack('v2p7content'); if (!ok) return;
+    }
+    if (!this._syncToV1State()) { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
     if (typeof window.getGlobalCalc !== 'function') { c.innerHTML = '<div class="v2-error">getGlobalCalc V1 introuvable.</div>'; return; }
     var gc;
     try { gc = window.getGlobalCalc(); }
