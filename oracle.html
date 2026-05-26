@@ -17306,7 +17306,7 @@ window.V2 = {
   _runPredictiveScan() {
     var res = document.getElementById('v2p0pred_results');
     if (typeof FICHES === 'undefined' || typeof window.getFullCalc !== 'function') {
-      res.innerHTML = '<div class="v2-error">Catalog V1 ou getFullCalc absent.</div>'; return;
+      res.innerHTML = '<div class="v2-error">Moteur de calcul non chargé. Recharge la page.</div>'; return;
     }
     var zone = (STATE.diagnostic && STATE.diagnostic.zone) || 'H2';
     var eType = (STATE.diagnostic && STATE.diagnostic.energyType) || '';
@@ -17683,7 +17683,7 @@ window.V2 = {
       } else if (typeof window.lookupSIRET === 'function') {
         await window.lookupSIRET();
       } else {
-        alert('lookupSIRET V1 non chargé');
+        alert('Recherche SIRET non chargée — recharge la page');
         return;
       }
       // Attendre que le DOM soit rempli (lookupSIRET est async)
@@ -17693,7 +17693,7 @@ window.V2 = {
       var src = document.getElementById('zoneInfo');
       if (clone && src) {
         clone.innerHTML = src.innerHTML;
-        if (typeof showToast === 'function') showToast('🧠 Intelligence Pro V35 chargée (clone V1 → V2 P1)', 4000);
+        if (typeof showToast === 'function') showToast('🧠 Intelligence Pro chargée', 4000);
       }
     } catch(e) { console.error('_loadV1IntelligencePanel:', e); alert('Erreur: ' + e.message); }
   },
@@ -17762,7 +17762,7 @@ window.V2 = {
         var d = document.getElementById('toolkitDrawer'); if (d) { d.classList.add('tk-open'); d.style.display = 'block'; }
         var o = document.getElementById('toolkitOverlay'); if (o) { o.classList.add('tk-open'); o.style.display = 'block'; }
       } else {
-        alert('Drawer Outils V1 indisponible — recharge la page.');
+        alert('Outils indisponibles — recharge la page.');
       }
     } catch (e) {
       console.error('[V2.openTools]', e);
@@ -20471,7 +20471,7 @@ window.V2 = {
   _renderGisementsR1() {
     var c = document.getElementById('v2p13content'); if (!c) return;
     if (typeof GISEMENTS === 'undefined' || typeof FICHES === 'undefined') {
-      c.innerHTML = '<div class="v2-error">Catalog V1 non chargé. Recharge la page.</div>'; return;
+      c.innerHTML = '<div class="v2-error">Catalogue non chargé. Recharge la page.</div>'; return;
     }
     var s = this.state;
     var html = '';
@@ -21028,23 +21028,23 @@ window.V2 = {
   _callV1ExportPDF() {
     this._syncToV1State();
     if (typeof window.exportPDF !== 'function') {
-      if (typeof showToast === 'function') showToast('⚠ exportPDF V1 non chargé — recharge la page', 4000);
+      if (typeof showToast === 'function') showToast('⚠ Moteur PDF non chargé — recharge la page', 4000);
       return;
     }
     try {
       window.exportPDF();
-      if (typeof showToast === 'function') showToast('📄 PDF V1 généré (audit trail PNCEE complet)', 4000);
+      if (typeof showToast === 'function') showToast('📄 PDF généré (audit trail PNCEE complet)', 4000);
     } catch(e) { console.error('exportPDF:', e); if (typeof showToast === 'function') showToast('❌ Erreur PDF : ' + e.message, 5000); }
   },
   _callV1ExportCSV() {
     this._syncToV1State();
     if (typeof window.exportCSV !== 'function') {
-      if (typeof showToast === 'function') showToast('⚠ exportCSV V1 non chargé', 4000);
+      if (typeof showToast === 'function') showToast('⚠ Moteur CSV non chargé — recharge la page', 4000);
       return;
     }
     try {
       window.exportCSV();
-      if (typeof showToast === 'function') showToast('📑 CSV V1 enrichi téléchargé (slider PEC + commission inclus)', 4000);
+      if (typeof showToast === 'function') showToast('📑 CSV enrichi téléchargé (slider PEC + commission inclus)', 4000);
     } catch(e) { console.error('exportCSV:', e); if (typeof showToast === 'function') showToast('❌ Erreur CSV : ' + e.message, 5000); }
   },
   _callV1Mandat() {
@@ -21055,7 +21055,7 @@ window.V2 = {
     } else {
       // Fallback : ouvrir openDoc convention V2 P9
       if (typeof V2.openDoc === 'function') V2.openDoc('convention');
-      else if (typeof showToast === 'function') showToast('⚠ generateMandat V1 non trouvé — utilise V2 openDoc convention', 4000);
+      else if (typeof showToast === 'function') showToast('⚠ Moteur mandat non chargé — utilise Documents P9', 4000);
     }
   },
 
@@ -21255,7 +21255,7 @@ window.V2 = {
     if (!p) { c.innerHTML = '<div style="color:rgba(245,245,247,.55);">Identifie d\'abord en P1.</div>'; return; }
     // Récupère les calculs V1 si dispos
     if (typeof window.getGlobalCalc !== 'function' || typeof STATE === 'undefined') {
-      c.innerHTML = '<div style="color:rgba(245,245,247,.55);">Calculs V1 non chargés. Sélectionne d\'abord des fiches en P5/P6.</div>';
+      c.innerHTML = '<div style="color:rgba(245,245,247,.55);">Sélectionne d\'abord des fiches en P5/P6.</div>';
       return;
     }
     this._syncToV1State();
@@ -21305,7 +21305,7 @@ window.V2 = {
   // V37.4.17 — Conseil 5×3 : déclenche l'analyse 15 agents V1 (réutilise window.v32AnalyseIAConseil)
   _launchConseil5x3() {
     if (typeof window.v32AnalyseIAConseil !== 'function') {
-      alert('Conseil 5×3 V1 non chargé. Recharge la page.');
+      alert('Module Conseil non chargé. Recharge la page.');
       return;
     }
     if (typeof STATE !== 'undefined' && this.state.profil) {
@@ -21318,7 +21318,7 @@ window.V2 = {
   _renderCatalog() {
     var c = document.getElementById('v2p14content'); if (!c) return;
     if (typeof FICHES === 'undefined' || typeof FICHES_CATALOGUE === 'undefined') {
-      c.innerHTML = '<div class="v2-error">Catalog V1 non chargé. Recharge la page.</div>'; return;
+      c.innerHTML = '<div class="v2-error">Catalogue non chargé. Recharge la page.</div>'; return;
     }
     // V38.24 CHANTIER 3 — Préparer le bouton V1 view, ajouté APRÈS le render principal
     var f = this.state.catalog_filter || (this.state.catalog_filter = {tab:'pertinentes', sector:'', search:'', qty:{}});
@@ -21384,19 +21384,19 @@ window.V2 = {
     try {
       this._syncToV1State();
       var clone = document.getElementById('v2p14_v1clone'); if (!clone) return;
-      clone.innerHTML = '<div style="padding:14px;color:#7dd983;">⏳ Chargement liste fiches V1 (badges riches + qty éditable)...</div>';
+      clone.innerHTML = '<div style="padding:14px;color:#7dd983;">⏳ Chargement liste fiches (badges riches + qty éditable)...</div>';
       // Trigger renderFiches V1 si dispo
       if (typeof renderFiches === 'function') renderFiches();
       else if (typeof window.renderFiches === 'function') window.renderFiches();
-      else { clone.innerHTML = '<div class="v2-error">renderFiches V1 non chargé.</div>'; return; }
+      else { clone.innerHTML = '<div class="v2-error">Liste fiches non chargée.</div>'; return; }
       await new Promise(r => setTimeout(r, 800));
       var src = document.getElementById('fichesContainer');
       if (src) {
         clone.innerHTML = src.innerHTML;
-        if (typeof showToast === 'function') showToast('🧠 Vue V1 enrichie chargée (' + (src.children.length||0) + ' éléments)', 4000);
+        if (typeof showToast === 'function') showToast('🧠 Vue enrichie chargée (' + (src.children.length||0) + ' éléments)', 4000);
         this._refreshStickyBar();
       } else {
-        clone.innerHTML = '<div class="v2-error">Container #fichesContainer V1 introuvable.</div>';
+        clone.innerHTML = '<div class="v2-error">Container #fichesContainer introuvable.</div>';
       }
     } catch(e) { console.error('_loadV1FichesView:', e); }
   },
@@ -22300,12 +22300,12 @@ window.V2 = {
       var ok = await this._ensurePack('v2p7content'); if (!ok) return;
     }
     if (!this._syncToV1State()) { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
-    if (typeof window.getGlobalCalc !== 'function') { c.innerHTML = '<div class="v2-error">getGlobalCalc V1 introuvable.</div>'; return; }
+    if (typeof window.getGlobalCalc !== 'function') { c.innerHTML = '<div class="v2-error">Moteur de calcul non chargé.</div>'; return; }
     var gc;
     try { gc = window.getGlobalCalc(); }
-    catch (e) { c.innerHTML = '<div class="v2-error">Erreur calcul V1 : ' + e.message + '</div>'; return; }
+    catch (e) { c.innerHTML = '<div class="v2-error">Erreur calcul :' + e.message + '</div>'; return; }
     if (!gc.details || gc.details.length === 0) {
-      c.innerHTML = '<div class="v2-error">Aucune fiche valide trouvée dans le catalogue V1. Vérifie la sélection P4 — certaines refs backend peuvent ne pas exister dans FICHES catalogue inline.</div>';
+      c.innerHTML = '<div class="v2-error">Aucune fiche valide trouvée. Vérifie la sélection en P5/P6.</div>';
       return;
     }
 
@@ -22512,11 +22512,11 @@ window.V2 = {
   },
 
   exportPdf() {
-    // V37.4.3 — réutilise exportPDF V1 (PDF 5 pages avec autoTable, mêmes calculs que step 5 V1)
-    if (!this._syncToV1State()) { alert('Sync V1 échec — vérifier P1+P2+P4'); return; }
+    // V37.4.3 — PDF 5 pages avec autoTable
+    if (!this._syncToV1State()) { alert('Identifie d\'abord un prospect en P1.'); return; }
     if (typeof window.exportPDF === 'function') {
       try { window.exportPDF(); return; }
-      catch (e) { console.error('[V2.exportPdf] V1 exportPDF failed:', e); /* fallback ci-dessous */ }
+      catch (e) { console.error('[V2.exportPdf] exportPDF failed:', e); /* fallback ci-dessous */ }
     }
     // Fallback : PDF basique si V1 indisponible
     var Pdf = window.jsPDF || (window.jspdf && window.jspdf.jsPDF);
@@ -22637,10 +22637,13 @@ window.V2 = {
   },
 
   async openDoc(type) {
-    // V37.4.3 — utilise /documents/pack pour générer les VRAIS HTML docs (pas juste preremplir)
-    var p = this.state.profil; if (!p) { alert('Identifie d\'abord en P1'); return; }
+    // V37.4.3 — utilise /documents/pack pour générer les VRAIS HTML docs
+    var p = this.state.profil; if (!p) { alert('Identifie d\'abord un prospect en P1.'); return; }
+    if (!this._checkAuth()) { alert('🔒 Connexion requise pour générer les documents. Connecte-toi d\'abord.'); return; }
     var a = this.state.answers || {};
-    if (!this._syncToV1State()) { alert('Sync V1 échec'); return; }
+    // V46.4 — Auto-fetch pack si manquant
+    if (!this.state.pack || !this.state.pack.length) { await this._ensurePack(); }
+    this._syncToV1State();
     // Construit le payload /documents/pack avec contexte complet
     var firstFiche = (this.state.pack || []).find(f => this.state.selected.has(f.fiche || f.ref));
     var ficheRef = firstFiche ? (firstFiche.fiche || firstFiche.ref) : 'BAT-EN-103';
@@ -22671,7 +22674,7 @@ window.V2 = {
       w.document.write(html);
       w.document.close();
     } catch (e) {
-      if (e.code === 401) { alert('Connexion requise pour générer les documents. Mode V1 → login.'); }
+      if (e.code === 401) { alert('🔒 Connexion requise. Connecte-toi pour générer les documents.'); }
       else alert('Erreur génération document : ' + e.message);
     }
   },
