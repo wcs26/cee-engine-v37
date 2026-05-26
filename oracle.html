@@ -17800,6 +17800,28 @@ window.V2 = {
   // V37.4.3 — Sync V2.state vers STATE V1 + selectedFiches Map.
   // Permet à P5 (getGlobalCalc) et P6 (exportPDF) d'utiliser les calculs V1
   // exactement (zone, energyType, factureChauff, FICHES catalogue, _estimateQtyFromEngine).
+  // V46.2 — Auto-fetch pack si manquant (évite "Aucune fiche éligible" quand profil existe)
+  async _ensurePack(containerId) {
+    if (this.state.pack && this.state.pack.length > 0) return true;
+    var p = this.state.profil;
+    if (!p) return false;
+    var c = containerId ? document.getElementById(containerId) : null;
+    if (c) c.innerHTML = '<div class="v2-loading">Calcul des fiches éligibles…</div>';
+    try {
+      if (!p.dept && p.cp) p.dept = p.cp.substring(0, 2);
+      var body = {siret: p.siret, naf: p.ape, surface: p.surface, energie: (this.state.answers||{}).energie || '', departement: p.dept, dpe: p.dpe_classe, annee_construction: p.annee_construction};
+      var r = await this._fetch('/expert', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var d = await r.json();
+      this.state.questions = this.state.questions || d.questions || {};
+      this.state.pack = d.pack || [];
+      return this.state.pack.length > 0;
+    } catch(e) {
+      if (c) c.innerHTML = '<div class="v2-error">❌ Erreur chargement fiches : ' + e.message + '</div>';
+      return false;
+    }
+  },
+
   _syncToV1State() {
     if (typeof STATE === 'undefined' || typeof FICHES === 'undefined') {
       console.warn('[V2._syncToV1State] STATE/FICHES V1 non disponibles');
@@ -18850,10 +18872,14 @@ window.V2 = {
     return checks;
   },
 
-  _renderConformitePostSig() {
+  async _renderConformitePostSig() {
     var c = document.getElementById('v2p22content'); if (!c) return;
     var p = this.state.profil;
     if (!p) { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
+    // V46.2 — Auto-fetch pack si manquant
+    if (!this.state.pack || !this.state.pack.length) {
+      var ok = await this._ensurePack('v2p22content'); if (!ok) return;
+    }
     var selectedRefs = Array.from(this.state.selected || []);
     if (selectedRefs.length === 0) { c.innerHTML = '<div class="v2-error">Aucune fiche sélectionnée. Retourne en P5/P6 pour choisir des opérations CEE.</div>'; return; }
 
@@ -19600,14 +19626,14 @@ window.V2 = {
   // ═══════════════════════════════════════════════════════════════════
   // P4 — SÉLECTION PRIMES
   // ═══════════════════════════════════════════════════════════════════
-  renderP4() {
+  async renderP4() {
     // V37.4.8 — renderP4 utilisé dans P5+P6 séparément, mais helper de base ici cible un container passé en param
     // Pour rétro-compat : si appelé sans target, on tombe sur v2p5content (qui contient maintenant Primes 0€)
     var c = arguments[0] && arguments[0].targetId ? document.getElementById(arguments[0].targetId) : document.getElementById('v2p5content');
     if (!c) { console.warn('[V2.renderP4] v2p5content introuvable'); return; }
     if (!this.state.pack.length) {
-      c.innerHTML = '<div class="v2-error">Aucune fiche éligible — fais d\'abord P1 + P2 + P4 (analyse moteur) pour calculer le pack.</div>';
-      return;
+      if (this.state.profil) { var ok = await this._ensurePack(c.id || 'v2p5content'); if (!ok) return; }
+      else { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
     }
     var sorted = this.state.pack.slice().sort((a,b) => (b.prime_obligé_eur || b.prime_eur || 0) - (a.prime_obligé_eur || a.prime_eur || 0));
     if (this.state.selected.size === 0 && !this.state._p4Init) {
@@ -19745,9 +19771,12 @@ window.V2 = {
     } catch(e) { console.warn('[auto-select]', e); }
   },
 
-  _renderPrimesZero() {
+  async _renderPrimesZero() {
     var c = document.getElementById('v2p5content'); if (!c) return;
-    if (!this.state.pack.length) { c.innerHTML = '<div class="v2-error">Aucune fiche éligible. Fais d\'abord P1+P2+P4.</div>'; return; }
+    if (!this.state.pack.length) {
+      if (this.state.profil) { var ok = await this._ensurePack('v2p5content'); if (!ok) return; }
+      else { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
+    }
     // Sync STATE V1 pour utiliser getGlobalCalc
     this._syncToV1State();
     // V38.18 — Pré-cochage NAF auto (fiches score >=80 du naf_to_fiches.json)
@@ -21989,11 +22018,11 @@ window.V2 = {
   // V38.13 — _renderOperationsAvecRAC : fiches couverture < 90%
   // Pendant inverse de Primes 0€. Pitch leasing 5-10 ans + financement vert.
   // ════════════════════════════════════════════════════════════════
-  _renderOperationsAvecRAC() {
+  async _renderOperationsAvecRAC() {
     var c = document.getElementById('v2p19content'); if (!c) return;
     if (!this.state.pack || !this.state.pack.length) {
-      c.innerHTML = '<div class="v2-error">Aucune fiche éligible. Fais d\'abord P1+P2+P4.</div>';
-      return;
+      if (this.state.profil) { var ok = await this._ensurePack('v2p19content'); if (!ok) return; }
+      else { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
     }
     this._syncToV1State();
     var fichesAvecRac = [];
@@ -22056,9 +22085,12 @@ window.V2 = {
     c.innerHTML = html;
   },
 
-  _renderPrimesReco() {
+  async _renderPrimesReco() {
     var c = document.getElementById('v2p6content'); if (!c) return;
-    if (!this.state.pack.length) { c.innerHTML = '<div class="v2-error">Aucune fiche éligible. Fais d\'abord P1+P2+P4.</div>'; return; }
+    if (!this.state.pack.length) {
+      if (this.state.profil) { var ok = await this._ensurePack('v2p6content'); if (!ok) return; }
+      else { c.innerHTML = '<div class="v2-error">Identifie d\'abord un prospect en P1.</div>'; return; }
+    }
     this._syncToV1State();
     var p = this.state.profil || {}; var a = this.state.answers || {};
     var fichesReco = [];
