@@ -434,6 +434,14 @@ def doc_devis(client: ClientHeader, op: Operation, em: Emetteur,
 <h1>Devis n° {_e(devis_num)}</h1>
 {_header_block(client, em, "DEVIS", devis_num)}
 
+<p style="border:2px solid #1f4068; padding:10px; background:#f4f7fb; font-size:13px;">
+  <b>Opération réalisée dans le cadre du dispositif des Certificats d'Économies d'Énergie</b>
+  (art. L. 221-1 et suivants du Code de l'énergie, période P6 — arrêté du 21/12/2025).<br>
+  Qualification RGE : {_e(admin.rge_qualification or '(à renseigner)')}
+  n° {_e(admin.rge_numero or '(à renseigner)')}
+  — valide jusqu'au {_e(admin.rge_validite_fin or '(à renseigner)')}.
+</p>
+
 <h2>Chantier</h2>
 <table>
   <tr><th>Désignation</th><td>{_e(op.fiche)} — Mise en place d'isolant sous plancher bas vide sanitaire</td></tr>
@@ -470,9 +478,12 @@ def doc_devis(client: ClientHeader, op: Operation, em: Emetteur,
 {_bloc_admin(admin)}
 
 <p style="margin-top:14px; font-size:12px;">
-  Prime CEE {_e(disp.delegataire_nom)} {('- '+_e(disp.delegataire_ref)) if disp.delegataire_ref else ''}
-  d'un montant de {calc['prime_obligé_eur']:,.2f} € — TVA non applicable.<br>
-  Assurance RC + décennale : {_e(em.assureur)} — {_e(em.assureur_adresse)}.
+  Prime CEE versée dans le cadre du dispositif des CEE par
+  {_e(disp.delegataire_nom or '(délégataire à renseigner)')}
+  {('— réf ' + _e(disp.delegataire_ref)) if disp.delegataire_ref else ''}
+  d'un montant de <b>{calc['prime_obligé_eur']:,.2f} €</b> — TVA non applicable.<br>
+  Assurance RC + décennale : {_e(em.assureur)} — {_e(em.assureur_adresse)}.<br>
+  Décennale n° {_e(admin.assureur_decennale_num or '(à renseigner)')}.
 </p>
 
 {_bloc_commission_interne(calc, admin) if vue == 'interne' else ''}
@@ -574,13 +585,30 @@ def doc_ah(client: ClientHeader, op: Operation, em: Emetteur,
 {_bloc_dispositif(disp)}
 {_bloc_admin(admin)}
 
-<h2>Partie B — Engagements du bénéficiaire</h2>
+<h2>Partie B — Rôle actif et incitatif</h2>
+<p style="border:2px solid #1f4068; padding:10px; background:#f4f7fb;">
+  Le bénéficiaire, <b>{_e(client.raison_sociale)}</b>, déclare avoir été informé par
+  <b>{_e(disp.delegataire_nom or disp.obligé_nom or '(demandeur à renseigner)')}</b>
+  du dispositif des Certificats d'Économies d'Énergie (articles L. 221-1 et suivants du
+  Code de l'énergie) <b>préalablement à l'acceptation du devis</b>
+  {('signé le ' + _e(admin.devis_date)) if admin.devis_date else '(date à compléter)'}.<br>
+  <b>Nature de la contribution :</b> versement d'une prime d'un montant de
+  <b>{calc.get('prime_obligé_eur',0):,.2f} €</b> (soit {calc.get('mwhc',0):,.1f} MWhc ≈
+  {calc.get('mwhc',0)*1000:,.0f} kWhc cumac), déduite du coût des travaux conformément au
+  devis n° {_e(devis_num or '—')}.<br>
+  Cette incitation a été déterminante dans la décision d'engager l'opération
+  d'économies d'énergie (arrêté du 4 septembre 2014 modifié, art. 2).
+</p>
+
+<h2>Partie C — Engagements du bénéficiaire</h2>
 <p>Je soussigné(e), <b>{_e(client.representant_civilite)} {_e(client.representant_prenom)} {_e(client.representant_nom)}</b>,
   agissant en qualité de <b>{_e(client.representant_fonction)}</b> de
   <b>{_e(client.raison_sociale)}</b> (SIRET {_e(client.siret) or "⚠️ À COMPLÉTER 14 chiffres"}),
   atteste sur l'honneur :</p>
 <ul>
   <li>être bénéficiaire des travaux réalisés à l'adresse mentionnée ci-dessus ;</li>
+  <li>avoir reçu l'offre de contribution CEE mentionnée ci-dessus <b>avant</b> la signature
+      du devis d'engagement des travaux ;</li>
   <li>n'avoir signé aucune attestation similaire pour la même opération avec une autre
       personne morale, conformément à l'article L. 221-7 du Code de l'énergie et à
       l'article 441-7 du Code pénal (faux et usage de faux) ;</li>
@@ -594,13 +622,22 @@ def doc_ah(client: ClientHeader, op: Operation, em: Emetteur,
       justificatifs (devis, facture, DOE, photos avant/après).</li>
 </ul>
 
-<h2>Partie C — Engagements du professionnel</h2>
+<h2>Partie D — Engagements du professionnel</h2>
 <p>{_e(em.raison_sociale)} (SIRET {_e(em.siret)}), représentée par {_e(em.representant_nom)}
-  ({_e(em.representant_fonction)}), atteste avoir réalisé l'opération conformément à la
-  fiche {_e(op.fiche)} en vigueur sur la période P6 du dispositif CEE (arrêté du
-  21 décembre 2025), avoir transmis exclusivement les documents de monétisation à
-  {_e(disp.delegataire_nom or '(délégataire)')}, et n'avoir signé aucune attestation
-  similaire pour la même opération avec une autre entité.</p>
+  ({_e(em.representant_fonction)}), atteste :</p>
+<ul>
+  <li>avoir réalisé l'opération conformément à la fiche {_e(op.fiche)} en vigueur sur la
+      période P6 du dispositif CEE (arrêté du 21 décembre 2025) ;</li>
+  <li>être titulaire d'une qualification RGE {_e(admin.rge_qualification or '(à renseigner)')}
+      n° {_e(admin.rge_numero or '(à renseigner)')}
+      valide jusqu'au {_e(admin.rge_validite_fin or '(à renseigner)')} ;</li>
+  <li>être couvert par une assurance décennale auprès de {_e(em.assureur)}
+      — {_e(em.assureur_adresse)} ;</li>
+  <li>avoir transmis exclusivement les documents de monétisation à
+      {_e(disp.delegataire_nom or '(délégataire à renseigner)')} ;</li>
+  <li>n'avoir signé aucune attestation similaire pour la même opération
+      avec une autre entité.</li>
+</ul>
 
 <h2>Mentions CNIL</h2>
 <p style="font-size:12px;">Les informations recueillies font l'objet d'un traitement informatique
