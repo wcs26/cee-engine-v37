@@ -114,9 +114,12 @@ def _get_siret_gouv(siret):
         return _siret_gouv_cache[siret]
 
     url = f"https://recherche-entreprises.api.gouv.fr/search?q={siret}&page=1&per_page=1"
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    # V46.8 E5 fix — proper SSL verification
+    try:
+        import certifi
+        ctx = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        ctx = ssl.create_default_context()
 
     for attempt in range(3):
         try:
@@ -284,48 +287,53 @@ def resolve_energie(bdnb, naf):
 GISEMENTS = {
     "tertiaire": {
         "commerce": [
-            {"type": "eclairage", "fiches": ["BAT-EQ-127"], "roi": 1},
-            {"type": "climatisation", "fiches": ["BAT-TH-145"], "roi": 2},
+            {"type": "eclairage", "fiches": ["BAT-EQ-129"], "roi": 1},  # V46.8 — BAT-EQ-127 LED abrogée 02/2026
+            {"type": "froid_commercial", "fiches": ["BAT-EQ-124", "BAT-EQ-130"], "roi": 2},  # V46.8 fix — was IND-UT-134 (mesurage, pas froid)
             {"type": "chauffage", "fiches": ["BAT-TH-104"], "roi": 2},
             {"type": "GTB", "fiches": ["BAT-TH-116"], "roi": 3},
-            {"type": "froid_commercial", "fiches": ["IND-UT-134"], "roi": 4},
         ],
         "bureaux": [
-            {"type": "eclairage", "fiches": ["BAT-EQ-127"], "roi": 1},
-            {"type": "GTB", "fiches": ["BAT-TH-116", "BAT-TH-145"], "roi": 3},
+            {"type": "eclairage", "fiches": ["BAT-EQ-129"], "roi": 1},  # V46.8 — BAT-EQ-127 LED abrogée 02/2026
+            {"type": "GTB", "fiches": ["BAT-TH-116"], "roi": 3},  # V46.8 fix — removed BAT-TH-145 (froid, pas GTB)
             {"type": "chauffage", "fiches": ["BAT-TH-104"], "roi": 2},
             {"type": "isolation", "fiches": ["BAT-EN-101", "BAT-EN-102"], "roi": 3},
         ],
         "sante": [
-            {"type": "eclairage", "fiches": ["BAT-EQ-127"], "roi": 1},
-            {"type": "GTB", "fiches": ["BAT-TH-145"], "roi": 3},
+            {"type": "eclairage", "fiches": ["BAT-EQ-129"], "roi": 1},  # V46.8 — BAT-EQ-127 LED abrogée 02/2026
+            {"type": "GTB", "fiches": ["BAT-TH-116"], "roi": 3},  # V46.8 fix — was BAT-TH-145 (froid, pas GTB)
             {"type": "chauffage", "fiches": ["BAT-TH-104"], "roi": 2},
         ],
         "hebergement": [
-            {"type": "eclairage", "fiches": ["BAT-EQ-127"], "roi": 1},
+            {"type": "eclairage", "fiches": ["BAT-EQ-129"], "roi": 1},  # V46.8 — BAT-EQ-127 LED abrogée 02/2026
+            {"type": "chauffage", "fiches": ["BAT-TH-104"], "roi": 2},
+            {"type": "isolation", "fiches": ["BAT-EN-101", "BAT-EN-102"], "roi": 3},
+        ],
+        "enseignement": [  # V46.8 ajout — NAF 85 (éducation)
+            {"type": "eclairage", "fiches": ["BAT-EQ-129"], "roi": 1},
+            {"type": "GTB", "fiches": ["BAT-TH-116"], "roi": 3},
             {"type": "chauffage", "fiches": ["BAT-TH-104"], "roi": 2},
             {"type": "isolation", "fiches": ["BAT-EN-101", "BAT-EN-102"], "roi": 3},
         ],
     },
     "industrie": {
         "agroalimentaire": [
-            {"type": "air_comprime", "fiches": ["IND-UT-117"], "roi": 5},
-            {"type": "moteurs", "fiches": ["IND-UT-113"], "roi": 4},
-            {"type": "recuperation_chaleur", "fiches": ["IND-UT-117"], "roi": 5},
-            {"type": "froid_industriel", "fiches": ["IND-UT-134"], "roi": 5},
+            {"type": "air_comprime", "fiches": ["IND-UT-103", "IND-UT-108"], "roi": 5},  # V46.8 fix — IND-UT-117 inactive
+            {"type": "moteurs", "fiches": ["IND-UT-102", "IND-UT-132"], "roi": 4},  # V46.8 fix — was IND-UT-113 (récup chaleur, pas moteur)
+            {"type": "recuperation_chaleur", "fiches": ["IND-UT-113"], "roi": 5},  # V46.8 fix — IND-UT-117 inactive, IND-UT-113 correct ici
+            {"type": "froid_industriel", "fiches": ["IND-UT-109", "IND-UT-116"], "roi": 5},  # V46.8 fix — was IND-UT-134 (mesurage, pas froid)
         ],
         "metal": [
-            {"type": "moteurs", "fiches": ["IND-UT-113"], "roi": 5},
-            {"type": "air_comprime", "fiches": ["IND-UT-117"], "roi": 5},
+            {"type": "moteurs", "fiches": ["IND-UT-102", "IND-UT-132"], "roi": 5},  # V46.8 fix
+            {"type": "air_comprime", "fiches": ["IND-UT-103", "IND-UT-108"], "roi": 5},  # V46.8 fix
         ],
         "chimie": [
-            {"type": "recuperation_chaleur", "fiches": ["IND-UT-117"], "roi": 5},
-            {"type": "moteurs", "fiches": ["IND-UT-113"], "roi": 4},
-            {"type": "froid_industriel", "fiches": ["IND-UT-134"], "roi": 4},
+            {"type": "recuperation_chaleur", "fiches": ["IND-UT-113"], "roi": 5},  # V46.8 fix
+            {"type": "moteurs", "fiches": ["IND-UT-102", "IND-UT-132"], "roi": 4},  # V46.8 fix
+            {"type": "froid_industriel", "fiches": ["IND-UT-109", "IND-UT-116"], "roi": 4},  # V46.8 fix
         ],
         "general": [
-            {"type": "moteurs", "fiches": ["IND-UT-113"], "roi": 4},
-            {"type": "air_comprime", "fiches": ["IND-UT-117"], "roi": 4},
+            {"type": "moteurs", "fiches": ["IND-UT-102", "IND-UT-132"], "roi": 4},  # V46.8 fix
+            {"type": "air_comprime", "fiches": ["IND-UT-103", "IND-UT-108"], "roi": 4},  # V46.8 fix
         ],
     },
     "agriculture": {
@@ -427,30 +435,41 @@ GISEMENTS = {
 # NAF → (secteur, sous-secteur)
 NAF_TO_GISEMENT = {
     # Tertiaire
-    "47": ("tertiaire", "commerce"),
+    "45": ("tertiaire", "commerce"),      # V46.8 ajout — commerce auto/moto
     "46": ("tertiaire", "commerce"),
-    "56": ("tertiaire", "commerce"),
+    "47": ("tertiaire", "commerce"),
     "55": ("tertiaire", "hebergement"),
+    "56": ("tertiaire", "hebergement"),    # V46.8 fix — restauration ≈ hôtellerie (cuisine, ECS, HVAC)
     "62": ("tertiaire", "bureaux"),
     "69": ("tertiaire", "bureaux"),
     "70": ("tertiaire", "bureaux"),
     "71": ("tertiaire", "bureaux"),
+    "85": ("tertiaire", "enseignement"),   # V46.8 ajout — éducation
     "86": ("tertiaire", "sante"),
     "87": ("tertiaire", "sante"),
+    "88": ("tertiaire", "sante"),          # V46.8 ajout — action sociale sans hébergement
     # Industrie
     "10": ("industrie", "agroalimentaire"),
     "11": ("industrie", "agroalimentaire"),
-    "25": ("industrie", "metal"),
-    "24": ("industrie", "metal"),
+    "13": ("industrie", "general"),        # V46.8 ajout — textile
+    "14": ("industrie", "general"),        # V46.8 ajout — habillement
+    "15": ("industrie", "general"),        # V46.8 ajout — cuir
+    "16": ("industrie", "general"),        # V46.8 ajout — bois
+    "17": ("industrie", "general"),        # V46.8 ajout — papier
     "20": ("industrie", "chimie"),
     "21": ("industrie", "chimie"),
     "22": ("industrie", "general"),
     "23": ("industrie", "general"),
+    "24": ("industrie", "metal"),
+    "25": ("industrie", "metal"),
     "26": ("industrie", "general"),
     "27": ("industrie", "general"),
     "28": ("industrie", "general"),
     "29": ("industrie", "general"),
     "30": ("industrie", "general"),
+    "31": ("industrie", "general"),        # V46.8 ajout — meubles
+    "32": ("industrie", "general"),        # V46.8 ajout — autres industries
+    "33": ("industrie", "general"),        # V46.8 ajout — réparation/installation machines
     # Agriculture
     "01": ("agriculture", "cultures"),
     "02": ("agriculture", "cultures"),
@@ -461,6 +480,13 @@ NAF_TO_GISEMENT = {
     "51": ("transport", "general"),
     "52": ("transport", "general"),
     "53": ("transport", "general"),
+}
+
+# V46.7 — Mapping sous-secteur NAF → activity_sector FOST pour sect_factors
+_SOUS_SECTEUR_TO_ACTIVITY = {
+    "commerce": "commerce", "hebergement": "hotellerie", "restauration": "restauration",
+    "bureaux": "bureaux", "sante": "sante", "enseignement": "enseignement",
+    "sport": "sport", "culture": "culture", "social": "social",
 }
 
 
@@ -797,6 +823,8 @@ def moteur_expert_v2(entreprise, surface, energie, departement):
 
     _, sous_secteur = NAF_TO_GISEMENT.get(naf[:2], ("tertiaire", "standard"))
 
+    activity_sector = _SOUS_SECTEUR_TO_ACTIVITY.get(sous_secteur, "autres")
+
     for fe in fiches_eligibles:
         ref = fe["ref"]
         fiche = fiches_db.get(ref)
@@ -807,10 +835,11 @@ def moteur_expert_v2(entreprise, surface, energie, departement):
             continue
 
         # Calcul cumac
+        quantite_est = 0  # V46.8 — init before type branch to prevent latent NameError
         if fiche.get("type") == "complexe":
             cumac = 0  # besoin réponses client
         elif fiche.get("type") == "surface":
-            cu = get_cumac(fiche, zone, energie)
+            cu = get_cumac(fiche, zone, energie, activity_sector=activity_sector)
             # V39.1.2 FIX : surface_ratio (fenêtres/capteurs/lanterneaux où m² fiche ≠ m² bâtiment).
             # AVANT : prime ×5 à ×50 trop élevée (BAT-EQ-129 ratio=0.05 → 2.8M kWhc au lieu de 140k).
             # APRÈS : aligné sur compute() du moteur_cee_master qui applique déjà ce ratio.
@@ -822,7 +851,7 @@ def moteur_expert_v2(entreprise, surface, energie, departement):
             usage_factor = apply_usage_factor(fe.get("sous_activite", ""), naf)
             quantite_est = estimate_quantites(surface, fe.get("sous_activite", "general"), sous_secteur)
             quantite_est = max(1, int(quantite_est * usage_factor))
-            cu = get_cumac(fiche, zone, energie)
+            cu = get_cumac(fiche, zone, energie, activity_sector=activity_sector)
             if cu:
                 fparams = fiche.get("params", [])
                 if "puissance" in fparams and "quantite" in fparams:
@@ -975,19 +1004,22 @@ def moteur_expert(entreprise, surface, energie, departement):
             if not is_eligible(fiche, params):
                 continue
 
-            # Cumac
-            cu = get_cumac(fiche, zone, energie)
-            if not cu:
-                continue
-
             # Résoudre sous-secteur pour estimation
             naf = entreprise.get("naf", "")
             _, sous_secteur = NAF_TO_GISEMENT.get(naf[:2], ("tertiaire", "standard"))
+            activity_sector = _SOUS_SECTEUR_TO_ACTIVITY.get(sous_secteur, "autres")
+
+            # Cumac
+            cu = get_cumac(fiche, zone, energie, activity_sector=activity_sector)
+            if not cu:
+                continue
 
             usage_factor = apply_usage_factor(g["type"], naf)
 
             if fiche["type"] == "surface":
-                cumac = compute_cumac(cu, surface)
+                ratio = fiche.get("surface_ratio")
+                effective_surface = surface * ratio if (ratio and 0 < ratio < 1) else surface
+                cumac = compute_cumac(cu, effective_surface)
             else:
                 quantite_est = estimate_quantites(surface, g["type"], sous_secteur)
                 quantite_est = int(quantite_est * usage_factor)

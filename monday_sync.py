@@ -33,11 +33,13 @@ def _monday_token() -> str:
 
 
 def _ssl_ctx():
+    # V46.8 E5 fix — proper SSL verification
     import ssl
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
 
 
 def _monday_query(query: str, variables: dict | None = None) -> dict:

@@ -61,9 +61,12 @@ SYSTEM_PROMPT = (
 
 def _call_ai(which: str, user_msg: str, diag_context: dict, history: list) -> tuple[dict | None, str | None]:
     """Appelle l'IA choisie, renvoie (answer_dict, error)."""
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    # V46.8 E5 fix — proper SSL verification
+    try:
+        import certifi
+        ctx = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        ctx = ssl.create_default_context()
 
     ctx_str = json.dumps(diag_context, ensure_ascii=False)[:3000]  # cap taille
     enriched_user = f"[CONTEXTE DIAGNOSTIC]\n{ctx_str}\n\n[QUESTION]\n{user_msg}"

@@ -1590,9 +1590,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -1625,9 +1622,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -1660,9 +1654,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -1694,9 +1685,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -2276,9 +2264,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -2312,9 +2297,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -3320,20 +3302,19 @@
       "surface"
     ],
     "cumac_unitaire": {
-      "H1": 6200,
-      "H2": 5050,
-      "H3": 3400,
-      "DOM": 2270
+      "H1": 5300,
+      "H2": 4300,
+      "H3": 2900,
+      "DOM": 0
     },
     "unite": "kWhc par m²",
     "unite_oracle": "m²",
-    "duree_vie": 15,
+    "duree_vie": 30,
     "conditions": {
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [],
@@ -3350,7 +3331,15 @@
     },
     "note": "vA54.3 01/01/2024",
     "surface_ratio": 0.2,
-    "surface_ratio_note": "m² opération = surface_ratio × surface bâtiment (V37 FIX)"
+    "surface_ratio_note": "m² opération = surface_ratio × surface bâtiment (V37 FIX)",
+    "sect_factors": {
+      "bureaux": 0.6,
+      "enseignement": 0.6,
+      "commerces": 0.6,
+      "hotellerie_restauration": 0.7,
+      "sante": 1.3,
+      "autres": 0.6
+    }
   },
   {
     "ref": "BAT-EN-105",
@@ -3372,9 +3361,6 @@
     "duree_vie": 15,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -3393,27 +3379,26 @@
   },
   {
     "ref": "BAT-EN-106",
-    "nom": "Isolation murs tertiaire DOM",
+    "nom": "Isolation combles/toitures tertiaire DOM",
     "secteur": "BAT",
     "sous_secteur": "EN",
-    "type": "surface",
+    "type": "complexe",
     "params": [
+      "secteur",
+      "etat_batiment",
       "surface"
     ],
     "cumac_unitaire": {
       "H1": 0,
       "H2": 0,
       "H3": 0,
-      "DOM": 1130
+      "DOM": 1400
     },
     "unite": "kWhc par m²",
     "unite_oracle": "m²",
     "duree_vie": 30,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -3428,7 +3413,39 @@
       "isolation_enveloppe"
     ],
     "cofrac": true,
-    "note": "vA64.3 01/01/2025 [V26:ajouté]"
+    "note": "vA64.3 01/01/2025 [V26:ajouté]",
+    "mode_calcul": "table_2d",
+    "variables": [
+      "secteur",
+      "etat_batiment",
+      "surface"
+    ],
+    "table_cumac": {
+      "Bureaux": {
+        "existant": 1400,
+        "neuf": 1000
+      },
+      "Commerce": {
+        "existant": 1800,
+        "neuf": 1300
+      },
+      "Hotellerie": {
+        "existant": 2800,
+        "neuf": 2000
+      },
+      "Enseignement": {
+        "existant": 1600,
+        "neuf": 1100
+      },
+      "Sante": {
+        "existant": 2500,
+        "neuf": 1800
+      },
+      "Autres": {
+        "existant": 1400,
+        "neuf": 1000
+      }
+    }
   },
   {
     "ref": "BAT-EN-107",
@@ -3475,27 +3492,26 @@
   },
   {
     "ref": "BAT-EN-108",
-    "nom": "Isolation plancher tertiaire DOM",
+    "nom": "Isolation murs tertiaire DOM",
     "secteur": "BAT",
     "sous_secteur": "EN",
-    "type": "surface",
+    "type": "complexe",
     "params": [
+      "secteur",
+      "etat_batiment",
       "surface"
     ],
     "cumac_unitaire": {
       "H1": 0,
       "H2": 0,
       "H3": 0,
-      "DOM": 1700
+      "DOM": 920
     },
     "unite": "kWhc par m²",
     "unite_oracle": "m²",
     "duree_vie": 30,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -3510,7 +3526,39 @@
       "isolation_enveloppe"
     ],
     "cofrac": true,
-    "note": "vA64.4 01/01/2025 [V26:ajouté]"
+    "note": "vA64.4 01/01/2025 [V26:ajouté]",
+    "mode_calcul": "table_2d",
+    "variables": [
+      "secteur",
+      "etat_batiment",
+      "surface"
+    ],
+    "table_cumac": {
+      "Bureaux": {
+        "existant": 920,
+        "neuf": 660
+      },
+      "Commerce": {
+        "existant": 760,
+        "neuf": 540
+      },
+      "Hotellerie": {
+        "existant": 1400,
+        "neuf": 1000
+      },
+      "Enseignement": {
+        "existant": 810,
+        "neuf": 580
+      },
+      "Sante": {
+        "existant": 1300,
+        "neuf": 960
+      },
+      "Autres": {
+        "existant": 760,
+        "neuf": 540
+      }
+    }
   },
   {
     "ref": "BAT-EN-109",
@@ -3532,9 +3580,6 @@
     "duree_vie": 30,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -3589,18 +3634,20 @@
   },
   {
     "ref": "BAT-EN-111",
-    "nom": "Revêtements réflectifs toiture",
+    "nom": "Fenêtre pariétodynamique tertiaire",
     "secteur": "BAT",
     "sous_secteur": "EN",
-    "type": "surface",
+    "type": "complexe",
     "params": [
+      "secteur",
+      "zone_climatique",
       "surface"
     ],
     "cumac_unitaire": {
-      "H1": 0,
-      "H2": 0,
-      "H3": 0,
-      "DOM": 1400
+      "H1": 3300,
+      "H2": 2800,
+      "H3": 2100,
+      "DOM": 0
     },
     "unite": "kWhc par m²",
     "unite_oracle": "m²",
@@ -3609,8 +3656,7 @@
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [
@@ -3622,7 +3668,45 @@
     "categorie": "Enveloppe",
     "gisements": [
       "isolation_enveloppe"
-    ]
+    ],
+    "mode_calcul": "table_2d",
+    "variables": [
+      "secteur",
+      "zone_climatique",
+      "surface"
+    ],
+    "table_cumac": {
+      "Bureaux": {
+        "H1": 3300,
+        "H2": 2800,
+        "H3": 2100
+      },
+      "Hotellerie": {
+        "H1": 3700,
+        "H2": 3200,
+        "H3": 2300
+      },
+      "Commerces": {
+        "H1": 3300,
+        "H2": 2900,
+        "H3": 2100
+      },
+      "Enseignement": {
+        "H1": 4000,
+        "H2": 3500,
+        "H3": 2500
+      },
+      "Sante": {
+        "H1": 6600,
+        "H2": 5500,
+        "H3": 3900
+      },
+      "Autres": {
+        "H1": 3300,
+        "H2": 2800,
+        "H3": 2100
+      }
+    }
   },
   {
     "ref": "BAT-EN-112",
@@ -3630,7 +3714,7 @@
     "secteur": "BAT",
     "sous_secteur": "EN",
     "type": "surface",
-    "duree_vie": null,
+    "duree_vie": 20,
     "actif": true,
     "conditions_texte": [],
     "cumac_unitaire": {
@@ -4483,25 +4567,24 @@
     "nom": "Abaissement T° retour réseau chaleur",
     "secteur": "BAT",
     "sous_secteur": "SE",
-    "type": "unitaire",
+    "type": "surface",
     "params": [
-      "nb_logements"
+      "surface"
     ],
     "cumac_unitaire": {
-      "H1": 7200,
-      "H2": 5900,
-      "H3": 4200,
-      "DOM": 2800
+      "H1": 130,
+      "H2": 110,
+      "H3": 72,
+      "DOM": 0
     },
-    "unite": "kWhc par logement",
-    "unite_oracle": "logement",
-    "duree_vie": 15,
+    "unite": "kWhc par m²",
+    "unite_oracle": "m²",
+    "duree_vie": 12,
     "conditions": {
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [],
@@ -4509,7 +4592,15 @@
     "categorie": "Services",
     "gisements": [
       "reseau_chaleur"
-    ]
+    ],
+    "sect_factors": {
+      "bureaux": 1.2,
+      "enseignement": 0.8,
+      "commerces": 0.9,
+      "hotellerie_restauration": 1.3,
+      "sante": 1.0,
+      "autres": 0.8
+    }
   },
   {
     "ref": "BAT-TH-101",
@@ -4595,20 +4686,19 @@
       "surface"
     ],
     "cumac_unitaire": {
-      "H1": 5200,
-      "H2": 4200,
-      "H3": 3000,
-      "DOM": 2000
+      "H1": 210,
+      "H2": 170,
+      "H3": 110,
+      "DOM": 0
     },
     "unite": "kWhc par m²",
     "unite_oracle": "m²",
-    "duree_vie": 15,
+    "duree_vie": 50,
     "conditions": {
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [],
@@ -4616,7 +4706,15 @@
     "categorie": "Thermique",
     "gisements": [
       "chauffage_batiment"
-    ]
+    ],
+    "sect_factors": {
+      "bureaux": 1.2,
+      "enseignement": 0.8,
+      "commerces": 0.9,
+      "hotellerie_restauration": 1.3,
+      "sante": 0.9,
+      "autres": 0.8
+    }
   },
   {
     "ref": "BAT-TH-104",
@@ -4661,25 +4759,24 @@
     "nom": "Radiateur basse température",
     "secteur": "BAT",
     "sous_secteur": "TH",
-    "type": "unitaire",
+    "type": "surface",
     "params": [
-      "quantite"
+      "surface"
     ],
     "cumac_unitaire": {
-      "H1": 470,
-      "H2": 380,
-      "H3": 270,
-      "DOM": 180
+      "H1": 56,
+      "H2": 46,
+      "H3": 31,
+      "DOM": 0
     },
-    "unite": "kWhc par unité",
-    "unite_oracle": "unité",
-    "duree_vie": 15,
+    "unite": "kWhc par m²",
+    "unite_oracle": "m²",
+    "duree_vie": 35,
     "conditions": {
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [],
@@ -4687,7 +4784,15 @@
     "categorie": "Thermique",
     "gisements": [
       "chauffage_batiment"
-    ]
+    ],
+    "sect_factors": {
+      "bureaux": 1.2,
+      "enseignement": 0.8,
+      "commerces": 0.9,
+      "hotellerie_restauration": 1.3,
+      "sante": 1.0,
+      "autres": 0.8
+    }
   },
   {
     "ref": "BAT-TH-108",
@@ -4787,25 +4892,24 @@
     "nom": "Récupérateur chaleur condensation",
     "secteur": "BAT",
     "sous_secteur": "TH",
-    "type": "unitaire",
+    "type": "surface",
     "params": [
-      "puissance"
+      "surface"
     ],
     "cumac_unitaire": {
-      "H1": 8100,
-      "H2": 6600,
-      "H3": 4800,
-      "DOM": 3200
+      "H1": 150,
+      "H2": 130,
+      "H3": 80,
+      "DOM": 0
     },
-    "unite": "kWhc par kW",
-    "unite_oracle": "kW",
-    "duree_vie": 15,
+    "unite": "kWhc par m²",
+    "unite_oracle": "m²",
+    "duree_vie": 11,
     "conditions": {
       "zone": [
         "H1",
         "H2",
-        "H3",
-        "DOM"
+        "H3"
       ]
     },
     "conditions_texte": [],
@@ -4813,7 +4917,16 @@
     "categorie": "Thermique",
     "gisements": [
       "chauffage_batiment"
-    ]
+    ],
+    "sect_factors": {
+      "bureaux": 1.2,
+      "enseignement": 0.8,
+      "commerces": 0.9,
+      "hotellerie_restauration": 1.4,
+      "sante": 1.0,
+      "autres": 0.8
+    },
+    "note_audit": "Dual-table fiche: chauffage seul (default) vs chauffage+ECS. Full model with R coefficient pending bat_th_official integration."
   },
   {
     "ref": "BAT-TH-111",
@@ -4976,9 +5089,6 @@
     "duree_vie": 9,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -5185,9 +5295,6 @@
     "duree_vie": 20,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -5207,12 +5314,13 @@
   },
   {
     "ref": "BAT-TH-122",
-    "nom": "Programmateur intermittence clim DOM",
+    "nom": "Programmateur intermittence climatisation DOM",
     "secteur": "BAT",
     "sous_secteur": "TH",
     "type": "complexe",
     "params": [
-      "quantite"
+      "secteur",
+      "surface"
     ],
     "cumac_unitaire": {
       "H1": 0,
@@ -5220,14 +5328,11 @@
       "H3": 0,
       "DOM": 2400
     },
-    "unite": "kWhc par unité",
-    "unite_oracle": "unité",
+    "unite": "kWhc par m²",
+    "unite_oracle": "m²",
     "duree_vie": 12,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -5243,7 +5348,8 @@
     "note": "[V26:ajouté]",
     "mode_calcul": "table_str",
     "variables": [
-      "application"
+      "secteur",
+      "surface"
     ],
     "audit": {
       "deactivated_V39_0_7": "type=complexe sans table_cumac ni formule → compute() retournait 0€. Réactiver après lookup table_cumac ADEME.",
@@ -5539,9 +5645,6 @@
     "duree_vie": 10,
     "conditions": {
       "zone": [
-        "H1",
-        "H2",
-        "H3",
         "DOM"
       ]
     },
@@ -6061,7 +6164,7 @@
     "nom": "Chaudière biomasse collective tertiaire",
     "secteur": "BAT",
     "sous_secteur": "TH",
-    "type": "complexe",
+    "type": "unitaire",
     "params": [
       "puissance"
     ],
@@ -6611,7 +6714,7 @@
     "params": [
       "puissance"
     ],
-    "duree_vie": null,
+    "duree_vie": 14,
     "actif": true,
     "conditions": {},
     "conditions_texte": [
@@ -6650,7 +6753,7 @@
     "secteur": "IND",
     "sous_secteur": "BA",
     "type": "surface",
-    "duree_vie": null,
+    "duree_vie": 17,
     "actif": true,
     "conditions_texte": [],
     "cumac_unitaire": {
@@ -7897,7 +8000,7 @@
     "nom": "Moteur asynchrone IE4",
     "secteur": "IND",
     "sous_secteur": "UT",
-    "type": "complexe",
+    "type": "unitaire",
     "params": [
       "puissance"
     ],
@@ -7999,7 +8102,7 @@
     "nom": "Système pilotage moteur récupération",
     "secteur": "IND",
     "sous_secteur": "UT",
-    "type": "complexe",
+    "type": "unitaire",
     "params": [
       "puissance"
     ],

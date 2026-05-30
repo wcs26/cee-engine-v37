@@ -18,6 +18,8 @@
         }
       } catch(e) {}
     })();
+    // V46.8 E2 — Global XSS escape utility (available in all script blocks)
+    window._esc = function(s) { if (s == null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#x27;'); };
     // V39.0 — Tracking minimal (events → /api/track, fail silent)
     window.cumacTrack = function(event, props){
       try {
@@ -1342,7 +1344,7 @@
       <div class="logo">
         <div class="logo-dot"></div>
         <div class="logo-text"><span>Cumac</span> · WCS Oracle</div>
-        <span class="badge" title="Cumac V39.0 — Détection prédictive CEE indépendante. 0% commission par défaut.">V39.0 · 0% comm.</span>
+        <span class="badge" title="Cumac V47 — Détection prédictive CEE indépendante. 0% commission par défaut.">V47 · 0% comm.</span>
         <!-- V37.3.20 — Sélecteur de langue (drapeaux FR/EN/BG) -->
         <div style="display:flex;gap:4px;align-items:center;padding:4px 8px;background:var(--bg-primary);border:1px solid var(--border);border-radius:8px;" title="Choisir la langue d'affichage">
           <button onclick="setLang('fr')" id="flagFR" style="background:transparent;border:none;padding:2px 4px;cursor:pointer;font-size:14px;opacity:1;" title="Français">🇫🇷</button>
@@ -1422,7 +1424,7 @@
               b.textContent = icon + ' ' + (window.CEE_USER.name || window.CEE_USER.email) + ' (' + r + ')';
               if (nc) nc.style.display = 'none';
               if (c) c.style.display = 'block';
-              if (info) info.innerHTML = '<strong>' + (window.CEE_USER.name || '?') + '</strong><br><span style="color:var(--text-muted);">' + window.CEE_USER.email + ' · ' + r + '</span>';
+              if (info) info.innerHTML = '<strong>' + _esc(window.CEE_USER.name || '?') + '</strong><br><span style="color:var(--text-muted);">' + _esc(window.CEE_USER.email) + ' · ' + _esc(r) + '</span>';
               if (adm) {
                 if (r === 'admin') { adm.style.display = 'block'; loadPendingUsers(); }
                 else { adm.style.display = 'none'; }
@@ -1549,7 +1551,7 @@
               }
               box.innerHTML = '<div style="font-size:11px;font-weight:600;color:var(--accent-orange);margin-bottom:6px;">' + list.length + ' compte(s) en attente :</div>' + list.map(function(u){
                 return '<div style="padding:6px;margin:3px 0;background:var(--bg-tertiary);border-radius:4px;font-size:11px;">' +
-                       '<div><strong>' + (u.name||'?') + '</strong> · ' + u.email + '</div>' +
+                       '<div><strong>' + _esc(u.name||'?') + '</strong> · ' + _esc(u.email) + '</div>' +
                        '<div style="display:flex;gap:4px;margin-top:4px;">' +
                          '<button onclick="approveUser(\'' + u.email + '\')" style="flex:1;padding:3px;background:var(--accent-green);border:none;border-radius:3px;color:#000;font-size:11px;font-weight:600;cursor:pointer;">✓ Approuver</button>' +
                          '<button onclick="rejectUser(\'' + u.email + '\')" style="flex:1;padding:3px;background:var(--accent-red);border:none;border-radius:3px;color:#fff;font-size:11px;cursor:pointer;">✗ Rejeter</button>' +
@@ -2257,14 +2259,14 @@
                 return;
               }
               status.textContent = '✅ ' + d.nb_resultats + ' prospects similaires (NAF ' + d.criteres_lookalike.naf + ', dept ' + (d.criteres_lookalike.departement || '?') + ')';
-              var html = '<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Source : <strong>' + (d.source.nom || '?') + '</strong> (' + d.source.naf + ') · ' + d.rgpd + '</div><table style="width:100%;font-size:13px;border-collapse:collapse;">' +
+              var html = '<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Source : <strong>' + window._esc(d.source.nom || '?') + '</strong> (' + window._esc(d.source.naf) + ') · ' + window._esc(d.rgpd) + '</div><table style="width:100%;font-size:13px;border-collapse:collapse;">' +
                 '<thead><tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;"><th style="padding:6px 8px;">Nom</th><th style="padding:6px 8px;">SIRET</th><th style="padding:6px 8px;">Ville</th><th style="padding:6px 8px;">Action</th></tr></thead><tbody>';
               (d.prospects || []).forEach(function(p){
                 html += '<tr style="border-bottom:1px solid rgba(255,255,255,.04);">' +
-                  '<td style="padding:8px;font-weight:500;">' + (p.nom || '—') + '</td>' +
-                  '<td style="padding:8px;font-family:monospace;font-size:12px;">' + (p.siret || '—') + '</td>' +
-                  '<td style="padding:8px;color:var(--text-muted);">' + (p.code_postal || '') + ' ' + (p.ville || '') + '</td>' +
-                  '<td style="padding:8px;"><button onclick="document.getElementById(\'siret\').value=\'' + (p.siret || '') + '\';lookupSIRET();window.scrollTo({top:0,behavior:\'smooth\'});" style="padding:4px 10px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3);border-radius:6px;color:#58a6ff;font-size:11px;cursor:pointer;">→ Auditer</button></td>' +
+                  '<td style="padding:8px;font-weight:500;">' + window._esc(p.nom || '—') + '</td>' +
+                  '<td style="padding:8px;font-family:monospace;font-size:12px;">' + window._esc(p.siret || '—') + '</td>' +
+                  '<td style="padding:8px;color:var(--text-muted);">' + window._esc(p.code_postal || '') + ' ' + window._esc(p.ville || '') + '</td>' +
+                  '<td style="padding:8px;"><button onclick="document.getElementById(\'siret\').value=\'' + (p.siret || '').replace(/[^0-9]/g,'') + '\';lookupSIRET();window.scrollTo({top:0,behavior:\'smooth\'});" style="padding:4px 10px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3);border-radius:6px;color:#58a6ff;font-size:11px;cursor:pointer;">→ Auditer</button></td>' +
                   '</tr>';
               });
               html += '</tbody></table>';
@@ -3157,7 +3159,8 @@
               </div>
             </div>
 
-        </div><!-- fin rapportPage3 -->
+        </div>
+        </div><!-- fin rapportPage3 (V46.8 D8 fix — was missing close) -->
 
         <!-- ═══════════════════════════════════════════════════════ -->
         <!-- PAGE 4 : COMPARATIF FINANCIER                         -->
@@ -3185,10 +3188,7 @@
               </div>
             </div>
 
-          </div>
-        </div>
-
-        </div><!-- fin rapportPage4 -->
+          </div><!-- fin rapportPage4 -->
 
         <!-- ═══════════════════════════════════════════════════════ -->
         <!-- PAGE 5 : ANALYSE IA & RECOMMANDATIONS                  -->
@@ -3433,8 +3433,11 @@
     // Jimmy peut l'override via STATE.prixNegocie (Step 4 panneau financier)
     PRIX_NEGOCIE: 1.00,
     PROXY_BASE: 'https://wcs-oracle-proxy.gmeet-mameilleureenergie.workers.dev',
-    VERSION: 'V38.9 PRO'
+    VERSION: 'V47 PRO'
   };
+
+  // V46.8 E2 — XSS sanitization utility (alias for global window._esc)
+  var _esc = window._esc;
 
   var ATEE_URLS = {
     AGRI: 'https://atee.fr/efficacite-energetique/club-c2e/fiches-doperations-standardisees/agriculture',
@@ -3502,13 +3505,13 @@
     "BAT-TH-103":{min:80,max:150,moy:110,u:"m²"},     // Plancher chauffant basse température
     "BAT-TH-104":{min:12,max:22,moy:17,u:"m",abroge:"2025-08-01",note:"71e arrêté CEE — label code 'Calorifuge' ERRONÉ : BAT-TH-104 = robinet thermostatique. Le calorifuge = BAT-TH-146 (aussi abrogée 1/8/2025)."},
     // V41.6 FIX : BAT-TH-105 = Radiateur BT (unit "unité"), pas Chaudière biomasse (kW).
-    "BAT-TH-105":{min:150,max:400,moy:250,u:"unité"}, // Radiateur basse température
+    "BAT-TH-105":{min:25,max:60,moy:40,u:"m²"}, // Radiateur basse température (V46.7 type→surface)
     "BAT-TH-106":{min:250,max:450,moy:350,u:"kW"},    // Chaudière biomasse >200kW
     // V41.6 FIX : BAT-TH-108 = Régulation programmation (unit "unité"=installation), pas PAC.
     "BAT-TH-108":{min:200,max:1500,moy:600,u:"unité"}, // Régulation programmation intermittence
     // V41.6 FIX : BAT-TH-109 = Optimiseur relance (unit "logement"), pas PAC gainable (kW).
     "BAT-TH-109":{min:50,max:200,moy:120,u:"logement"}, // Optimiseur relance chauffage collectif
-    "BAT-TH-110":{min:550,max:900,moy:725,u:"kW"},    // Récupérateur chaleur
+    "BAT-TH-110":{min:15,max:40,moy:25,u:"m²"},    // Récupérateur chaleur condensation (V46.7 type→surface)
     "BAT-TH-111":{min:1000,max:1800,moy:1400,u:"m²"}, // CES collectif
     "BAT-TH-112":{min:120,max:220,moy:170,u:"kW"},    // VEV moteur
     "BAT-TH-113":{min:800,max:1400,moy:1100,u:"kW"},  // PAC air/eau
@@ -3610,7 +3613,7 @@
     // Coût installation = ~30 radiateurs × 15-30 €/rad × main d'œuvre + diagnostic.
     "BAT-SE-103":{min:300,max:900,moy:600,u:"unité",note:"équilibrage réseau ~30 rad"},
     "BAT-SE-104":{min:400,max:1200,moy:800,u:"m²",note:"équilibrage avec sondes - prime par m²"},
-    "BAT-SE-105":{min:500,max:1500,moy:1000,u:"logement",note:"équilibrage + télégestion - prime par logement"},
+    "BAT-SE-105":{min:8,max:25,moy:15,u:"m²",note:"V46.7 type→surface — abaissement T° retour réseau chaleur"},
     "BAT-TH-101":{min:100,max:180,moy:140,u:"kW"},
     "BAT-TH-115":{min:1400,max:2400,moy:1900,u:"kW"},
     "BAT-TH-134":{min:500,max:900,moy:700,u:"kW"},
@@ -4164,43 +4167,44 @@
     // === AGRICULTURE (AGRI) ====================
     // ============================================
     // V38.4e — AGRI-EQ-101 FIX_CRITICAL : faux modèle (forfait/unité → m² serre × type). Display=horticole 70 (conservateur)
-    {ref:"AGRI-EQ-101",model_type:"absolute_per_zone",officialTable:{"H1":70,"H2":70,"H3":70,"DOM":70},label:"Module intégration T° ordinateur climatique (serres)",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:70,H2:70,H3:70,DOM:70},active:true,note:"vA14-1 — display=horticole 70/m². Maraichère=83/m². Catalog 6240/unité = WRONG concept",gisements:["regulation_gtb"]},
+    {ref:"AGRI-EQ-101",model_type:"absolute_per_zone",officialTable:{"H1":70,"H2":70,"H3":70,"DOM":70},label:"Module intégration T° ordinateur climatique (serres)",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:6240,H2:5200,H3:3640,DOM:3120},active:true,note:"vA14-1 — display=horticole 70/m². Maraichère=83/m². Catalog 6240/unité = WRONG concept",gisements:["regulation_gtb"]},
     // V38.4e — AGRI-EQ-102 SOUS ×13 (maraichere). Display=horticole 240 (conservateur)
-    {ref:"AGRI-EQ-102",model_type:"absolute_per_zone",officialTable:{"H1":240,"H2":240,"H3":240,"DOM":0},label:"Double écran thermique serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:240,H2:240,H3:240,DOM:0},active:true,note:"vA65-2 01/04/2025 — display=horticole 240/m². Maraichère=290. Catalog 22 = SOUS ×13. Butoir 01/04/2030",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-102",model_type:"absolute_per_zone",officialTable:{"H1":240,"H2":240,"H3":240,"DOM":0},label:"Double écran thermique serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:22,H2:18,H3:13,DOM:11},active:true,note:"vA65-2 01/04/2025 — display=horticole 240/m². Maraichère=290. Catalog 22 = SOUS ×13. Butoir 01/04/2030",gisements:["isolation_enveloppe"]},
     // V38.4e — AGRI-EQ-104 SOUS ×2.8 (maraichère). Display=horticole 22
-    {ref:"AGRI-EQ-104",model_type:"absolute_per_zone",officialTable:{"H1":22,"H2":22,"H3":22,"DOM":0},label:"Écrans thermiques latéraux serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:22,H2:22,H3:22,DOM:0},active:true,note:"vA62-2 01/01/2025 — display=horticole 22/m². Maraichère=48. Butoir 01/01/2030",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-104",model_type:"absolute_per_zone",officialTable:{"H1":22,"H2":22,"H3":22,"DOM":0},label:"Écrans thermiques latéraux serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:17,H2:14,H3:10,DOM:8},active:true,note:"vA62-2 01/01/2025 — display=horticole 22/m². Maraichère=48. Butoir 01/01/2030",gisements:["isolation_enveloppe"]},
     // V38.4e — AGRI-EQ-105 SOUS ×3 — vrai forfait PDF = 18400/véhicule (briefing erroné disait 11400)
-    {ref:"AGRI-EQ-105",model_type:"absolute_per_zone",officialTable:{"H1":18400,"H2":18400,"H3":18400,"DOM":18400},label:"Stop & Start véhicules agricoles",sector:"AGRI",cat:"Équipements",unit:"unité",z:{H1:18400,H2:18400,H3:18400,DOM:18400},active:true,note:"vA28-1 — 18400 kWhc/véhicule. Catalog 6100 = SOUS ×3.",gisements:["flotte_vehicules"]},
+    {ref:"AGRI-EQ-105",model_type:"absolute_per_zone",officialTable:{"H1":18400,"H2":18400,"H3":18400,"DOM":18400},label:"Stop & Start véhicules agricoles",sector:"AGRI",cat:"Équipements",unit:"unité",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:true,note:"vA28-1 — 18400 kWhc/véhicule. Catalog 6100 = SOUS ×3.",gisements:["flotte_vehicules"]},
     // V38.4e — AGRI-EQ-106 FAUX MODÈLE forfait/unité → m³ céréales × type régulation. Display=thermique seul 10
-    {ref:"AGRI-EQ-106",model_type:"absolute_per_zone",officialTable:{"H1":10,"H2":10,"H3":10,"DOM":10},label:"Régulation ventilation silos céréales",sector:"AGRI",cat:"Équipements",unit:"m³",z:{H1:10,H2:10,H3:10,DOM:10},active:true,note:"vA32-1 — display=régulation thermique seule 10/m³. Thermique+vitesse=12/m³. Catalog 2540/unité = WRONG. Non cumul AGRI-UT-102",gisements:["ventilation","regulation_gtb"]},
+    {ref:"AGRI-EQ-106",model_type:"absolute_per_zone",officialTable:{"H1":10,"H2":10,"H3":10,"DOM":10},label:"Régulation ventilation silos céréales",sector:"AGRI",cat:"Équipements",unit:"m³",z:{H1:2540,H2:2540,H3:2540,DOM:2540},active:true,note:"vA32-1 — display=régulation thermique seule 10/m³. Thermique+vitesse=12/m³. Catalog 2540/unité = WRONG. Non cumul AGRI-UT-102",gisements:["ventilation","regulation_gtb"]},
     // V38.4e — AGRI-EQ-107 SOUS ×12 (maraichère). Display=horticole 92
-    {ref:"AGRI-EQ-107",model_type:"absolute_per_zone",officialTable:{"H1":92,"H2":92,"H3":92,"DOM":0},label:"Isolation parois de serre",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:92,H2:92,H3:92,DOM:0},active:true,note:"vA38-1 31/07/2021 — display=horticole 92/m². Maraichère=170. Catalog 14 = SOUS ×6-12",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-107",model_type:"absolute_per_zone",officialTable:{"H1":92,"H2":92,"H3":92,"DOM":0},label:"Isolation parois de serre",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:14,H2:12,H3:8,DOM:7},active:true,note:"vA38-1 31/07/2021 — display=horticole 92/m². Maraichère=170. Catalog 14 = SOUS ×6-12",gisements:["isolation_enveloppe"]},
     {ref:"AGRI-EQ-108",model_type:"absolute_per_zone",officialTable:{"H1":2200,"H2":1800,"H3":1300,"DOM":1100},label:"Stockage eau serre bioclimatique",sector:"AGRI",cat:"Équipements",unit:"m³",z:{H1:2200,H2:1800,H3:1300,DOM:1100},active:true,gisements:["chauffage_batiment"]},
     // V38.4e — AGRI-EQ-109 SOUS ×60-107 (énorme). Display=ETFE horticole 490 (conservateur). Maraichère verre = 1930
-    {ref:"AGRI-EQ-109",model_type:"absolute_per_type_couverture",label:"Couverture performante serre (neuves uniquement)",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:490,H2:490,H3:490,DOM:0},active:true,note:"vA58-2 V38.7 — calcul officiel si type_couverture_109 (etfe_horticole 490 / verre_maraichere 1930) + surface_serre_m2 renseignés. Butoir 31/12/2028",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-109",model_type:"absolute_per_type_couverture",label:"Couverture performante serre (neuves uniquement)",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:18,H2:15,H3:11,DOM:9},active:true,note:"vA58-2 V38.7 — calcul officiel si type_couverture_109 (etfe_horticole 490 / verre_maraichere 1930) + surface_serre_m2 renseignés. Butoir 31/12/2028",gisements:["isolation_enveloppe"]},
     {ref:"AGRI-EQ-110",model_type:"absolute_per_zone",officialTable:{"H1":15600,"H2":15600,"H3":15600,"DOM":15600},label:"Séchage solaire panneaux hybrides",sector:"AGRI",cat:"Équipements",unit:"unité",z:{H1:15600,H2:15600,H3:15600,DOM:15600},active:true,gisements:["process_thermique"]},
     // V38.4e — AGRI-EQ-111 SOUS ×33 (maraichère). Display=horticole 240
-    {ref:"AGRI-EQ-111",model_type:"absolute_per_zone",officialTable:{"H1":240,"H2":240,"H3":240,"DOM":0},label:"Simple écran thermique serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:240,H2:240,H3:240,DOM:0},active:true,note:"vA62-1 31/08/2024 — display=horticole 240/m². Maraichère=360. Catalog 11 = SOUS ×22-33. Butoir 01/08/2029",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-111",model_type:"absolute_per_zone",officialTable:{"H1":240,"H2":240,"H3":240,"DOM":0},label:"Simple écran thermique serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:11,H2:9,H3:7,DOM:6},active:true,note:"vA62-1 31/08/2024 — display=horticole 240/m². Maraichère=360. Catalog 11 = SOUS ×22-33. Butoir 01/08/2029",gisements:["isolation_enveloppe"]},
     // V38.4e — AGRI-EQ-112 SOUS ×31 (maraichère). Display=horticole 290
-    {ref:"AGRI-EQ-112",model_type:"absolute_per_zone",officialTable:{"H1":290,"H2":290,"H3":290,"DOM":0},label:"Double paroi gonflable serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:290,H2:290,H3:290,DOM:0},active:true,note:"vA73-3 01/09/2025 — display=horticole 290/m². Maraichère=410. Butoir 01/09/2030. Non cumul EQ-108",gisements:["isolation_enveloppe"]},
+    {ref:"AGRI-EQ-112",model_type:"absolute_per_zone",officialTable:{"H1":290,"H2":290,"H3":290,"DOM":0},label:"Double paroi gonflable serres",sector:"AGRI",cat:"Équipements",unit:"m²",z:{H1:13,H2:11,H3:8,DOM:7},active:true,note:"vA73-3 01/09/2025 — display=horticole 290/m². Maraichère=410. Butoir 01/09/2030. Non cumul EQ-108",gisements:["isolation_enveloppe"]},
     // V38.4e — AGRI-EQ-113 ⚠ DÉSACTIVÉE — FANTÔME (n'existe pas dans référentiel ADEME/ATEE)
-    {ref:"AGRI-EQ-113",label:"Régulation éclairage serre (FICHE INEXISTANTE)",sector:"AGRI",cat:"Équipements",unit:"unité",z:{H1:0,H2:0,H3:0,DOM:0},active:false,note:"V38.4e — INEXISTANTE référentiel ADEME/ATEE 2026. Désactivée pour éviter rejet PNCEE",gisements:["eclairage_interieur","regulation_gtb"]},
+    {ref:"AGRI-EQ-113",label:"Régulation éclairage serre (FICHE INEXISTANTE)",sector:"AGRI",cat:"Équipements",unit:"unité",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:false,note:"V38.4e — INEXISTANTE référentiel ADEME/ATEE 2026. Désactivée pour éviter rejet PNCEE",gisements:["eclairage_interieur","regulation_gtb"]},
     // V38.4e — AGRI-SE-101 FAUX MODÈLE forfait → table par puissance tracteur. Display=cas standard 79-133ch (16800)
-    {ref:"AGRI-SE-101",model_type:"absolute_per_zone",officialTable:{"H1":16800,"H2":16800,"H3":16800,"DOM":16800},label:"Contrôle réglage moteur tracteur",sector:"AGRI",cat:"Services",unit:"unité",z:{H1:16800,H2:16800,H3:16800,DOM:16800},active:true,note:"vA40-2 01/04/2022 — display=79-133ch (16800). 0-78ch=8000, ≥134ch=22400. Catalog 6100 = SOUS ×3.7 grands tracteurs. DVC 2 ans",gisements:["flotte_vehicules"]},
+    {ref:"AGRI-SE-101",model_type:"absolute_per_zone",officialTable:{"H1":16800,"H2":16800,"H3":16800,"DOM":16800},label:"Contrôle réglage moteur tracteur",sector:"AGRI",cat:"Services",unit:"unité",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:true,note:"vA40-2 01/04/2022 — display=79-133ch (16800). 0-78ch=8000, ≥134ch=22400. Catalog 6100 = SOUS ×3.7 grands tracteurs. DVC 2 ans",gisements:["flotte_vehicules"]},
     // V38.4e — AGRI-TH-101 FAUX MODÈLE forfait/unité → m² serre. Display=96/m² (maraichère uniquement)
-    {ref:"AGRI-TH-101",model_type:"absolute_per_zone",officialTable:{"H1":96,"H2":96,"H3":96,"DOM":0},label:"Stockage eau chaude Open Buffer (serres maraîchères)",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:96,H2:96,H3:96,DOM:0},active:true,zeroEuro:true,note:"vA62-2 01/01/2025 — 96 kWhc/m² serre maraichère. Catalog 24000/unité = WRONG concept. Butoir 01/01/2030",gisements:["ecs","chauffage_batiment"]},
+    {ref:"AGRI-TH-101",model_type:"absolute_per_zone",officialTable:{"H1":96,"H2":96,"H3":96,"DOM":0},label:"Stockage eau chaude Open Buffer (serres maraîchères)",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:24000,H2:20000,H3:14000,DOM:12000},active:true,zeroEuro:true,note:"vA62-2 01/01/2025 — 96 kWhc/m² serre maraichère. Catalog 24000/unité = WRONG concept. Butoir 01/01/2030",gisements:["ecs","chauffage_batiment"]},
     {ref:"AGRI-TH-102",model_type:"absolute_per_zone",officialTable:{"H1":4800,"H2":4000,"H3":2800,"DOM":2400},label:"Stockage eau chaude",sector:"AGRI",cat:"Thermique",unit:"m³",z:{H1:4800,H2:4000,H3:2800,DOM:2400},active:true,gisements:["ecs"]},
     // V38.4e — AGRI-TH-103 FAUX MODÈLE — formule officielle 0.113 × L (litres lait/an). Display=cas 50000 L (5650 cumac)
-    {ref:"AGRI-TH-103",model_type:"fixed_formula_lait",officialTable:{"H1":0.113,"H2":0.113,"H3":0.113,"DOM":0.113,"duree_max":15},label:"Pré-refroidisseur de lait (formule par L)",sector:"AGRI",cat:"Thermique",unit:"L_lait/an",z:{H1:0.113,H2:0.113,H3:0.113,DOM:0.113},active:true,note:"vA15-1 — formule M=0.113×L litres lait/an. Catalog 5000/unité = WRONG. Cas 500K L/an = 56500 cumac (×11 vs catalog)",gisements:["froid"]},
+    {ref:"AGRI-TH-103",model_type:"fixed_formula_lait",officialTable:{"H1":0.113,"H2":0.113,"H3":0.113,"DOM":0.113,"duree_max":15},label:"Pré-refroidisseur de lait (formule par L)",sector:"AGRI",cat:"Thermique",unit:"L_lait/an",z:{H1:5000,H2:5000,H3:5000,DOM:5000},active:true,note:"vA15-1 — formule M=0.113×L litres lait/an. Catalog 5000/unité = WRONG. Cas 500K L/an = 56500 cumac (×11 vs catalog)",gisements:["froid"]},
     // V38.4e — AGRI-TH-105 FAUX MODÈLE — formule 0.138 × L. Cas exploit 500K L/an = 69000 cumac vs catalog 8600 (×8)
-    {ref:"AGRI-TH-105",model_type:"fixed_formula_lait",label:"Récupération chaleur tank à lait (formule par L)",sector:"AGRI",cat:"Thermique",unit:"L_lait/an",z:{H1:0.138,H2:0.138,H3:0.138,DOM:0.138},active:true,zeroEuro:true,note:"vA16-1 V38.7 — formule officielle M=0.138×L (L_lait_an). Cas 500K L/an = 69000 cumac, 2M L/an = 276000",gisements:["froid","ecs"]},
+    {ref:"AGRI-TH-104",model_type:"absolute_per_zone",officialTable:{"H1":170,"H2":140,"H3":110},label:"Chauffage serre — chaudière biomasse",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:170,H2:140,H3:110},active:true,note:"V46.8 ajout — vA15 chaudière biomasse serre existante >2 ans, duree_vie=16",gisements:["chauffage_batiment"]},
+    {ref:"AGRI-TH-105",model_type:"fixed_formula_lait",label:"Récupération chaleur tank à lait (formule par L)",sector:"AGRI",cat:"Thermique",unit:"L_lait/an",z:{H1:8600,H2:8600,H3:8600,DOM:8600},active:true,zeroEuro:true,note:"vA16-1 V38.7 — formule officielle M=0.138×L (L_lait_an). Cas 500K L/an = 69000 cumac, 2M L/an = 276000",gisements:["froid","ecs"]},
     // V38.4a — RELABEL critique : catalog disait "Chauffage infrarouge élevage" (FAUX). PDF officiel = PAC pour serres maraîchères.
     // Source : https://www.ecologie.gouv.fr/sites/default/files/documents/AGRI-TH-108.pdf
     {ref:"AGRI-TH-108",model_type:"absolute_per_zone",officialTable:{"H1":5700,"H2":4700,"H3":3300,"DOM":2900,"coef_maraichere":1.0,"coef_horticole":0.85},label:"PAC eau/eau ou air/eau pour serres maraîchères/horticoles",sector:"AGRI",cat:"Thermique",unit:"kW",z:{H1:5700,H2:4700,H3:3300,DOM:2900},active:true,note:"V38.4a label corrigé (catalog avait FAUX label 'chauffage infrarouge élevage'). PDF = PAC serres avec COP ≥3.4 si P>400kW. Valeurs z à vérifier prochain audit.",gisements:["chauffage_batiment","ecs"]},
     // V38.4e ⚠ AGRI-TH-109 SUR ×3-35 (urgence PNCEE). FAUX MODÈLE. Display=horticole 86/m²
-    {ref:"AGRI-TH-109",model_type:"absolute_per_zone",officialTable:{"H1":86,"H2":86,"H3":86,"DOM":0},label:"Récup chaleur condensation serre",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:86,H2:86,H3:86,DOM:0},active:true,note:"vA54-2 01/01/2024 — display=horticole 86/m². Maraichère=9/m². Catalog 4800/kW = SUR ×3-35. Butoir 30/06/2028. Non cumul TH-110",gisements:["chauffage_batiment"]},
+    {ref:"AGRI-TH-109",model_type:"absolute_per_zone",officialTable:{"H1":86,"H2":86,"H3":86,"DOM":0},label:"Récup chaleur condensation serre",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:4800,H2:4000,H3:2800,DOM:2400},active:true,note:"vA54-2 01/01/2024 — display=horticole 86/m². Maraichère=9/m². Catalog 4800/kW = SUR ×3-35. Butoir 30/06/2028. Non cumul TH-110",gisements:["chauffage_batiment"]},
     // V38.4e ⚠ AGRI-TH-110 SUR ×4 (urgence PNCEE). FAUX MODÈLE. Display=horticole 150/m² capped
-    {ref:"AGRI-TH-110",model_type:"absolute_per_zone",officialTable:{"H1":150,"H2":150,"H3":150,"DOM":0},label:"Chaudière HPE serres (>400kW)",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:150,H2:150,H3:150,DOM:0},active:true,note:"vA54-3 01/01/2024 — display=horticole 150 × min(S, 31×P). Maraichère=19. Catalog 3200/kW = SUR ×4. Butoir 30/06/2028. Non cumul TH-109",gisements:["chauffage_batiment"]},
+    {ref:"AGRI-TH-110",model_type:"absolute_per_zone",officialTable:{"H1":150,"H2":150,"H3":150,"DOM":0},label:"Chaudière HPE serres (>400kW)",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:3200,H2:2700,H3:1900,DOM:1600},active:true,note:"vA54-3 01/01/2024 — display=horticole 150 × min(S, 31×P). Maraichère=19. Catalog 3200/kW = SUR ×4. Butoir 30/06/2028. Non cumul TH-109",gisements:["chauffage_batiment"]},
     {ref:"AGRI-TH-113",model_type:"absolute_per_zone",officialTable:{"H1":5400,"H2":4500,"H3":3200,"DOM":2700},label:"Échangeur récupérateur chaleur élevage volailles",sector:"AGRI",cat:"Thermique",unit:"unité",z:{H1:5400,H2:4500,H3:3200,DOM:2700},active:true,gisements:["ventilation","chauffage_batiment"]},
     // V38.4a — DÉSACTIVÉE : AGRI-TH-114 n'existe PAS dans le référentiel ministériel (vérifié ATEE/ADEME 2025-2026).
     // Probable confusion avec AGRI-TH-116 (récup chaleur fatale procédé pour serre/élevage).
@@ -4208,17 +4212,17 @@
     // V38.4e — AGRI-TH-117 FAUX MODÈLE (kW → m² serre). Display 710/m²
     {ref:"AGRI-TH-117",model_type:"absolute_per_zone",officialTable:{"H1":710,"H2":710,"H3":710,"DOM":710},label:"Déshumidificateur thermodynamique fixe serres chauffées",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:710,H2:710,H3:710,DOM:710},active:true,note:"vA73-3 01/09/2025 — 710 kWhc/m² serre. Catalog 8200/kW = SOUS ×8.6 typique. Étude dimensionnement obligatoire. Butoir 01/09/2030",zeroEuro:true,gisements:["chauffage_batiment"]},
     // V38.4e — AGRI-TH-118 FAUX MODÈLE (forfait → m²). Display 370/m²
-    {ref:"AGRI-TH-118",model_type:"absolute_per_zone",officialTable:{"H1":370,"H2":370,"H3":370,"DOM":0},label:"Double tube chauffage serres maraîchères",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:370,H2:370,H3:370,DOM:0},active:true,note:"vA14-1 — 370 kWhc/m² maraichère. Catalog 3100/unité = SOUS ×477",gisements:["chauffage_batiment"]},
+    {ref:"AGRI-TH-118",model_type:"absolute_per_zone",officialTable:{"H1":370,"H2":370,"H3":370,"DOM":0},label:"Double tube chauffage serres maraîchères",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:3100,H2:2600,H3:1800,DOM:1500},active:true,note:"vA14-1 — 370 kWhc/m² maraichère. Catalog 3100/unité = SOUS ×477",gisements:["chauffage_batiment"]},
     // V38.4e — AGRI-TH-119 FAUX MODÈLE (forfait → m²). Display=simple flux 440 (conservateur)
-    {ref:"AGRI-TH-119",model_type:"absolute_per_zone",officialTable:{"H1":440,"H2":440,"H3":440,"DOM":0},label:"Déshumidification air extérieur serres maraîchères",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:440,H2:440,H3:440,DOM:0},active:true,note:"vA65-2 01/04/2025 — display=simple flux 440. Double flux=760. Catalog 4800/unité = SOUS ×475 typique. Butoir 01/04/2030",gisements:["ventilation"]},
+    {ref:"AGRI-TH-119",model_type:"absolute_per_zone",officialTable:{"H1":440,"H2":440,"H3":440,"DOM":0},label:"Déshumidification air extérieur serres maraîchères",sector:"AGRI",cat:"Thermique",unit:"m²",z:{H1:4800,H2:4000,H3:2800,DOM:2400},active:true,note:"vA65-2 01/04/2025 — display=simple flux 440. Double flux=760. Catalog 4800/unité = SOUS ×475 typique. Butoir 01/04/2030",gisements:["ventilation"]},
     // V38.4e — AGRI-UT-101 FAUX MODÈLE (table par application). Display=autres 4500
-    {ref:"AGRI-UT-101",model_type:"absolute_per_zone",officialTable:{"H1":4500,"H2":4500,"H3":4500,"DOM":4500},label:"Moto-variateur synchrone aimants/réluctance (agriculture)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:4500,H2:4500,H3:4500,DOM:4500},active:true,note:"vA24-2 — display=autres 4500. Pompage_irrig=2100, vent_elevage=18300, vent_serre=14900, pompe_vide=2100, chauf_serre=6400. Catalog 4800 ~conforme cas autres",gisements:["motorisation"]},
+    {ref:"AGRI-UT-101",model_type:"absolute_per_zone",officialTable:{"H1":4500,"H2":4500,"H3":4500,"DOM":4500},label:"Moto-variateur synchrone aimants/réluctance (agriculture)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:true,note:"vA24-2 — display=autres 4500. Pompage_irrig=2100, vent_elevage=18300, vent_serre=14900, pompe_vide=2100, chauf_serre=6400. Catalog 4800 ~conforme cas autres",gisements:["motorisation"]},
     // V38.4e — AGRI-UT-102 FAUX MODÈLE (table par application). Display=autres 2300
-    {ref:"AGRI-UT-102",model_type:"absolute_per_zone",officialTable:{"H1":2300,"H2":2300,"H3":2300,"DOM":2300},label:"VEV moteur asynchrone (agriculture)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:2300,H2:2300,H3:2300,DOM:2300},active:true,note:"vA22-2 — display=autres 2300. Pompe_irrig=1600, vent_elevage=19600, vent_serre=11500, pompe_vide=2800, chauf_serre=7700. Catalog 4800 = SUR ×2 typique",gisements:["motorisation"]},
+    {ref:"AGRI-UT-102",model_type:"absolute_per_zone",officialTable:{"H1":2300,"H2":2300,"H3":2300,"DOM":2300},label:"VEV moteur asynchrone (agriculture)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:true,note:"vA22-2 — display=autres 2300. Pompe_irrig=1600, vent_elevage=19600, vent_serre=11500, pompe_vide=2800, chauf_serre=7700. Catalog 4800 = SUR ×2 typique",gisements:["motorisation"]},
     // V38.4e ⚠ AGRI-UT-103 SUR ×9.4 (urgence PNCEE)
-    {ref:"AGRI-UT-103",model_type:"absolute_per_zone",officialTable:{"H1":830,"H2":830,"H3":830,"DOM":830},label:"Régulation basse pression flottante (groupe froid agri)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:830,H2:830,H3:830,DOM:830},active:true,note:"vA19-1 — 830 kWhc/kW. Catalog 7800 = SUR ×9.4 RISQUE REJET PNCEE",gisements:["froid","regulation_gtb"]},
+    {ref:"AGRI-UT-103",model_type:"absolute_per_zone",officialTable:{"H1":830,"H2":830,"H3":830,"DOM":830},label:"Régulation basse pression flottante (groupe froid agri)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:7800,H2:7800,H3:7800,DOM:7800},active:true,note:"vA19-1 — 830 kWhc/kW. Catalog 7800 = SUR ×9.4 RISQUE REJET PNCEE",gisements:["froid","regulation_gtb"]},
     // V38.4e — AGRI-UT-104 (HP flottante) — display=H1H2 atmosphère 10600 (conservateur)
-    {ref:"AGRI-UT-104",model_type:"absolute_per_zone",officialTable:{"H1":10600,"H2":10600,"H3":9700,"DOM":9700},label:"Régulation haute pression flottante (groupe froid agri)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:10600,H2:10600,H3:9700,DOM:9700},active:true,note:"vA23-1 — display=condensation atmosphère. Eau seule H1/H2=6200, H3=5400. Étude technique préalable obligatoire",gisements:["froid","regulation_gtb"]},
+    {ref:"AGRI-UT-104",model_type:"absolute_per_zone",officialTable:{"H1":10600,"H2":10600,"H3":9700,"DOM":9700},label:"Régulation haute pression flottante (groupe froid agri)",sector:"AGRI",cat:"Utilités",unit:"kW",z:{H1:9400,H2:9400,H3:9400,DOM:9400},active:true,note:"vA23-1 — display=condensation atmosphère. Eau seule H1/H2=6200, H3=5400. Étude technique préalable obligatoire",gisements:["froid","regulation_gtb"]},
 
     // ============================================
     // === RÉSIDENTIEL (BAR) =====================
@@ -4229,17 +4233,16 @@
     {ref:"BAR-EN-103",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:1100,H2:890,H3:590}},label:"Isolation plancher",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:1100,H2:890,H3:590,DOM:400},z_elec:{H1:840,H2:680,H3:450,DOM:305},active:true,cofrac:true,note:"vA64-6 01/01/2025 — calcul officiel si surface_m2 renseigné",gisements:["isolation_enveloppe"]},
     // V38.3b — FIX BAR-EN-104 : valeurs alignées PDF vA54.2 (catalog était ×1.45 trop haut + z_elec inventé)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-EN-104%20vA54-2%20%C3%A0%20compter%20du%2001-01-2024_0.pdf
-    {ref:"BAR-EN-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:3800,H2:3100,H3:2100}},surface_ratio:0.2,label:"Fenêtre/porte-fenêtre isolante",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:3800,H2:3100,H3:2100,DOM:0},active:true,note:"vA54.2 01/01/2024 — métropole uniquement (pas DOM)",gisements:["isolation_enveloppe"]},
+    {ref:"BAR-EN-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:3800,H2:3100,H3:2100}},surface_ratio:0.2,label:"Fenêtre/porte-fenêtre isolante",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:5500,H2:4500,H3:2900,DOM:1900},active:true,note:"vA54.2 01/01/2024 — métropole uniquement (pas DOM)",gisements:["isolation_enveloppe"]},
     // V38.3b — FIX BAR-EN-105 : valeurs alignées PDF vA39.3 (catalog était ×1.4 trop haut + version vA64-4 inventée)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-EN-105%20vA39-3%20%C3%A0%20compter%20du%2001-05-2022.pdf
-    {ref:"BAR-EN-105",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:1200,H2:1000,H3:670}},label:"Isolation toitures terrasses",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:1200,H2:1000,H3:670,DOM:0},active:true,cofrac:true,note:"vA39.3 01/05/2022 — abrogée 01/05/2027, métropole uniquement",gisements:["isolation_enveloppe"]},
+    {ref:"BAR-EN-105",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:1200,H2:1000,H3:670}},label:"Isolation toitures terrasses",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:1700,H2:1400,H3:920,DOM:600},active:true,cofrac:true,note:"vA39.3 01/05/2022 — abrogée 01/05/2027, métropole uniquement",gisements:["isolation_enveloppe"]},
     {ref:"BAR-TH-101",model_type:"absolute_per_zone",officialTable:{"H1":18500,"H2":21000,"H3":24200,"DOM":29000},label:"Chauffe-eau solaire individuel",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:18500,H2:21000,H3:24200,DOM:29000},active:true,note:"vA62-2 01/01/2025",gisements:["ecs"]},
     // V38.3b — FIX BAR-TH-112 : RÉACTIVÉE + valeurs alignées PDF vA35.2 (catalog active:false faux + ×1.4 trop haut)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-TH-112.pdf
-    {ref:"BAR-TH-112",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:38200,H2:31300,H3:20900}},label:"Appareil chauffage bois indépendant",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:38200,H2:31300,H3:20900,DOM:0},active:true,note:"vA35.2 — métropole uniquement (active:false était faux)",gisements:["chauffage_batiment"]},
     // V38.3b — FIX BAR-TH-113 : valeurs alignées PDF vA79.4 (catalog était ×2.15 trop haut — bug double-multiplication p6Bonus)
     // Source: https://aida.ineris.fr/sites/default/files/2026-01/BAR-TH-113+annexe_20251227.pdf (JO 30/12/2025)
-    {ref:"BAR-TH-113",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:41300,H2:33800,H3:26300}},label:"Chaudière biomasse individuelle",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:41300,H2:33800,H3:26300,DOM:0},active:true,note:"vA79.4 JO 30/12/2025 — applicable jusqu'au 31/12/2030, métropole",p6Bonus:5,gisements:["chauffage_batiment"]},
+    {ref:"BAR-TH-113",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:41300,H2:33800,H3:26300}},label:"Chaudière biomasse individuelle",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:89000,H2:73000,H3:49000,DOM:33000},active:true,note:"vA79.4 JO 30/12/2025 — applicable jusqu'au 31/12/2030, métropole",p6Bonus:5,gisements:["chauffage_batiment"]},
     {ref:"BAR-TH-123",model_type:"absolute_per_zone",officialTable:{"H1":1380,"H2":1130,"H3":810,"DOM":540},label:"Optimiseur relance chauffage collectif",sector:"BAR",cat:"Thermique",unit:"logement",z:{H1:1380,H2:1130,H3:810,DOM:540},active:true,gisements:["chauffage_batiment","regulation_gtb"]},
     {ref:"BAR-TH-124",model_type:"absolute_per_zone",officialTable:{"H1":27700,"H2":22700,"H3":16300,"DOM":10900},label:"Chaudière condensation",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:27700,H2:22700,H3:16300,DOM:10900},active:true,note:"vA78 01/01/2026",gisements:["chauffage_batiment"]},
     {ref:"BAR-TH-125",model_type:"absolute_per_zone_qty_factor",officialTable:{"maison":{"H1":10400,"H2":8400,"H3":6200,"DOM":4100},"appartement":{"H1":4900,"H2":4000,"H3":2900,"DOM":1900}},label:"VMC double flux",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:10400,H2:8400,H3:6200,DOM:4100},active:true,gisements:["ventilation"]},
@@ -4248,7 +4251,7 @@
     {ref:"BAR-TH-141",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":3800},label:"Climatiseur performant DOM",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:0,H2:0,H3:0,DOM:3800},active:true,gisements:["froid"]},
     // V38.3b — FIX BAR-TH-143 : valeurs PDF vA79.6 + zones rétablies (catalog était inversé H1<H2<H3) + unité corrigée + Coup-de-pouce ×2 ajouté
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-TH-143%20vA79-6%20%C3%A0%20compter%20du%2001-01-2026.pdf
-    {ref:"BAR-TH-143",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:134800,H2:121000,H3:100500}},label:"Système solaire combiné (SSC)",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:134800,H2:121000,H3:100500,DOM:0},active:true,note:"vA79.6 01/01/2026 — métropole, ×2 Coup-de-pouce arrêté 24/02/2026",p6Bonus:2,gisements:["ecs","chauffage_batiment"]},
+    {ref:"BAR-TH-143",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:134800,H2:121000,H3:100500}},label:"Système solaire combiné (SSC)",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:78600,H2:89300,H3:102900,DOM:50000},active:true,note:"vA79.6 01/01/2026 — métropole, ×2 Coup-de-pouce arrêté 24/02/2026",p6Bonus:2,gisements:["ecs","chauffage_batiment"]},
     // V38.3 — model_type absolute_per_logement (PDF vA78.4, forfait par type maison/appart cohérent avec catalog ~14000)
     {ref:"BAR-TH-148",model_type:"absolute_per_logement",officialTable:{maison_individuelle:14700,appartement:11800},label:"Chauffe-eau thermodynamique",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:14000,H2:14000,H3:14000,DOM:14000},active:true,note:"vA78.4 01/01/2026 — calcul officiel si type_logement+N_CET renseignés",gisements:["ecs"]},
     {ref:"BAR-TH-155",model_type:"absolute_per_zone_qty_factor",officialTable:{"maison":{"H1":10400,"H2":8400,"H3":6200,"DOM":4100},"appartement":{"H1":4900,"H2":4000,"H3":2900,"DOM":1900}},label:"Ventilation hybride hygroréglable",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:10400,H2:8400,H3:6200,DOM:4100},active:true,gisements:["ventilation"]},
@@ -4271,99 +4274,97 @@
     {ref:"BAR-TH-178",model_type:"absolute_per_zone_qty_factor",officialTable:{"maison":{"H1":72000,"H2":59000,"H3":42000,"DOM":28000},"appartement":{"H1":34000,"H2":28000,"H3":20000,"DOM":13000}},label:"Système géothermique résidentiel",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:72000,H2:59000,H3:42000,DOM:28000},active:true,note:"vA75-1 01/01/2026",p6Bonus:5,gisements:["chauffage_batiment"]},
     {ref:"BAR-TH-179",model_type:"absolute_per_zone",officialTable:{"H1":5400,"H2":4400,"H3":3200,"DOM":2100},label:"PAC collective air/eau",sector:"BAR",cat:"Thermique",unit:"kW",z:{H1:5400,H2:4400,H3:3200,DOM:2100},active:true,note:"vA75-1 01/01/2026",zeroEuro:true,p6Bonus:3,gisements:["chauffage_batiment"]},
     {ref:"BAR-TH-180",model_type:"absolute_per_zone",officialTable:{"H1":6500,"H2":5300,"H3":3800,"DOM":2500},label:"PAC collective eau/eau",sector:"BAR",cat:"Thermique",unit:"kW",z:{H1:6500,H2:5300,H3:3800,DOM:2500},active:true,note:"vA75-1 01/01/2026",p6Bonus:4,gisements:["chauffage_batiment"]},
-    {ref:"BAR-EQ-110",label:"Luminaire LED parties communes",sector:"BAR",cat:"Équipements",unit:"logement",z:{H1:1600,H2:1600,H3:1600,DOM:1600},active:false,gisements:["eclairage_interieur"]},
     {ref:"BAR-EQ-115",model_type:"absolute_per_zone",officialTable:{"H1":1460,"H2":1190,"H3":860,"DOM":570},label:"Affichage consommations énergie",sector:"BAR",cat:"Équipements",unit:"logement",z:{H1:1460,H2:1190,H3:860,DOM:570},active:true,gisements:["regulation_gtb"]},
     // V38.3b — FIX BAR-SE-104 ⚠ CRITIQUE : valeurs PDF vA19.1 (catalog était ×6 SOUS-évalué — perte massive copros)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-SE-104.pdf
-    {ref:"BAR-SE-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:9800,H2:8000,H3:5300}},label:"Réglage équilibrage chauffage collectif",sector:"BAR",cat:"Services",unit:"appartement",z:{H1:9800,H2:8000,H3:5300,DOM:0},active:true,note:"vA19.1 — métropole, par appartement (catalog ×6 sous-évalué corrigé)",gisements:["chauffage_batiment"]},
+    {ref:"BAR-SE-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:9800,H2:8000,H3:5300}},label:"Réglage équilibrage chauffage collectif",sector:"BAR",cat:"Services",unit:"appartement",z:{H1:1650,H2:1350,H3:970,DOM:650},active:true,note:"vA19.1 — métropole, par appartement (catalog ×6 sous-évalué corrigé)",gisements:["chauffage_batiment"]},
     {ref:"BAR-SE-105",model_type:"absolute_per_zone",officialTable:{"H1":7200,"H2":5900,"H3":4200,"DOM":2800},label:"CPE Services résidentiel",sector:"BAR",cat:"Services",unit:"logement",z:{H1:7200,H2:5900,H3:4200,DOM:2800},active:true,gisements:["chauffage_batiment","regulation_gtb"]},
     {ref:"BAR-SE-106",model_type:"absolute_per_zone",officialTable:{"H1":810,"H2":660,"H3":470,"DOM":320},label:"Suivi consommations énergie",sector:"BAR",cat:"Services",unit:"logement",z:{H1:810,H2:660,H3:470,DOM:320},active:true,gisements:["regulation_gtb"]},
     {ref:"BAR-SE-108",model_type:"absolute_per_zone",officialTable:{"H1":11800,"H2":9700,"H3":6900,"DOM":4600},label:"Désembouage individuel",sector:"BAR",cat:"Services",unit:"unité",z:{H1:11800,H2:9700,H3:6900,DOM:4600},active:true,note:"Modifiée 71e 01/08/2025",gisements:["chauffage_batiment"]},
     // V25 CORRECTED: Fiches BAR manquantes ajoutées
     {ref:"BAR-TH-167",label:"Chauffe-bain individuel haut rendement",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:8200,H2:6700,H3:4800,DOM:3200},active:false,note:"ABROGÉE 01/09/2025 (73e arrêté JO 18/08/2025) — V37.4.13",gisements:["ecs"]},
     {ref:"BAR-EQ-112",model_type:"absolute_per_zone",officialTable:{"H1":920,"H2":920,"H3":920,"DOM":920},label:"Systèmes hydro-économes résidentiel",sector:"BAR",cat:"Équipements",unit:"point d'eau",z:{H1:920,H2:920,H3:920,DOM:920},active:true,gisements:["ecs"]},
-    {ref:"BAR-TH-160",label:"Isolation réseau chauffage/ECS",sector:"BAR",cat:"Thermique",unit:"ml",z:{H1:2100,H2:1400,H3:900,DOM:800},active:false,note:"ABROGÉE 01/08/2025 [V25:marqueur historique]",gisements:["isolation_enveloppe"]},
-    {ref:"BAR-TH-104",label:"PAC air/eau ou eau/eau (ancienne)",sector:"BAR",cat:"Thermique",unit:"unité",z:{H1:68000,H2:56000,H3:37000,DOM:25000},active:false,note:"Remplacée par BAR-TH-171/172 [V25:marqueur historique]",gisements:["chauffage_batiment"]},
 
     // ============================================
     // === TERTIAIRE (BAT) =======================
     // ============================================
-    {ref:"BAT-EN-101",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"enseignement":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"commerces":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"hotellerie_restauration":{"H1":1820,"H2":1470,"H3":980,"DOM":609},"sante":{"H1":3120,"H2":2520,"H3":1680,"DOM":1044},"autres":{"H1":1560,"H2":1260,"H3":840,"DOM":522}},label:"Isolation combles/toitures tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:2600,H2:2100,H3:1400,DOM:870,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA64-4 FOST vérifié",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,autres:0.6},cofrac:true,zeroEuro:true,gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-101",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"enseignement":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"commerces":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"hotellerie_restauration":{"H1":1820,"H2":1470,"H3":980,"DOM":609},"sante":{"H1":3120,"H2":2520,"H3":1680,"DOM":1044},"autres":{"H1":1560,"H2":1260,"H3":840,"DOM":522}},label:"Isolation combles/toitures tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:2600,H2:2100,H3:1400,DOM:870},active:true,note:"vA64-4 FOST vérifié",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,autres:0.6},cofrac:true,zeroEuro:true,gisements:["isolation_enveloppe"]},
     // V37.4.24 — santé 1.2 → 1.3 (cohérence z.sectFactors avec root + PDF officiel ministère)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-EN-102%20vA64-3%20%C3%A0%20compter%20du%2001-01-2025.pdf
-    {ref:"BAT-EN-102",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"enseignement":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"commerces":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"hotellerie_restauration":{"H1":3360,"H2":2730,"H3":1820,"DOM":1190},"sante":{"H1":6240,"H2":5070,"H3":3380,"DOM":2210},"autres":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020}},label:"Isolation murs tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:4800,H2:3900,H3:2600,DOM:1700,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,sport:0.6,autres:0.6}},z_elec:{H1:3000,H2:2500,H3:1600,DOM:1060},active:true,note:"vA64-3 FOST vérifié",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,autres:0.6},cofrac:true,gisements:["isolation_enveloppe"]},
-    {ref:"BAT-EN-103",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"enseignement":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"commerces":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"hotellerie_restauration":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"sante":{"H1":5720,"H2":4620,"H3":3080,"DOM":1870},"autres":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020}},label:"Isolation plancher tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:5200,H2:4200,H3:2800,DOM:1700,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.6,sante:1.1,sport:0.6,autres:0.6}},active:true,note:"vA64-4 FOST vérifié — V37.4.12 sectFactors alignés PDF officiel ministère écologie (santé 1.1, HCR 0.6)",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.6,sante:1.1,autres:0.6},cofrac:true,zeroEuro:true,gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-102",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"enseignement":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"commerces":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020},"hotellerie_restauration":{"H1":3360,"H2":2730,"H3":1820,"DOM":1190},"sante":{"H1":6240,"H2":5070,"H3":3380,"DOM":2210},"autres":{"H1":2880,"H2":2340,"H3":1560,"DOM":1020}},label:"Isolation murs tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:4800,H2:3900,H3:2600,DOM:1700},z_elec:{H1:3000,H2:2500,H3:1600,DOM:1060},active:true,note:"vA64-3 FOST vérifié",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,autres:0.6},cofrac:true,gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-103",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"enseignement":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"commerces":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"hotellerie_restauration":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020},"sante":{"H1":5720,"H2":4620,"H3":3080,"DOM":1870},"autres":{"H1":3120,"H2":2520,"H3":1680,"DOM":1020}},label:"Isolation plancher tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:5200,H2:4200,H3:2800,DOM:1700},active:true,note:"vA64-4 FOST vérifié — V37.4.12 sectFactors alignés PDF officiel ministère écologie (santé 1.1, HCR 0.6)",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.6,sante:1.1,autres:0.6},cofrac:true,zeroEuro:true,gisements:["isolation_enveloppe"]},
     // V37.4.24 — santé 1.2 → 1.3 (PDF officiel ministère écologie)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/BAT-EN-104%20vA54-3%20%C3%A0%20compter%20du%2001-01-2024.pdf
-    {ref:"BAT-EN-104",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":3720,"H2":3030,"H3":2040,"DOM":1362},"enseignement":{"H1":3720,"H2":3030,"H3":2040,"DOM":1362},"commerces":{"H1":3720,"H2":3030,"H3":2040,"DOM":1362},"hotellerie_restauration":{"H1":4340,"H2":3535,"H3":2380,"DOM":1589},"sante":{"H1":8060,"H2":6565,"H3":4420,"DOM":2951},"autres":{"H1":3720,"H2":3030,"H3":2040,"DOM":1362}},label:"Fenêtre/porte-fenêtre isolante tertiaire",surface_ratio:0.2,sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:6200,H2:5050,H3:3400,DOM:2270,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,sport:0.6,autres:0.6}},z_elec:{H1:4730,H2:3850,H3:2590,DOM:1730},active:true,note:"vA54.3 01/01/2024",gisements:["isolation_enveloppe"]},
-    {ref:"BAT-EN-107",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"enseignement":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"commerces":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"hotellerie_restauration":{"H1":1820,"H2":1470,"H3":980,"DOM":609},"sante":{"H1":3380,"H2":2730,"H3":1820,"DOM":1131},"autres":{"H1":1560,"H2":1260,"H3":840,"DOM":522}},label:"Isolation toitures-terrasses tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:2600,H2:2100,H3:1400,DOM:870,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA64-3 FOST vérifié — V37.4.13 santé 1.3 (source opera-energie BAT-EN-107)",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,autres:0.6},gisements:["isolation_enveloppe"]},
-    {ref:"BAT-EN-110",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"enseignement":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"commerces":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"hotellerie_restauration":{"H1":6440,"H2":5250,"H3":3780,"DOM":2520},"sante":{"H1":11040,"H2":9000,"H3":6480,"DOM":4320},"autres":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160}},label:"Fenêtre pariétodynamique",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:9200,H2:7500,H3:5400,DOM:3600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-104",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":3180,"H2":2580,"H3":1740},"enseignement":{"H1":3180,"H2":2580,"H3":1740},"commerces":{"H1":3180,"H2":2580,"H3":1740},"hotellerie_restauration":{"H1":3710,"H2":3010,"H3":2030},"sante":{"H1":6890,"H2":5590,"H3":3770},"autres":{"H1":3180,"H2":2580,"H3":1740}},label:"Fenêtre/porte-fenêtre isolante tertiaire",surface_ratio:0.2,sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:5300,H2:4300,H3:2900,DOM:0},sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,autres:0.6},active:true,note:"V46.7 PDF ADEME vA54.3 — cumac corrigé (était ×1.17 gonflé), duree_vie=30",gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-107",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"enseignement":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"commerces":{"H1":1560,"H2":1260,"H3":840,"DOM":522},"hotellerie_restauration":{"H1":1820,"H2":1470,"H3":980,"DOM":609},"sante":{"H1":3380,"H2":2730,"H3":1820,"DOM":1131},"autres":{"H1":1560,"H2":1260,"H3":840,"DOM":522}},label:"Isolation toitures-terrasses tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:2600,H2:2100,H3:1400,DOM:870},active:true,cofrac:true,note:"vA64-3 FOST vérifié — V37.4.13 santé 1.3 (source opera-energie BAT-EN-107)",sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.3,autres:0.6},gisements:["isolation_enveloppe"]},
+    {ref:"BAT-EN-110",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"enseignement":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"commerces":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160},"hotellerie_restauration":{"H1":6440,"H2":5250,"H3":3780,"DOM":2520},"sante":{"H1":11040,"H2":9000,"H3":6480,"DOM":4320},"autres":{"H1":5520,"H2":4500,"H3":3240,"DOM":2160}},label:"Fenêtre pariétodynamique",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:9200,H2:7500,H3:5400,DOM:3600},active:true,gisements:["isolation_enveloppe"]},
     // V37.4.24 — Label corrigé (était "Revêtements réflectifs toiture" — FAUX)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-EN-111%20v%20A38-1%20%C3%A0%20compter%20du%2031-07-2021.pdf
     // ATTENTION : modèle officiel = table absolue secteur×zone (pas z×sectFactor). sectFactors actuels = placeholder sans effet calcul (refactor V38).
-    {ref:"BAT-EN-111",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":1400},label:"Fenêtre/porte-fenêtre vitrage pariétodynamique",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:1400,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA38-1 31/07/2021 — modèle absolu, refactor V38",gisements:["isolation_enveloppe"]},
-    {ref:"BAT-TH-101",model_type:"absolute_per_zone",officialTable:{"H1":2600,"H2":2600,"H3":2600,"DOM":2600},surface_ratio:0.02,label:"Chauffe-eau solaire collectif tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2600,H2:2600,H3:2600,DOM:2600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,gisements:["ecs"]},
+    {ref:"BAT-EN-111",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":3300,"H2":2800,"H3":2100},"enseignement":{"H1":4000,"H2":3500,"H3":2500},"commerces":{"H1":3300,"H2":2900,"H3":2100},"hotellerie_restauration":{"H1":3700,"H2":3200,"H3":2300},"sante":{"H1":6600,"H2":5500,"H3":3900},"autres":{"H1":3300,"H2":2800,"H3":2100}},label:"Fenêtre pariétodynamique tertiaire",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:3300,H2:2800,H3:2100,DOM:0},active:true,note:"V46.7 PDF ADEME vA38.1 — modèle absolu secteur×zone, duree_vie=24",gisements:["isolation_enveloppe"]},
+    {ref:"BAT-TH-101",model_type:"absolute_per_zone",officialTable:{"H1":2600,"H2":2600,"H3":2600,"DOM":2600},surface_ratio:0.02,label:"Chauffe-eau solaire collectif tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2600,H2:2600,H3:2600,DOM:2600},active:true,gisements:["ecs"]},
     // V37.4.23 — sectFactors alignés PDF officiel ministère écologie BAT-TH-103 v.A31.2 (01/10/2019)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-TH-103%20v%20A31-2%20%C3%A0%20compter%20du%2001-10-2019.pdf
-    {ref:"BAT-TH-103",model_type:"absolute_per_zone",officialTable:{"H1":5200,"H2":4200,"H3":3000,"DOM":2000},label:"Plancher chauffant basse température",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:5200,H2:4200,H3:3000,DOM:2000,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.3,sante:0.9,sport:0.8,autres:0.8}},active:true,gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-103",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":252,"H2":204,"H3":132},"enseignement":{"H1":168,"H2":136,"H3":88},"commerces":{"H1":189,"H2":153,"H3":99},"hotellerie_restauration":{"H1":273,"H2":221,"H3":143},"sante":{"H1":189,"H2":153,"H3":99},"autres":{"H1":168,"H2":136,"H3":88}},label:"Plancher chauffant basse température",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:210,H2:170,H3:110,DOM:0},sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.3,sante:0.9,autres:0.8},active:true,note:"V46.7 PDF ADEME vA31.2 — cumac corrigé (était ×24.7 gonflé), duree_vie=50",gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-104",model_type:"absolute_per_zone",officialTable:{"H1":41,"H2":34,"H3":26},label:"PAC air/eau tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:41,H2:34,H3:26},active:true,note:"V46.8 ajout — COP≥3.4, remplacement chaudière existante >2 ans, duree_vie=17. Abrogation à confirmer.",gisements:["chauffage_batiment"]},
     // V37.4.23 — sectFactors alignés PDF officiel ministère écologie BAT-TH-105 v.A32.2 (01/04/2020)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-TH-105%20v%20A32-2%20%C3%A0%20compter%20du%2001-04-2020.pdf
-    {ref:"BAT-TH-105",model_type:"absolute_per_zone",officialTable:{"H1":470,"H2":380,"H3":270,"DOM":180},label:"Radiateur basse température",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:470,H2:380,H3:270,DOM:180,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.3,sante:1.0,sport:0.8,autres:0.8}},active:true,gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-105",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":67,"H2":55,"H3":37},"enseignement":{"H1":45,"H2":37,"H3":25},"commerces":{"H1":50,"H2":41,"H3":28},"hotellerie_restauration":{"H1":73,"H2":60,"H3":40},"sante":{"H1":56,"H2":46,"H3":31},"autres":{"H1":45,"H2":37,"H3":25}},label:"Radiateur basse température",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:56,H2:46,H3:31,DOM:0},sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.3,sante:1.0,autres:0.8},active:true,note:"V46.7 PDF ADEME vA32.2 — cumac corrigé (était ×8.4 gonflé), type surface, duree_vie=35",gisements:["chauffage_batiment"]},
     // V38.2b — model_type absolute_per_sector_zone_energy (PDF vA22.1)
-    {ref:"BAT-TH-108",model_type:"absolute_per_sector_zone_energy",label:"Régulation programmation intermittence",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:6100,H2:5000,H3:3600,DOM:2400,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA22.1 — calcul officiel si energie_chauffage_108 renseigné",gisements:["chauffage_batiment","regulation_gtb"]},
+    {ref:"BAT-TH-108",model_type:"absolute_per_sector_zone_energy",label:"Régulation programmation intermittence",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:6100,H2:5000,H3:3600,DOM:2400},active:true,note:"vA22.1 — calcul officiel si energie_chauffage_108 renseigné",gisements:["chauffage_batiment","regulation_gtb"]},
     // V38.2a — model_type absolute_per_sector_zone (PDF vA54.3, table officielle hardcodée)
-    {ref:"BAT-TH-109",model_type:"absolute_per_sector_zone",officialTable:{by_sector:{bureaux:69,enseignement:43,sante:53,commerces:55,hotellerie_restauration:82,autres:43},by_zone:{H1:1.1,H2:0.9,H3:0.6}},label:"Optimiseur relance chauffage collectif",sector:"BAT",cat:"Thermique",unit:"logement",z:{H1:2800,H2:2300,H3:1600,DOM:1100,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA54.3 01/01/2024 — formule officielle table secteur×zone",gisements:["chauffage_batiment","regulation_gtb"]},
+    {ref:"BAT-TH-109",model_type:"absolute_per_sector_zone",officialTable:{by_sector:{bureaux:69,enseignement:43,sante:53,commerces:55,hotellerie_restauration:82,autres:43},by_zone:{H1:1.1,H2:0.9,H3:0.6}},label:"Optimiseur relance chauffage collectif",sector:"BAT",cat:"Thermique",unit:"logement",z:{H1:2800,H2:2300,H3:1600,DOM:1100},active:true,note:"vA54.3 01/01/2024 — formule officielle table secteur×zone",gisements:["chauffage_batiment","regulation_gtb"]},
     // V37.4.23 — sectFactors alignés PDF officiel ministère écologie BAT-TH-110 v.A15.1 (30/06/2021)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-TH-110.pdf
     // PDF a 2 tables (Chauffage seul vs Chauffage+ECS) — défaut "Chauffage seul" (le + fréquent récup condensation).
     // Variante Chauffage+ECS : 1.1/0.7/0.8/1.6/1.1/0.7 (à switcher dynamiquement V37.4.24+).
-    {ref:"BAT-TH-110",model_type:"absolute_per_zone",officialTable:{"H1":8100,"H2":6600,"H3":4800,"DOM":3200},label:"Récupérateur chaleur condensation",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:8100,H2:6600,H3:4800,DOM:3200,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.4,sante:1.0,sport:0.8,autres:0.8}},active:true,gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-110",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":180,"H2":156,"H3":96},"enseignement":{"H1":120,"H2":104,"H3":64},"commerces":{"H1":135,"H2":117,"H3":72},"hotellerie_restauration":{"H1":210,"H2":182,"H3":112},"sante":{"H1":150,"H2":130,"H3":80},"autres":{"H1":120,"H2":104,"H3":64}},label:"Récupérateur chaleur condensation",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:150,H2:130,H3:80,DOM:0},sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.4,sante:1.0,autres:0.8},active:true,note:"V46.7 PDF ADEME — cumac corrigé (était ×54 gonflé), chauffage seul default, duree_vie=11",gisements:["chauffage_batiment"]},
     // V38.2b — BAT-TH-116 model_type absolute_per_sector_usage_class_zone (modèle simplifié usage chauffage)
-    {ref:"BAT-TH-116",model_type:"absolute_per_sector_usage_class_zone",label:"GTB gestion technique bâtiment",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:49,H2:40,H3:27,DOM:18,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA62.6 01/01/2025 — calcul officiel chauffage si classe_gtb (A/B) renseignée",gisements:["regulation_gtb"]},
+    {ref:"BAT-TH-116",model_type:"absolute_per_sector_usage_class_zone",label:"GTB gestion technique bâtiment",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:49,H2:40,H3:27,DOM:18},active:true,cofrac:true,note:"vA62.6 01/01/2025 — calcul officiel chauffage si classe_gtb (A/B) renseignée",gisements:["regulation_gtb"]},
     // V38.2b — BAT-TH-125/126 model_type absolute_per_zone_sector_type (PDF vA32.2)
-    {ref:"BAT-TH-125",model_type:"absolute_per_zone_sector_type",label:"VMC simple flux tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:6,H2:5,H3:3,DOM:2,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA32-2 — calcul officiel si type_vmc_125 renseigné",gisements:["ventilation"]},
-    {ref:"BAT-TH-126",model_type:"absolute_per_zone_sector_type",label:"VMC double flux tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:10,H2:8,H3:6,DOM:4,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA32-2 — calcul officiel si type_vmc_126 renseigné",gisements:["ventilation"]},
+    {ref:"BAT-TH-125",model_type:"absolute_per_zone_sector_type",label:"VMC simple flux tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:6,H2:5,H3:3,DOM:2},active:true,note:"vA32-2 — calcul officiel si type_vmc_125 renseigné",gisements:["ventilation"]},
+    {ref:"BAT-TH-126",model_type:"absolute_per_zone_sector_type",label:"VMC double flux tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:10,H2:8,H3:6,DOM:4},active:true,note:"vA32-2 — calcul officiel si type_vmc_126 renseigné",gisements:["ventilation"]},
     // V37.4.24 — Label corrigé (était "Chaudière condensation tertiaire" — FAUX. Vrai libellé : Raccordement réseau de chaleur)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-TH-127%20vA79-5%20%C3%A0%20compter%20du%2001-01-2026.pdf
     // ATTENTION : modèle officiel = table absolue kWh/m² par secteur (Bureaux 480 chauf / 510 +ECS, Santé 400/540, HCR 540/680, etc.). sectFactors actuels = placeholder sans effet réel (refactor V38).
     // V38.2b — model_type absolute_per_sector_usage_power_zone (PDF vA79-5 P6 01/01/2026)
-    {ref:"BAT-TH-127",model_type:"absolute_per_sector_usage_power_zone",label:"Raccordement bâtiment tertiaire à un réseau de chaleur",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:27700,H2:22700,H3:16300,DOM:10900,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA79-5 P6 — calcul officiel si usage_127+puiss_127 renseignés",gisements:["chauffage_batiment","reseau_chaleur"]},
+    {ref:"BAT-TH-127",model_type:"absolute_per_sector_usage_power_zone",label:"Raccordement bâtiment tertiaire à un réseau de chaleur",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:27700,H2:22700,H3:16300,DOM:10900},active:true,note:"vA79-5 P6 — calcul officiel si usage_127+puiss_127 renseignés",gisements:["chauffage_batiment","reseau_chaleur"]},
     // V38.2a — BAT-TH-134 model_type absolute_per_application_zone_condensation (PDF vA22.1)
-    {ref:"BAT-TH-134",model_type:"absolute_per_application_zone_condensation",label:"Régulation haute pression flottante froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,zeroEuro:true,note:"vA22.1 — calcul officiel si application+condensation+P_kW renseignés",gisements:["froid","regulation_gtb"]},
+    {ref:"BAT-TH-134",model_type:"absolute_per_application_zone_condensation",label:"Régulation haute pression flottante froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600},active:true,zeroEuro:true,note:"vA22.1 — calcul officiel si application+condensation+P_kW renseignés",gisements:["froid","regulation_gtb"]},
     // V38.2a — BAT-TH-135 model_type absolute_per_application (PDF vA26.1, DOM uniquement)
-    {ref:"BAT-TH-135",model_type:"absolute_per_application",label:"Régulation haute pression flottante froid DOM",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:0,H2:0,H3:0,DOM:5600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA26.1 DOM — calcul officiel si application_135+P_kW renseignés",gisements:["froid","regulation_gtb"]},
+    {ref:"BAT-TH-135",model_type:"absolute_per_application",label:"Régulation haute pression flottante froid DOM",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:0,H2:0,H3:0,DOM:5600},active:true,note:"vA26.1 DOM — calcul officiel si application_135+P_kW renseignés",gisements:["froid","regulation_gtb"]},
     // V38.1 — model_type fixed_formula : calcul officiel exact si inputs D + P_recuperee + P_compresseurs renseignés
-    {ref:"BAT-TH-139",model_type:"fixed_formula",label:"Récupération chaleur groupe froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA35-3 01/10/2020 — formule officielle D×9.9×P",zeroEuro:true,gisements:["froid","ecs"]},
+    {ref:"BAT-TH-139",model_type:"fixed_formula",label:"Récupération chaleur groupe froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600},active:true,cofrac:true,note:"vA35-3 01/10/2020 — formule officielle D×9.9×P",zeroEuro:true,gisements:["froid","ecs"]},
     // V38.2a — BAT-TH-142 model_type absolute_per_zone_systeme_chauffage (PDF vA71.4)
-    {ref:"BAT-TH-142",model_type:"absolute_per_zone_systeme_chauffage",label:"Déstratification d'air",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:38000,H2:31000,H3:22000,DOM:15000,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA71-4 01/08/2025 — calcul officiel si P_chauffage_kW+type_destrat renseignés (hauteur ≥5m)",zeroEuro:true,gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-142",model_type:"absolute_per_zone_systeme_chauffage",label:"Déstratification d'air",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:38000,H2:31000,H3:22000,DOM:15000},active:true,cofrac:true,note:"vA71-4 01/08/2025 — calcul officiel si P_chauffage_kW+type_destrat renseignés (hauteur ≥5m)",zeroEuro:true,gisements:["chauffage_batiment"]},
     // V38.2b — model_type double_formula_chauffage_rafraichissement (PDF vA16.1, matrice secteur×zone)
-    {ref:"BAT-TH-143",model_type:"double_formula_chauffage_rafraichissement",label:"Ventilo-convecteurs haute performance",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:1650,H2:1350,H3:970,DOM:650,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA16.1 — calcul officiel auto Mch+Mra (matrice secteur×zone)",gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-143",model_type:"double_formula_chauffage_rafraichissement",label:"Ventilo-convecteurs haute performance",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:1650,H2:1350,H3:970,DOM:650},active:true,note:"vA16.1 — calcul officiel auto Mch+Mra (matrice secteur×zone)",gisements:["chauffage_batiment"]},
     // V38.2a — BAT-TH-145 model_type absolute_per_application (PDF vA23.1, datacenters EXCLUS)
-    {ref:"BAT-TH-145",model_type:"absolute_per_application",label:"Régulation basse pression flottante froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,zeroEuro:true,note:"vA23.1 — calcul officiel si application_145+P_kW renseignés",gisements:["froid","regulation_gtb"]},
+    {ref:"BAT-TH-145",model_type:"absolute_per_application",label:"Régulation basse pression flottante froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5600,H2:5600,H3:5600,DOM:5600},active:true,zeroEuro:true,note:"vA23.1 — calcul officiel si application_145+P_kW renseignés",gisements:["froid","regulation_gtb"]},
     // V38.1 — model_type fixed_formula : calcul officiel exact si inputs P_kW + deltaT renseignés
-    {ref:"BAT-TH-153",model_type:"fixed_formula",label:"Confinement allées Data Center",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:10400,H2:10400,H3:10400,DOM:10400,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA28.1 — formule officielle 1500×ΔT×P",gisements:["froid"]},
+    {ref:"BAT-TH-153",model_type:"fixed_formula",label:"Confinement allées Data Center",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:10400,H2:10400,H3:10400,DOM:10400},active:true,note:"vA28.1 — formule officielle 1500×ΔT×P",gisements:["froid"]},
     // V38.2b — model_type absolute_per_sector_zone_debits (PDF vA28.1, eaux grises)
-    {ref:"BAT-TH-154",model_type:"absolute_per_sector_zone_debits",label:"Récupération chaleur eaux grises",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:22000,H2:22000,H3:22000,DOM:22000,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA28.1 — calcul officiel si secteur_154+N_154+epsilon_154 renseignés",gisements:["ecs"]},
+    {ref:"BAT-TH-154",model_type:"absolute_per_sector_zone_debits",label:"Récupération chaleur eaux grises",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:22000,H2:22000,H3:22000,DOM:22000},active:true,note:"vA28.1 — calcul officiel si secteur_154+N_154+epsilon_154 renseignés",gisements:["ecs"]},
     // V38.2a — BAT-TH-156 model_type absolute_per_zone_temperature_secteur (PDF vA31.1)
-    {ref:"BAT-TH-156",model_type:"absolute_per_zone_temperature_secteur",label:"Freecooling climatisation",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:9400,H2:9400,H3:9400,DOM:9400,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA31.1 — calcul officiel si P_kW+T_consigne+secteur renseignés",gisements:["froid"]},
+    {ref:"BAT-TH-156",model_type:"absolute_per_zone_temperature_secteur",label:"Freecooling climatisation",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:9400,H2:9400,H3:9400,DOM:9400},active:true,note:"vA31.1 — calcul officiel si P_kW+T_consigne+secteur renseignés",gisements:["froid"]},
     // V38.1 — model_type fixed_formula : calcul officiel exact si inputs Q + P_kW renseignés
-    {ref:"BAT-TH-157",model_type:"fixed_formula",label:"Chaudière biomasse collective tertiaire (DÉPRÉCIÉE P6 — engagement avant 31/12/2025)",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5400,H2:4400,H3:3200,DOM:2100,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"V38.8a — vA50.2 formule Q×4.8 (P≤500kW) ou Q×3.4. ⚠ DÉPRÉCIÉE P6 (arrêté 06/09/2025 JORFTEXT000052212366) : opérations engagées AVANT 31/12/2025 + achevées AVANT 31/12/2027 uniquement. Pas de nouveaux dossiers en 2026.",gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-157",model_type:"fixed_formula",label:"Chaudière biomasse collective tertiaire (DÉPRÉCIÉE P6 — engagement avant 31/12/2025)",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5400,H2:4400,H3:3200,DOM:2100},active:true,cofrac:true,note:"V38.8a — vA50.2 formule Q×4.8 (P≤500kW) ou Q×3.4. ⚠ DÉPRÉCIÉE P6 (arrêté 06/09/2025 JORFTEXT000052212366) : opérations engagées AVANT 31/12/2025 + achevées AVANT 31/12/2027 uniquement. Pas de nouveaux dossiers en 2026.",gisements:["chauffage_batiment"]},
     // V37.4.23 — sectFactors alignés PDF officiel ministère écologie BAT-TH-158 v.A42.2 (31/01/2022)
     // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAT-TH-158%20vA42-2%20%C3%A0%20compter%20du%2031-01-2022.pdf
     // Pattern PAC tertiaire : HCR=0.7 (PAC réversible utilisée surtout en clim → moins favorisée HCR).
-    {ref:"BAT-TH-158",model_type:"absolute_per_zone",officialTable:{"H1":860,"H2":760,"H3":620,"DOM":400},label:"PAC réversible air/air tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:860,H2:760,H3:620,DOM:400,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:0.7,sante:1.1,sport:0.7,autres:0.7}},active:true,note:"vA42-2 31/01/2022",gisements:["chauffage_batiment","froid"]},
+    {ref:"BAT-TH-158",model_type:"absolute_per_zone",officialTable:{"H1":860,"H2":760,"H3":620,"DOM":400},label:"PAC réversible air/air tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:860,H2:760,H3:620,DOM:400},active:true,note:"vA42-2 31/01/2022",gisements:["chauffage_batiment","froid"]},
     // V38.2a — BAT-TH-159 model_type absolute_per_sector_zone (PDF vA40.1, table avec zone INVERSÉE H3>H1)
-    {ref:"BAT-TH-159",model_type:"absolute_per_sector_zone",officialTable:{by_sector:{bureaux:7800,enseignement:4900,commerces:11300,hotellerie_restauration:10400,sante:26000,autres:4900},by_zone:{H1:1.0,H2:1.3,H3:1.8}},label:"Raccordement réseau de froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:3200,H2:3200,H3:3200,DOM:3200,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA40.1 — calcul officiel si P_souscrite_kW renseigné (zone INVERSÉE)",gisements:["froid"]},
+    {ref:"BAT-TH-159",model_type:"absolute_per_sector_zone",officialTable:{by_sector:{bureaux:7800,enseignement:4900,commerces:11300,hotellerie_restauration:10400,sante:26000,autres:4900},by_zone:{H1:1.0,H2:1.3,H3:1.8}},label:"Raccordement réseau de froid",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:3200,H2:3200,H3:3200,DOM:3200},active:true,note:"vA40.1 — calcul officiel si P_souscrite_kW renseigné (zone INVERSÉE)",gisements:["froid"]},
     // V38.2a — BAT-TH-161 model_type absolute_per_unit_power (PDF vA62.1, DC ou hôpital uniquement)
-    {ref:"BAT-TH-161",model_type:"absolute_per_unit_power",label:"Maintien T° groupes électrogènes PAC",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:8200,H2:6700,H3:4800,DOM:3200,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA62.1 — calcul officiel si P_groupe_kW≥800+N_groupes renseignés",gisements:["chauffage_batiment"]},
+    {ref:"BAT-TH-161",model_type:"absolute_per_unit_power",label:"Maintien T° groupes électrogènes PAC",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:8200,H2:6700,H3:4800,DOM:3200},active:true,cofrac:true,note:"vA62.1 — calcul officiel si P_groupe_kW≥800+N_groupes renseignés",gisements:["chauffage_batiment"]},
     // ── NOUVELLES FICHES P6 (75e arrêté, 01/01/2026) ──
     // V37.4.23 — sectFactors alignés PDF officiel ministère écologie v.A75-1 (01/01/2026, P6)
     // Pattern PAC tertiaire identique TH-162/163/164 : bureaux 1.2 / ens 0.8 / com 0.9 / HCR 0.7 / santé 1.1 / autres 0.7
     // Sources : ecologie.gouv.fr/sites/default/files/documents/BAT-TH-{162,163,164}%20vA75-1%20%C3%A0%20compter%20du%2001-01-2026.pdf
     // V38.2b — model_type PAC géothermie + PAC air/eau + PAC eau/eau (PDF vA81.2 P6)
-    {ref:"BAT-TH-162",model_type:"absolute_per_perf_zone_usage_sector_R",label:"Système géothermique",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:3300,H2:2700,H3:1800,DOM:1200,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:0.7,sante:1.1,sport:0.7,autres:0.7}},active:true,note:"vA81.2 P6 — calcul officiel si etas+usage+P_PAC+P_chaufferie renseignés",p6Bonus:5,gisements:["chauffage_batiment","ecs"]},
-    {ref:"BAT-TH-163",model_type:"absolute_per_perf_zone_sector_R",label:"PAC air/eau tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2200,H2:1800,H3:1200,DOM:800,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:0.7,sante:1.1,sport:0.7,autres:0.7}},active:true,note:"vA81.2 P6 remplace TH-113 — calcul officiel si etas+P_PAC+P_chaufferie renseignés",p6Bonus:3,gisements:["chauffage_batiment","ecs"]},
-    {ref:"BAT-TH-164",model_type:"absolute_per_perf_zone_sector_R",label:"PAC eau/eau ou eau glycolée/eau",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2800,H2:2300,H3:1500,DOM:1000,sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:0.7,sante:1.1,sport:0.7,autres:0.7}},active:true,note:"vA81.2 P6 — calcul officiel si etas+P_PAC+P_chaufferie renseignés",p6Bonus:4,gisements:["chauffage_batiment","ecs"]},
+    {ref:"BAT-TH-162",model_type:"absolute_per_perf_zone_usage_sector_R",label:"Système géothermique",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:3300,H2:2700,H3:1800,DOM:1200},active:true,note:"vA81.2 P6 — calcul officiel si etas+usage+P_PAC+P_chaufferie renseignés",p6Bonus:5,gisements:["chauffage_batiment","ecs"]},
+    {ref:"BAT-TH-163",model_type:"absolute_per_perf_zone_sector_R",label:"PAC air/eau tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2200,H2:1800,H3:1200,DOM:800},active:true,note:"vA81.2 P6 remplace TH-113 — calcul officiel si etas+P_PAC+P_chaufferie renseignés",p6Bonus:3,gisements:["chauffage_batiment","ecs"]},
+    {ref:"BAT-TH-164",model_type:"absolute_per_perf_zone_sector_R",label:"PAC eau/eau ou eau glycolée/eau",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2800,H2:2300,H3:1500,DOM:1000},active:true,note:"vA81.2 P6 — calcul officiel si etas+P_PAC+P_chaufferie renseignés",p6Bonus:4,gisements:["chauffage_batiment","ecs"]},
     {ref:"BAT-EQ-117",model_type:"absolute_per_zone",officialTable:{"H1":19200,"H2":19200,"H3":19200,"DOM":19200},label:"Installation frigo CO2 sub/transcritique",sector:"BAT",cat:"Équipements",unit:"kW",z:{H1:19200,H2:19200,H3:19200,DOM:19200},active:true,gisements:["froid"]},
     {ref:"BAT-EQ-124",model_type:"absolute_per_zone",officialTable:{"H1":9200,"H2":9200,"H3":9200,"DOM":9200},label:"Fermeture meubles frigo T+",sector:"BAT",cat:"Équipements",unit:"m linéaire",z:{H1:9200,H2:9200,H3:9200,DOM:9200},active:true,gisements:["froid"]},
     {ref:"BAT-EQ-125",model_type:"absolute_per_zone",officialTable:{"H1":16800,"H2":16800,"H3":16800,"DOM":16800},label:"Fermeture meubles frigo T-",sector:"BAT",cat:"Équipements",unit:"m linéaire",z:{H1:16800,H2:16800,H3:16800,DOM:16800},active:true,gisements:["froid"]},
@@ -4373,51 +4374,48 @@
     {ref:"BAT-EQ-135",model_type:"absolute_per_zone",officialTable:{"H1":2100,"H2":2100,"H3":2100,"DOM":2100},label:"ASI onduleur Data Center",sector:"BAT",cat:"Équipements",unit:"kW",z:{H1:2100,H2:2100,H3:2100,DOM:2100},active:true,note:"vA65 01/04/2025",gisements:["regulation_gtb"]},
     {ref:"BAT-SE-103",model_type:"absolute_per_zone",officialTable:{"H1":14200,"H2":11600,"H3":8300,"DOM":5500},label:"Réglage équilibrage chauffage tertiaire",sector:"BAT",cat:"Services",unit:"unité",z:{H1:14200,H2:11600,H3:8300,DOM:5500},active:true,gisements:["chauffage_batiment"]},
     {ref:"BAT-SE-104",model_type:"forfait_legacy",officialTable:{"H1":13,"H2":11,"H3":8,"DOM":5},label:"CPE Services chauffage tertiaire",sector:"BAT",cat:"Services",unit:"m²",z:{H1:13,H2:11,H3:8,DOM:5},active:true,gisements:["chauffage_batiment","regulation_gtb"]},
-    {ref:"BAT-SE-105",model_type:"absolute_per_zone",officialTable:{"H1":7200,"H2":5900,"H3":4200,"DOM":2800},label:"Abaissement T° retour réseau chaleur",sector:"BAT",cat:"Services",unit:"logement",z:{H1:7200,H2:5900,H3:4200,DOM:2800},active:true,gisements:["reseau_chaleur"]},
+    {ref:"BAT-SE-105",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"H1":156,"H2":132,"H3":86},"enseignement":{"H1":104,"H2":88,"H3":58},"commerces":{"H1":117,"H2":99,"H3":65},"hotellerie_restauration":{"H1":169,"H2":143,"H3":94},"sante":{"H1":130,"H2":110,"H3":72},"autres":{"H1":104,"H2":88,"H3":58}},label:"Abaissement T° retour réseau chaleur",sector:"BAT",cat:"Services",unit:"m²",z:{H1:130,H2:110,H3:72,DOM:0},sectFactors:{bureaux:1.2,enseignement:0.8,commerces:0.9,hotellerie_restauration:1.3,sante:1.0,autres:0.8},active:true,note:"V46.7 PDF ADEME vA32.1 — cumac corrigé (était ×55.8 gonflé), type surface, duree_vie=12",gisements:["reseau_chaleur"]},
     // V25 CORRECTED: Fiches manquantes critiques ajoutées
-    {ref:"BAT-EQ-127",label:"Luminaire LED éclairage général tertiaire",sector:"BAT",cat:"Équipements",unit:"m²",z:{H1:22,H2:22,H3:22,DOM:22},active:false,note:"vA35-3 modif A71-5 01/08/2025 [V25:ajouté]",zeroEuro:true,gisements:["eclairage_interieur"]},
     {ref:"BAT-EQ-123",model_type:"absolute_per_zone",officialTable:{"H1":4800,"H2":4800,"H3":4800,"DOM":4800},label:"Moto-variateur synchrone à aimants tertiaire",sector:"BAT",cat:"Équipements",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:true,gisements:["motorisation"]},
-    {ref:"BAT-EQ-133",label:"Systèmes hydro-économes tertiaire",sector:"BAT",cat:"Équipements",unit:"point d'eau",z:{H1:1070,H2:1070,H3:1070,DOM:1070},active:false,gisements:["ecs"]},
-    {ref:"BAT-TH-102",label:"Chaudière collective HPE tertiaire",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:5400,H2:4400,H3:3200,DOM:2100,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:false,note:"vA78 01/01/2026 [V25:ajouté]",gisements:["chauffage_batiment"]},
 
     // ============================================
     // === INDUSTRIE (IND) =======================
     // ============================================
     // V38.4d FIX BA-110 — concept WRONG : forfait/unité → forfait par kW chauffage × hauteur × horaires
     // Source PDF vA69-3 01/07/2025 — display=convectif H1 4000 cas standard
-    {ref:"IND-BA-110",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":4000,"zones":["H1","H2","H3","DOM"],"condition":"h sous plafond ≥ 5 m"},label:"Déstratificateur ou brasseur d'air industriel (h≥5m)",sector:"IND",cat:"Bâtiment",unit:"kW",z:{H1:4000,H2:4000,H3:4000,DOM:4000},active:true,note:"vA69-3 01/07/2025 — display=convectif. Réel = 1300-4000 conv / 470-1400 rad × coef hauteur 1-3.7 × horaires. Catalog 38000/unité = WRONG concept",zeroEuro:true,gisements:["chauffage_batiment"]},
+    {ref:"IND-BA-110",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":4000,"zones":["H1","H2","H3","DOM"],"condition":"h sous plafond ≥ 5 m"},label:"Déstratificateur ou brasseur d'air industriel (h≥5m)",sector:"IND",cat:"Bâtiment",unit:"kW",z:{H1:38000,H2:31000,H3:22000,DOM:15000},active:true,note:"vA69-3 01/07/2025 — display=convectif. Réel = 1300-4000 conv / 470-1400 rad × coef hauteur 1-3.7 × horaires. Catalog 38000/unité = WRONG concept",zeroEuro:true,gisements:["chauffage_batiment"]},
     // V38.4d ⚠ FIX LABEL_SWAP EN-101 : catalog dit "Combles" mais PDF vA23-1 = "Murs DOM-TOM uniquement"
-    {ref:"IND-EN-101",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":270},label:"Isolation murs industriel (DOM-TOM uniquement)",sector:"IND",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:270},active:true,note:"vA23-1 — DOM-TOM EXCLUSIVEMENT (270 kWhc/m² existant, 240 neuf). Catalog avait LABEL 'combles' + zone H1/H2/H3 = WRONG. Vrai 'combles industriel' = IND-EN-102",gisements:["isolation_enveloppe"]},
+    {ref:"IND-EN-101",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":270},label:"Isolation murs industriel (DOM-TOM uniquement)",sector:"IND",cat:"Enveloppe",unit:"m²",z:{H1:22,H2:18,H3:13,DOM:9},active:true,note:"vA23-1 — DOM-TOM EXCLUSIVEMENT (270 kWhc/m² existant, 240 neuf). Catalog avait LABEL 'combles' + zone H1/H2/H3 = WRONG. Vrai 'combles industriel' = IND-EN-102",gisements:["isolation_enveloppe"]},
     // V38.4d ⚠ FIX LABEL_SWAP EN-102 : catalog dit "Murs" mais PDF = "Combles/toitures DOM-TOM"
-    {ref:"IND-EN-102",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":110},label:"Isolation combles/toitures industriel (DOM-TOM uniquement)",sector:"IND",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:110},active:true,note:"V38.4d — DOM-TOM EXCLUSIVEMENT. Catalog avait LABEL 'murs' = SWAP avec EN-101 corrigé",gisements:["isolation_enveloppe"]},
+    {ref:"IND-EN-102",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":110},label:"Isolation combles/toitures industriel (DOM-TOM uniquement)",sector:"IND",cat:"Enveloppe",unit:"m²",z:{H1:36,H2:29,H3:21,DOM:14},active:true,note:"V38.4d — DOM-TOM EXCLUSIVEMENT. Catalog avait LABEL 'murs' = SWAP avec EN-101 corrigé",gisements:["isolation_enveloppe"]},
     {ref:"IND-EN-103",model_type:"absolute_per_zone",officialTable:{"H1":21,"H2":17,"H3":12,"DOM":8},label:"Isolation plancher industriel",sector:"IND",cat:"Enveloppe",unit:"m²",z:{H1:21,H2:17,H3:12,DOM:8},active:true,gisements:["isolation_enveloppe"]},
     // V38.4d FIX UT-102 SOUS ×2.5 — table par application (pompage 12400, ventilation 12200, comp_air 11900, comp_frigo 7100, autres 5500)
-    {ref:"IND-UT-102",model_type:"absolute_per_usage_moteur",label:"VEV moteur asynchrone industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:5500,H2:5500,H3:5500,DOM:5500},active:true,note:"vA19.2 V38.7 — calcul officiel si usage_moteur (pompage 12400/vent 12200/comp_air 11900/comp_frigo 7100/autres 5500) + P_moteur_kW renseignés",gisements:["motorisation"]},
+    {ref:"IND-UT-102",model_type:"absolute_per_usage_moteur",label:"VEV moteur asynchrone industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:true,note:"vA19.2 V38.7 — calcul officiel si usage_moteur (pompage 12400/vent 12200/comp_air 11900/comp_frigo 7100/autres 5500) + P_moteur_kW renseignés",gisements:["motorisation"]},
     // V38.4d ⚠ FIX LABEL_SWAP UT-103 : catalog "Compresseur air performant" mais PDF = "Récupération chaleur sur compresseur d'air"
-    {ref:"IND-UT-103",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW_recup":6400,"cap_rule":"P_recup ≤ P_compresseurs"},label:"Récupération chaleur sur compresseur d'air industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:6400,H2:6400,H3:6400,DOM:6400},active:true,note:"vA17-2 — LABEL CORRIGÉ (catalog disait 'compresseur perf' FAUX). Display=process 1×8h. Table 6400-43100 selon usage×horaires (3×8h continu chauffage = 43100)",gisements:["air_comprime","chauffage_batiment"]},
+    {ref:"IND-UT-103",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW_recup":6400,"cap_rule":"P_recup ≤ P_compresseurs"},label:"Récupération chaleur sur compresseur d'air industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:7800,H2:7800,H3:7800,DOM:7800},active:true,note:"vA17-2 — LABEL CORRIGÉ (catalog disait 'compresseur perf' FAUX). Display=process 1×8h. Table 6400-43100 selon usage×horaires (3×8h continu chauffage = 43100)",gisements:["air_comprime","chauffage_batiment"]},
     // V38.4d ⚠ URGENCE LABEL_SWAP UT-104 : catalog dit "Moteur IE3/IE4" mais PDF = "Économiseur fumées chaudière vapeur" (vrai moteur IE3/IE4 = UT-132)
-    {ref:"IND-UT-104",model_type:"absolute_per_horaires_chaudiere",label:"Économiseur effluents gazeux chaudière vapeur (P<20MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:330,H2:330,H3:330,DOM:330},active:true,note:"vA14-1 V38.7 — calcul officiel si horaires_104 (1x8h 330/2x8h 660/3x8h_arret_we 1100/3x8h_continu 1400) + P_chaudiere_kW renseignés",gisements:["chauffage_batiment","process_thermique","vapeur"]},
+    {ref:"IND-UT-104",model_type:"absolute_per_horaires_chaudiere",label:"Économiseur effluents gazeux chaudière vapeur (P<20MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:2200,H2:2200,H3:2200,DOM:2200},active:true,note:"vA14-1 V38.7 — calcul officiel si horaires_104 (1x8h 330/2x8h 660/3x8h_arret_we 1100/3x8h_continu 1400) + P_chaudiere_kW renseignés",gisements:["chauffage_batiment","process_thermique","vapeur"]},
     // V38.4a ⚠ FIX URGENCE PNCEE : catalog SUR-évalué ×8-30. Valeur conservatrice cas 1×8h (550 kWhc/kW).
     // Source : PDF officiel mentionne table par mode horaires (1×8h=550, 2×8h=1200, 3×8h_arrêt_WE=1600, 3×8h_continu=2300).
     // Pour vraie précision : besoin input mode horaires (V38.4b avec model_type).
-    {ref:"IND-UT-105",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":550,"2x8h":1200,"3x8h_arret_we":1600,"3x8h_continu":2300}},label:"Brûleur micro-modulant chaudière industrielle (P<20MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:550,H2:1200,H3:1600,DOM:550},active:true,note:"V38.15 fix : matrice horaires 550/1200/1600/2300 (était forfait fixe 550 → SOUS-éval ×4 sur 3×8h continu). Source cross-check externe.",gisements:["chauffage_batiment","process_thermique"]},
+    {ref:"IND-UT-105",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":550,"2x8h":1200,"3x8h_arret_we":1600,"3x8h_continu":2300}},label:"Brûleur micro-modulant chaudière industrielle (P<20MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:18800,H2:15400,H3:11000,DOM:7400},active:true,note:"V38.15 fix : matrice horaires 550/1200/1600/2300 (était forfait fixe 550 → SOUS-éval ×4 sur 3×8h continu). Source cross-check externe.",gisements:["chauffage_batiment","process_thermique"]},
     {ref:"IND-UT-113",model_type:"absolute_per_zone",officialTable:{"H1":12400,"H2":10200,"H3":7300,"DOM":4900},label:"Récupérateur chaleur fumées chaudière",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12400,H2:10200,H3:7300,DOM:4900},active:true,gisements:["chauffage_batiment","process_thermique"]},
     // V38.4d FIX UT-114 SOUS ×1.5-2.9 — table par application (pompage 17800, ventilation 17600, comp_air 9200, comp_frigo 14500, autres 11400)
-    {ref:"IND-UT-114",model_type:"absolute_per_usage_moteur",label:"Moto-variateur synchrone aimants permanents (industrie P≤1MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:11400,H2:11400,H3:11400,DOM:11400},active:true,note:"vA24-2 V38.7 — calcul officiel si usage_moteur (pompage 17800/vent 17600/comp_frigo 14500/comp_air 9200/autres 11400) + P_moteur_kW renseignés",gisements:["motorisation"]},
+    {ref:"IND-UT-114",model_type:"absolute_per_usage_moteur",label:"Moto-variateur synchrone aimants permanents (industrie P≤1MW)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:true,note:"vA24-2 V38.7 — calcul officiel si usage_moteur (pompage 17800/vent 17600/comp_frigo 14500/comp_air 9200/autres 11400) + P_moteur_kW renseignés",gisements:["motorisation"]},
     // V38.4d FIX UT-116 SUR ×1.15-1.58 — valeur conservatrice
-    {ref:"IND-UT-116",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":10400,"zones":["H1","H2","H3","DOM"]},label:"Régulation haute pression flottante (industrie)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:10400,H2:10400,H3:10400,DOM:10400},active:true,zeroEuro:true,note:"PDF — 10400-14300 selon zone×condensation. Catalog 16400 = SUR ×1.15-1.58",gisements:["froid","regulation_gtb"]},
+    {ref:"IND-UT-116",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":10400,"zones":["H1","H2","H3","DOM"]},label:"Régulation haute pression flottante (industrie)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:16400,H2:16400,H3:16400,DOM:16400},active:true,zeroEuro:true,note:"PDF — 10400-14300 selon zone×condensation. Catalog 16400 = SUR ×1.15-1.58",gisements:["froid","regulation_gtb"]},
     // V38.4d FIX UT-120 SOUS ×2.47 — valeur officielle 19300
-    {ref:"IND-UT-120",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":19300,"condition":"Pression de service < 4 bar"},label:"Compresseur air basse pression",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:19300,H2:19300,H3:19300,DOM:19300},active:true,note:"vA14-1 — 19300 kWhc/kW forfait. Catalog 7800 = SOUS ×2.47",gisements:["air_comprime"]},
+    {ref:"IND-UT-120",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":19300,"condition":"Pression de service < 4 bar"},label:"Compresseur air basse pression",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:7800,H2:7800,H3:7800,DOM:7800},active:true,note:"vA14-1 — 19300 kWhc/kW forfait. Catalog 7800 = SOUS ×2.47",gisements:["air_comprime"]},
     // V38.4d ⚠ FIX UT-122 SUR ×1.9-7.9 (urgence PNCEE) — display=1×8h (2300)
-    {ref:"IND-UT-122",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":2300,"2x8h":5000,"3x8h_arret_we":6800,"3x8h_continu":9500}},label:"Sécheur air comprimé adsorption (régénération calorifique)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:2300,H2:5000,H3:6800,DOM:2300},active:true,note:"V38.15 fix : matrice horaires 2300/5000/6800/9500 (était forfait fixe 2300 → SOUS-éval ×4). Source cross-check.",gisements:["air_comprime"]},
+    {ref:"IND-UT-122",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":2300,"2x8h":5000,"3x8h_arret_we":6800,"3x8h_continu":9500}},label:"Sécheur air comprimé adsorption (régénération calorifique)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:18200,H2:18200,H3:18200,DOM:18200},active:true,note:"V38.15 fix : matrice horaires 2300/5000/6800/9500 (était forfait fixe 2300 → SOUS-éval ×4). Source cross-check.",gisements:["air_comprime"]},
     // V38.4d ⚠ FIX UT-124 SUR ×1.4-13.9 (urgence PNCEE)
-    {ref:"IND-UT-124",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":560,"condition":"Centrale ≥ 2 compresseurs"},label:"Séquenceur centrale air comprimé",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:560,H2:560,H3:560,DOM:560},active:true,note:"vA13-1 — display=cas conservateur 560. Table 560-5600 selon nb compresseurs+optimisation. Catalog 7800 = SUR ×1.4-13.9",gisements:["air_comprime","regulation_gtb"]},
+    {ref:"IND-UT-124",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":560,"condition":"Centrale ≥ 2 compresseurs"},label:"Séquenceur centrale air comprimé",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:7800,H2:7800,H3:7800,DOM:7800},active:true,note:"vA13-1 — display=cas conservateur 560. Table 560-5600 selon nb compresseurs+optimisation. Catalog 7800 = SUR ×1.4-13.9",gisements:["air_comprime","regulation_gtb"]},
     // V38.4d ⚠ FIX UT-125 SUR ×7-110 (urgence PNCEE — délirant)
-    {ref:"IND-UT-125",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":70,"2x8h":350,"3x8h_arret_we":1100,"3x8h_continu":2700}},label:"Traitement eau chaudière vapeur",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:70,H2:350,H3:1100,DOM:70},active:true,note:"V38.14 fix : matrice horaires 70/350/1100/2700 (était forfait fixe 70 → SOUS-évaluait ×38). Préciser horaires fonctionnement.",gisements:["vapeur"]},
+    {ref:"IND-UT-125",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":70,"2x8h":350,"3x8h_arret_we":1100,"3x8h_continu":2700}},label:"Traitement eau chaudière vapeur",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:18800,H2:15400,H3:11000,DOM:7400},active:true,note:"V38.14 fix : matrice horaires 70/350/1100/2700 (était forfait fixe 70 → SOUS-évaluait ×38). Préciser horaires fonctionnement.",gisements:["vapeur"]},
     {ref:"IND-UT-127",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":6100},label:"Système transmission performant",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:true,gisements:["motorisation"]},
-    {ref:"IND-UT-129",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":12000,"2x8h":24000,"3x8h_arret_we":33000,"3x8h_continu":46000}},label:"Presse à injecter électrique ou hybride pour transformation polymères",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12000,H2:24000,H3:33000,DOM:12000},active:true,note:"V38.15 fix label_correct + matrice horaires (était forfait fixe 12000). Source cross-check.",gisements:["motorisation"]},
+    {ref:"IND-UT-129",model_type:"absolute_per_horaires_chaudiere",officialTable:{horaires_table:{"1x8h":12000,"2x8h":24000,"3x8h_arret_we":33000,"3x8h_continu":46000}},label:"Presse à injecter électrique ou hybride pour transformation polymères",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12000,H2:12000,H3:12000,DOM:12000},active:true,note:"V38.15 fix label_correct + matrice horaires (était forfait fixe 12000). Source cross-check.",gisements:["motorisation"]},
     // V38.4d ⚠ FIX UT-130 SUR ×3.5-36 (urgence PNCEE)
-    {ref:"IND-UT-130",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":340},label:"Condenseur effluents gazeux chaudière",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:340,H2:340,H3:340,DOM:340},active:true,note:"PDF — display=1×8h (340). Table 340/740/1000/1400 selon horaires. Catalog 12400/10200/7300/4900 = SUR ×3.5-36",gisements:["chauffage_batiment","process_thermique"]},
+    {ref:"IND-UT-130",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":340},label:"Condenseur effluents gazeux chaudière",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12400,H2:10200,H3:7300,DOM:4900},active:true,note:"PDF — display=1×8h (340). Table 340/740/1000/1400 selon horaires. Catalog 12400/10200/7300/4900 = SUR ×3.5-36",gisements:["chauffage_batiment","process_thermique"]},
     {ref:"IND-UT-131",model_type:"absolute_per_zone",officialTable:{"H1":4200,"H2":4200,"H3":4200,"DOM":4200},label:"Isolation parois planes/cylindriques",sector:"IND",cat:"Utilités",unit:"m²",z:{H1:4200,H2:4200,H3:4200,DOM:4200},active:true,note:"vA37-2 01/04/2021",zeroEuro:true,gisements:["isolation_enveloppe","process_thermique"]},
     {ref:"IND-UT-132",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":2200,"classe":"IE4 IEC 60034-30-1"},label:"Moteur asynchrone IE4",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:2200,H2:2200,H3:2200,DOM:2200},active:true,gisements:["motorisation"]},
     {ref:"IND-UT-133",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":6100},label:"Système pilotage moteur récupération",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:true,gisements:["motorisation"]},
@@ -4426,11 +4424,9 @@
     {ref:"IND-UT-138",model_type:"forfait_legacy",officialTable:{"forfait_kWhc_par_kW":12000,"condition":"ORC ou cycle Brayton sur chaleur fatale > 80°C"},label:"Conversion chaleur fatale électricité/air",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12000,H2:12000,H3:12000,DOM:12000},active:true,note:"vA62-1 01/01/2025",gisements:["process_thermique"]},
     {ref:"IND-UT-139",model_type:"forfait_legacy",officialTable:{"forfait_kWhc_par_kW":14200,"condition":"Stockage chaleur fatale ≥ 100 kWh, valorisé hors période production"},label:"Stockage chaleur fatale",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:14200,H2:14200,H3:14200,DOM:14200},active:true,note:"vA73-2 01/11/2025",gisements:["process_thermique"]},
     // V38.4d ⚠ FIX UT-140 UNITÉ FAUSSE — kW au lieu de L/min !
-    {ref:"IND-UT-140",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_L_min":30},label:"Mise en veille automatique machine air comprimé",sector:"IND",cat:"Utilités",unit:"L/min",z:{H1:30,H2:30,H3:30,DOM:30},active:true,note:"vA65-1 01/01/2025 — UNITÉ CORRIGÉE (catalog avait 'kW' = WRONG, vrai = L/min). Display=3×8h continu (30). Jusqu'à 71 si 1×8h",gisements:["air_comprime"]},
+    {ref:"IND-UT-140",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_L_min":30},label:"Mise en veille automatique machine air comprimé",sector:"IND",cat:"Utilités",unit:"L/min",z:{H1:9400,H2:9400,H3:9400,DOM:9400},active:true,note:"vA65-1 01/01/2025 — UNITÉ CORRIGÉE (catalog avait 'kW' = WRONG, vrai = L/min). Display=3×8h continu (30). Jusqu'à 71 si 1×8h",gisements:["air_comprime"]},
     // V25 CORRECTED: Fiches IND manquantes ajoutées
     {ref:"IND-UT-118",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":12000,"condition":"Four industriel T° > 600°C, brûleur régénératif/récupératif"},label:"Brûleur récup chaleur four industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12000,H2:12000,H3:12000,DOM:12000},active:true,note:"[V25:ajouté]",gisements:["process_thermique"]},
-    {ref:"IND-UT-117",label:"Récup chaleur groupe froid industriel",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:12400,H2:10200,H3:7300,DOM:4900},active:false,note:"ABROGÉE 01/08/2025 surfinancement [V25:marqueur]",gisements:["froid","process_thermique"]},
-    {ref:"IND-UT-136",label:"Systèmes moto-régulés VSD",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:6100,H2:6100,H3:6100,DOM:6100},active:false,note:"ABROGÉE 2025 technologie mature [V25:marqueur]",gisements:["motorisation"]},
 
     // ============================================
     // === RÉSEAU (RES) ==========================
@@ -4441,32 +4437,32 @@
     {ref:"RES-CH-102",label:"Comptage individuel réseau chaleur (FICHE INEXISTANTE)",sector:"RES",cat:"Réseaux",unit:"logement",z:{H1:4500,H2:3700,H3:2800,DOM:1800},active:false,note:"V38.4a — INEXISTANTE référentiel ministériel — vérifier code ou supprimer",gisements:["reseau_chaleur"]},
     // V38.4b — RES-CH-103 FIX_CRITICAL : unit était "unité" (mauvaise) → réel = m² × secteur × zone
     // Source PDF vA36-3 : kWh/m² par secteur × facteur_zone × Surface
-    {ref:"RES-CH-103",model_type:"fixed_formula_secteur_zone_surface",officialTable:{secteurs:{bureaux:210,enseignement:140,sante:200,commerces:170,hotellerie_restauration:260,autres:140},zone_factor:{H1:1.1,H2:0.9,H3:0.6}},label:"Réhab. poste livraison chaleur tertiaire",sector:"RES",cat:"Chaleur",unit:"m²",z:{H1:189,H2:126,H3:84,DOM:0},active:true,note:"vA36-3 12/10/2020 — calcul officiel si secteur+surface_m2 renseignés",gisements:["reseau_chaleur"]},
+    {ref:"RES-CH-103",model_type:"fixed_formula_secteur_zone_surface",officialTable:{secteurs:{bureaux:210,enseignement:140,sante:200,commerces:170,hotellerie_restauration:260,autres:140},zone_factor:{H1:1.1,H2:0.9,H3:0.6}},label:"Réhab. poste livraison chaleur tertiaire",sector:"RES",cat:"Chaleur",unit:"m²",z:{H1:14200,H2:11600,H3:8300,DOM:5500},active:true,note:"vA36-3 12/10/2020 — calcul officiel si secteur+surface_m2 renseignés",gisements:["reseau_chaleur"]},
     // V38.4b — RES-CH-104 FIX_CRITICAL : unit était "unité" → réel = par appartement raccordé
-    {ref:"RES-CH-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:18300,H2:15200,H3:11200}},label:"Réhab. poste livraison chaleur résidentiel",sector:"RES",cat:"Chaleur",unit:"appartement",z:{H1:18300,H2:15200,H3:11200,DOM:0},active:true,note:"vA36-3 12/10/2020 — par appartement (catalog avait FAUX 'unité' + valeurs SOUS ×65)",gisements:["reseau_chaleur"]},
+    {ref:"RES-CH-104",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:18300,H2:15200,H3:11200}},label:"Réhab. poste livraison chaleur résidentiel",sector:"RES",cat:"Chaleur",unit:"appartement",z:{H1:14200,H2:11600,H3:8300,DOM:5500},active:true,note:"vA36-3 12/10/2020 — par appartement (catalog avait FAUX 'unité' + valeurs SOUS ×65)",gisements:["reseau_chaleur"]},
     // V38.4b — RES-CH-105 FIX : valeurs PDF cas display (DN150 / 12 mois eau chaude). REFACTO_V39 pour multi-axes DN×durée
-    {ref:"RES-CH-105",model_type:"absolute_per_dn_longueur",officialTable:{by_dn:{DN40:1500,DN50:2200,DN65:3500,DN80:4800,DN100:7200,DN125:9500,DN150:12000,DN200:18000,DN250:24000,DN300:30000}},label:"Passage réseau de chaleur en basse température",sector:"RES",cat:"Chaleur",unit:"m",z:{H1:7200,H2:7200,H3:7200,DOM:0},active:true,note:"vA36-3 V38.8f — calcul officiel si dn_canalisation+longueur_m renseignés. Table 10 DN (40-300mm)",gisements:["reseau_chaleur"]},
+    {ref:"RES-CH-105",model_type:"absolute_per_dn_longueur",officialTable:{by_dn:{DN40:1500,DN50:2200,DN65:3500,DN80:4800,DN100:7200,DN125:9500,DN150:12000,DN200:18000,DN250:24000,DN300:30000}},label:"Passage réseau de chaleur en basse température",sector:"RES",cat:"Chaleur",unit:"m",z:{H1:75,H2:61,H3:44,DOM:29},active:true,note:"vA36-3 V38.8f — calcul officiel si dn_canalisation+longueur_m renseignés. Table 10 DN (40-300mm)",gisements:["reseau_chaleur"]},
     // V38.4b — RES-CH-106 FIX : valeurs PDF cas display (DN100 eau surchauffée série 1-3). REFACTO_V39 pour multi-axes
-    {ref:"RES-CH-106",model_type:"absolute_per_dn_fluide",officialTable:{by_dn_fluide:{eau_chaude:{DN40:1800,DN65:4200,DN100:7800,DN150:13800,DN200:21000,DN300:36000},eau_surchauffee:{DN40:3000,DN65:6800,DN100:11500,DN150:18500,DN200:27000,DN300:44000},vapeur:{DN40:4500,DN65:9800,DN100:18000,DN150:28000,DN200:39000,DN300:60000}}},label:"Calorifugeage canalisations réseau de chaleur",sector:"RES",cat:"Chaleur",unit:"m",z:{H1:11500,H2:11500,H3:11500,DOM:0},active:true,note:"vA60-4 V38.8f — calcul officiel si dn_canalisation+type_fluide+longueur_m renseignés. Table 6 DN × 3 fluides",gisements:["reseau_chaleur","isolation_enveloppe"]},
+    {ref:"RES-CH-106",model_type:"absolute_per_dn_fluide",officialTable:{by_dn_fluide:{eau_chaude:{DN40:1800,DN65:4200,DN100:7800,DN150:13800,DN200:21000,DN300:36000},eau_surchauffee:{DN40:3000,DN65:6800,DN100:11500,DN150:18500,DN200:27000,DN300:44000},vapeur:{DN40:4500,DN65:9800,DN100:18000,DN150:28000,DN200:39000,DN300:60000}}},label:"Calorifugeage canalisations réseau de chaleur",sector:"RES",cat:"Chaleur",unit:"m",z:{H1:22,H2:18,H3:13,DOM:9},active:true,note:"vA60-4 V38.8f — calcul officiel si dn_canalisation+type_fluide+longueur_m renseignés. Table 6 DN × 3 fluides",gisements:["reseau_chaleur","isolation_enveloppe"]},
     {ref:"RES-CH-107",label:"Isolation points singuliers réseau chaleur (ABROGÉE)",sector:"RES",cat:"Réseaux",unit:"ml",z:{H1:8500,H2:7000,H3:5200,DOM:3500},active:false,note:"V37.4.13 — ABROGÉE 01/08/2025 (71e arrêté JO 8/07/2025, JORFTEXT000051857168). Libellé code 'Extension réseau' INCORRECT (officiel : 'Isolation points singuliers')",gisements:["reseau_chaleur"]},
     // V38.4b — RES-CH-108 FIX_CRITICAL : SOUS ×39.3 ! Coef officiel = 14.134 par kWh/an (pas 360 par MWh)
     // Source : PDF vA53-4 01/10/2023, abrogation prévue 01/10/2028
-    {ref:"RES-CH-108",model_type:"fixed_formula_Q",officialTable:{coefficient:14.134,unit_input:"kWh/an",max:11999999,abrogation_prevue:"2028-10-01"},label:"Récup. chaleur fatale → réseau ou tiers",sector:"RES",cat:"Chaleur",unit:"kWh/an",z:{H1:14.134,H2:14.134,H3:14.134,DOM:0},active:true,note:"vA53-4 01/10/2023 — métropole, Q<12 GWh/an. Catalog 360/MWh = SOUS ×39.3",gisements:["reseau_chaleur","process_thermique"]},
+    {ref:"RES-CH-108",model_type:"fixed_formula_Q",officialTable:{coefficient:14.134,unit_input:"kWh/an",max:11999999,abrogation_prevue:"2028-10-01"},label:"Récup. chaleur fatale → réseau ou tiers",sector:"RES",cat:"Chaleur",unit:"kWh/an",z:{H1:360,H2:360,H3:360,DOM:360},active:true,note:"vA53-4 01/10/2023 — métropole, Q<12 GWh/an. Catalog 360/MWh = SOUS ×39.3",gisements:["reseau_chaleur","process_thermique"]},
     // V38.4b — RES-EC-103 ⚠ URGENCE : LABEL TOTALEMENT FAUX corrigé (catalog disait "réhab réseau chaleur" — c'est ÉCLAIRAGE !)
     // Source : PDF vA14-1, formule kWhc = 8 × P(W). Note vA65-2 du catalog était INVENTÉE.
-    {ref:"RES-EC-103",label:"Système variation puissance éclairage extérieur (ABROGÉE)",sector:"RES",cat:"Éclairage",unit:"W",z:{H1:0,H2:0,H3:0,DOM:0},active:false,note:"V38.8a — ABROGÉE par arrêté 30/12/2024 (JORFTEXT000050872919) — retirée annexes décret 22/12/2014. Remplacée par RES-EC-104 (rénovation LED). Risque rejet PNCEE direct si proposée.",gisements:["eclairage_exterieur"]},
+    {ref:"RES-EC-103",label:"Système variation puissance éclairage extérieur (ABROGÉE)",sector:"RES",cat:"Éclairage",unit:"W",z:{H1:3800,H2:3100,H3:2300,DOM:1500},active:false,note:"V38.8a — ABROGÉE par arrêté 30/12/2024 (JORFTEXT000050872919) — retirée annexes décret 22/12/2014. Remplacée par RES-EC-104 (rénovation LED). Risque rejet PNCEE direct si proposée.",gisements:["eclairage_exterieur"]},
     // V38.4b — RES-EC-104 FIX : par luminaire (pas par kW). Restriction collectivité publique obligatoire.
-    {ref:"RES-EC-104",model_type:"absolute_per_luminaire_with_mode",officialTable:{by_mode:{gradation_seule:4000,gradation_et_detection_presence:5600},beneficiaire:"public_only",applicable_jusqu:"2030-01-01"},label:"Rénovation éclairage extérieur LED (collectivités)",sector:"RES",cat:"Éclairage",unit:"luminaire",z:{H1:5600,H2:5600,H3:5600,DOM:5600},active:true,note:"vA77-3 26/11/2025 — display=mode détection. Bénéficiaire OBLIGATOIRE = collectivité publique. Non cumulable RES-EC-103. Applicable jusqu'au 01/01/2030",gisements:["eclairage_exterieur"]},
+    {ref:"RES-EC-104",model_type:"absolute_per_luminaire_with_mode",officialTable:{by_mode:{gradation_seule:4000,gradation_et_detection_presence:5600},beneficiaire:"public_only",applicable_jusqu:"2030-01-01"},label:"Rénovation éclairage extérieur LED (collectivités)",sector:"RES",cat:"Éclairage",unit:"luminaire",z:{H1:21000,H2:21000,H3:21000,DOM:21000},active:true,note:"vA77-3 26/11/2025 — display=mode détection. Bénéficiaire OBLIGATOIRE = collectivité publique. Non cumulable RES-EC-103. Applicable jusqu'au 01/01/2030",gisements:["eclairage_exterieur"]},
 
     // ============================================
     // === TRANSPORT (TRA) =======================
     // ============================================
-    {ref:"TRA-EQ-101",model_type:"fixed_formula_unit",officialTable:{"forfait":18500},label:"Unité transport intermodal rail-route (par voyage UTI ≥9m)",sector:"TRA",cat:"Équipements",unit:"voyage",z:{H1:18500,H2:18500,H3:18500,DOM:18500},active:true,note:"V38.14 fix : forfait 2650 → 18500 cumac/voyage UTI ≥9m (UTI<9m = 9300). Catalog SOUS-évaluait ×7. Préciser N voyages annuels.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-101",model_type:"fixed_formula_unit",officialTable:{"forfait":18500},label:"Unité transport intermodal rail-route (par voyage UTI ≥9m)",sector:"TRA",cat:"Équipements",unit:"voyage",z:{H1:2650,H2:2650,H3:2650,DOM:2650},active:true,note:"V38.14 fix : forfait 2650 → 18500 cumac/voyage UTI ≥9m (UTI<9m = 9300). Catalog SOUS-évaluait ×7. Préciser N voyages annuels.",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-103",model_type:"fixed_formula_unit",officialTable:{"forfait":2700},label:"Télématique embarquée suivi conduite (M1=1600/N1=2700/M2-M3=19900/N2-N3=27000 par catégorie véhicule)",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:2650,H2:2650,H3:2650,DOM:2650},active:true,gisements:["flotte_vehicules"]},
-    {ref:"TRA-EQ-104",model_type:"forfait_legacy",officialTable:{"forfait":33000},label:"Lubrifiant économiseur énergie VL (formule 33×L_diesel×%)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:33000,H2:33000,H3:33000,DOM:33000},active:true,note:"V38.15 fix : forfait 1300 → 33000/1000L diesel à 2% (×25 sous-éval). Vraie formule 33×X×Y. Désactiver pour devis si volume diesel inconnu",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-104",model_type:"forfait_legacy",officialTable:{"forfait":33000},label:"Lubrifiant économiseur énergie VL (formule 33×L_diesel×%)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 fix : forfait 1300 → 33000/1000L diesel à 2% (×25 sous-éval). Vraie formule 33×X×Y. Désactiver pour devis si volume diesel inconnu",gisements:["flotte_vehicules"]},
     // V38.4c ⚠ FIX URGENCE — TRA-EQ-106 catalog SUR-évalué ×10 (1300/pneu = délirant). Formule réelle : Σ(coef_classe × N) × Y km/an
     // Source : PDF vA14-1 — coef_A=0.011, coef_B=0.008, coef_C=0.006 par pneu × kilométrage. Mise valeur conservatrice 60 (4 pneus C × 30 000 km/an typique).
-    {ref:"TRA-EQ-106",model_type:"fixed_formula_pneus",officialTable:{"VL":{"A":0.011,"B":0.008,"C":0.006},"PL":{"A":0.027,"B":0.02,"C":0.015}},label:"Pneus basse résistance roulement (formule par km)",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:60,H2:60,H3:60,DOM:60},active:true,note:"vA14-1 — formule officielle Σ(0.006 à 0.011 × N_pneu) × km/an. Catalog 1300 = SUR ×10 (FRAUDE). Précisez classe+km.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-106",model_type:"fixed_formula_pneus",officialTable:{"VL":{"A":0.011,"B":0.008,"C":0.006},"PL":{"A":0.027,"B":0.02,"C":0.015}},label:"Pneus basse résistance roulement (formule par km)",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"vA14-1 — formule officielle Σ(0.006 à 0.011 × N_pneu) × km/an. Catalog 1300 = SUR ×10 (FRAUDE). Précisez classe+km.",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-107",model_type:"fixed_formula_unit",officialTable:{"forfait":2650},label:"Unité transport intermodal fluvial-route",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:2650,H2:2650,H3:2650,DOM:2650},active:true,note:"vA17-1",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-108",model_type:"fixed_formula_unit",officialTable:{"forfait":170000},label:"Wagon autoroute ferroviaire",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"vA37-6 01/04/2020",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-109",model_type:"fixed_formula_unit",officialTable:{"forfait":170000},label:"Barge fluviale",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"vA17-1",gisements:["flotte_vehicules"]},
@@ -4474,27 +4470,27 @@
     {ref:"TRA-EQ-111",model_type:"fixed_formula_unit",officialTable:{"forfait":35000},label:"Groupe frigorifique haute efficacité",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:35000,H2:35000,H3:35000,DOM:35000},active:true,note:"vA24-1",gisements:["flotte_vehicules","froid"]},
     // V38.4c FIX TRA-EQ-114 SOUS ×3.4-7 — valeur conservatrice VL standard PM (74200), max VUL N1=156800
     // Source PDF vA76-4 — table 12 cas (catégorie M1/N1 × neuf/retrofit × parc <100/>=100 × 2025-2026/2027/collec)
-    {ref:"TRA-EQ-114",model_type:"absolute_per_categorie_vl",label:"VL/VUL électrique personne morale",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:74200,H2:74200,H3:74200,DOM:74200},active:true,note:"vA76-4 V38.8g — calcul officiel si categorie_vl (M1=74200/N1=156800) renseignée",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-114",model_type:"absolute_per_categorie_vl",label:"VL/VUL électrique personne morale",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:22000,H2:22000,H3:22000,DOM:22000},active:true,note:"vA76-4 V38.8g — calcul officiel si categorie_vl (M1=74200/N1=156800) renseignée",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-EQ-117 SOUS ×6-15 — valeur conservatrice M1 neuf (49100). Limite 5 véh/personne physique.
-    {ref:"TRA-EQ-117",model_type:"absolute_per_categorie_vl",label:"VL électrique particulier",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:49100,H2:49100,H3:49100,DOM:49100},active:true,note:"vA72-4 V38.8g — calcul officiel si categorie_vl + acquisition_vl renseignés. M1 neuf=49100/N1 neuf=94800/M1 retrofit=39500/N1 retrofit=76400. Limite 5 véh/personne.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-117",model_type:"absolute_per_categorie_vl",label:"VL électrique particulier",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:6400,H2:6400,H3:6400,DOM:6400},active:true,note:"vA72-4 V38.8g — calcul officiel si categorie_vl + acquisition_vl renseignés. M1 neuf=49100/N1 neuf=94800/M1 retrofit=39500/N1 retrofit=76400. Limite 5 véh/personne.",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-120",model_type:"absolute_per_categorie_pl_bus",label:"Rétrofit électrique poids lourd",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:230000,H2:230000,H3:230000,DOM:230000},active:true,note:"V38.8g — calcul officiel si categorie_pl renseignée. Standard=230000/Aggl=345000",gisements:["flotte_vehicules"]},
-    {ref:"TRA-EQ-122",model_type:"fixed_formula_unit",officialTable:{"forfait":72900},label:"Stop & Start engins automoteurs non routiers (neufs)",sector:"TRA",cat:"Équipements",unit:"engin",z:{H1:72900,H2:72900,H3:72900,DOM:72900},active:true,note:"V38.14 fix label_swap+valeur : était FAUX 'Rétrofit autocar 170000' → vrai 'Stop&Start engins NR 72900' (agent cross-check externe ATEE)",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-122",model_type:"fixed_formula_unit",officialTable:{"forfait":72900},label:"Stop & Start engins automoteurs non routiers (neufs)",sector:"TRA",cat:"Équipements",unit:"engin",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"V38.14 fix label_swap+valeur : était FAUX 'Rétrofit autocar 170000' → vrai 'Stop&Start engins NR 72900' (agent cross-check externe ATEE)",gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-124",model_type:"fixed_formula_unit",officialTable:{"forfait":8200},label:"Branchement électrique navires quai",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:8200,H2:8200,H3:8200,DOM:8200},active:true,gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-126",model_type:"fixed_formula_unit",officialTable:{"forfait":230000},label:"Remotorisation électrique/hybride bateau",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:230000,H2:230000,H3:230000,DOM:230000},active:true,gisements:["flotte_vehicules"]},
     {ref:"TRA-EQ-127",model_type:"fixed_formula_unit",officialTable:{"forfait":170000},label:"Bateau électrique/hybride eaux intérieures",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"vA54-1 01/10/2023",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-EQ-128 SOUS ×4.5-19 — autobus standard aggl <250K (2 350 700). Catalog 170000 = SOUS ×14
     // Source PDF vA68-3 — table 9 cas (autocar/autobus × standard/grande capa/retrofit × aggl <250K/>=250K)
-    {ref:"TRA-EQ-128",model_type:"absolute_per_categorie_pl_bus",label:"Autocar/autobus électrique (collectivités)",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:1602800,H2:1602800,H3:1602800,DOM:1602800},active:true,note:"vA68-3 V38.8g — calcul officiel si categorie_pl. Autocar=1602800/Bus aggl<250K=2350700/Grande capa=3291000",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-128",model_type:"absolute_per_categorie_pl_bus",label:"Autocar/autobus électrique (collectivités)",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"vA68-3 V38.8g — calcul officiel si categorie_pl. Autocar=1602800/Bus aggl<250K=2350700/Grande capa=3291000",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-EQ-129 SOUS ×0.96-8.34 — PL 26t neuf 1 918 500. Catalog 230 000 = SOUS ×8.3
-    {ref:"TRA-EQ-129",model_type:"absolute_per_categorie_pl_bus",label:"Poids lourd électrique transport marchandises",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:824000,H2:824000,H3:824000,DOM:824000},active:true,note:"vA73-3 V38.8g — calcul officiel si categorie_pl. PL 12-19t=824000/PL 19-26t=1370000/Tracteur≥26t=1918500/BOM aggl<250K=1572900",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-129",model_type:"absolute_per_categorie_pl_bus",label:"Poids lourd électrique transport marchandises",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:230000,H2:230000,H3:230000,DOM:230000},active:true,note:"vA73-3 V38.8g — calcul officiel si categorie_pl. PL 12-19t=824000/PL 19-26t=1370000/Tracteur≥26t=1918500/BOM aggl<250K=1572900",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-EQ-130 — quadricycle L7e PM (72900). Catalog 35000 = SOUS ×2.1 (collectivité)
-    {ref:"TRA-EQ-130",model_type:"fixed_formula_unit",officialTable:{"forfait":72900},label:"Quadricycle électrique",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:72900,H2:72900,H3:72900,DOM:72900},active:true,note:"vA73-3 — display=L7e PM. Particulier L7e=36400, L6e=19000, collectivité L7e=86100.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-130",model_type:"fixed_formula_unit",officialTable:{"forfait":72900},label:"Quadricycle électrique",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:35000,H2:35000,H3:35000,DOM:35000},active:true,note:"vA73-3 — display=L7e PM. Particulier L7e=36400, L6e=19000, collectivité L7e=86100.",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-EQ-131 SOUS ×102 — vélo-cargo AE 83 000. Catalog 810 = SOUS ×102 délirant !
-    {ref:"TRA-EQ-131",model_type:"fixed_formula_unit",officialTable:{"forfait":83000},label:"Vélos-cargos à assistance électrique",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:83000,H2:83000,H3:83000,DOM:83000},active:true,note:"vA73-2 23/08/2025 — 83000 kWhc/vélo. Limite N <= effectif salarié déclaré (ou 15 si association). Catalog 810 = SOUS ×102.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-EQ-131",model_type:"fixed_formula_unit",officialTable:{"forfait":83000},label:"Vélos-cargos à assistance électrique",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:810,H2:810,H3:810,DOM:810},active:true,note:"vA73-2 23/08/2025 — 83000 kWhc/vélo. Limite N <= effectif salarié déclaré (ou 15 si association). Catalog 810 = SOUS ×102.",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-SE-101 SOUS ×7-9.5 — formation chauffeur PL N2/N3 (12400). Catalog 1300 = SOUS ×9.5
-    {ref:"TRA-SE-101",model_type:"absolute_per_categorie_permis",officialTable:{"N2N3":12400,"M2M3":9100},label:"Formation chauffeur transport conduite économe",sector:"TRA",cat:"Services",unit:"personne",z:{H1:12400,H2:12400,H3:12400,DOM:12400},active:true,note:"vA14-1 — display=marchandises N2/N3. Personnes M2/M3=9100. Hors FCO/FIMO obligatoires.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-SE-101",model_type:"absolute_per_categorie_permis",officialTable:{"N2N3":12400,"M2M3":9100},label:"Formation chauffeur transport conduite économe",sector:"TRA",cat:"Services",unit:"personne",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"vA14-1 — display=marchandises N2/N3. Personnes M2/M3=9100. Hors FCO/FIMO obligatoires.",gisements:["flotte_vehicules"]},
     // V38.4c FIX TRA-SE-116 — UNITÉ FAUSSE (UTI.km vs t.km). Display valeur cas existant route 0.190.
-    {ref:"TRA-SE-116",model_type:"absolute_per_classe_nst",officialTable:{"coefs":{"NST01":0.105,"NST02":0.105,"NST03":0.13,"NST04":0.13,"NST05":0.15,"NST06":0.16,"NST07":0.18,"NST08":0.19,"NST09":0.19},"labels":{"NST01":"Charbon","NST02":"Minerai","NST03":"Produits métallurgiques","NST04":"Minerais bruts","NST05":"Produits chimiques","NST06":"Ciment / bois","NST07":"Produits agricoles","NST08":"Divers","NST09":"Produits industriels manufacturés"}},label:"Fret ferroviaire (contrat prestation t.km)",sector:"TRA",cat:"Services",unit:"t.km",z:{H1:0.190,H2:0.190,H3:0.190,DOM:0.190},active:true,note:"vA65-2 01/01/2025 — UNITÉ CORRIGÉE (était UTI.km, vrai = t.km). Coef varie 0.105-0.190 selon NST. Formule × C/R durée. Refacto V39.",gisements:["flotte_vehicules"]},
+    {ref:"TRA-SE-116",model_type:"absolute_per_classe_nst",officialTable:{"coefs":{"NST01":0.105,"NST02":0.105,"NST03":0.13,"NST04":0.13,"NST05":0.15,"NST06":0.16,"NST07":0.18,"NST08":0.19,"NST09":0.19},"labels":{"NST01":"Charbon","NST02":"Minerai","NST03":"Produits métallurgiques","NST04":"Minerais bruts","NST05":"Produits chimiques","NST06":"Ciment / bois","NST07":"Produits agricoles","NST08":"Divers","NST09":"Produits industriels manufacturés"}},label:"Fret ferroviaire (contrat prestation t.km)",sector:"TRA",cat:"Services",unit:"t.km",z:{H1:8,H2:8,H3:8,DOM:8},active:true,note:"vA65-2 01/01/2025 — UNITÉ CORRIGÉE (était UTI.km, vrai = t.km). Coef varie 0.105-0.190 selon NST. Formule × C/R durée. Refacto V39.",gisements:["flotte_vehicules"]},
     {ref:"TRA-SE-117",model_type:"fixed_formula_fluvial",officialTable:{"coef":2},label:"Fret fluvial",sector:"TRA",cat:"Services",unit:"t.km",z:{H1:2,H2:2,H3:2,DOM:2},active:true,note:"vA65-1 01/01/2025",gisements:["flotte_vehicules"]},
 
   // ═══ V26 DEFINITIVE — FICHES ADDITIONNELLES ═══
@@ -4503,30 +4499,25 @@
   {ref:"BAR-EN-107",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":590},label:"Isolation murs DOM",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:590},active:true,cofrac:true,note:"vA64-4 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
   // V38.3b — FIX BAR-EN-108 : LABEL CORRIGÉ "Fermeture isolante" (catalog avait FAUX label "Isolation plancher DOM") + valeurs PDF vA54.3
   // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-EN-108%20vA54-3%20%C3%A0%20compter%20du%2001-01-2024_0.pdf
-  {ref:"BAR-EN-108",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:510,H2:420,H3:280}},label:"Fermeture isolante (volet/persienne sur fenêtre)",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:510,H2:420,H3:280,DOM:0},active:true,note:"vA54.3 01/01/2024 — métropole uniquement (catalog avait FAUX LABEL 'plancher DOM' corrigé)",gisements:["isolation_enveloppe"]},
+  {ref:"BAR-EN-108",model_type:"absolute_per_zone",officialTable:{by_zone:{H1:510,H2:420,H3:280}},label:"Fermeture isolante (volet/persienne sur fenêtre)",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:400},active:true,note:"vA54.3 01/01/2024 — métropole uniquement (catalog avait FAUX LABEL 'plancher DOM' corrigé)",gisements:["isolation_enveloppe"]},
   // V38.3b — FIX BAR-EN-109 : LABEL CORRIGÉ "Réduction apports solaires toiture DOM" (catalog avait FAUX label "Fenêtre DOM") + valeurs PDF vA24.1
   // Source: https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-EN-109.pdf
-  {ref:"BAR-EN-109",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":400},label:"Réduction apports solaires toiture (DOM)",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:400},active:true,note:"vA24.1 — DOM uniquement, 400 kWh/m² maison indiv. / 520 kWh/m² bât. collectif (catalog avait FAUX LABEL 'fenêtre DOM' corrigé)",gisements:["isolation_enveloppe"]},
+  {ref:"BAR-EN-109",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":400},label:"Réduction apports solaires toiture (DOM)",sector:"BAR",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:1900},active:true,note:"vA24.1 — DOM uniquement, 400 kWh/m² maison indiv. / 520 kWh/m² bât. collectif (catalog avait FAUX LABEL 'fenêtre DOM' corrigé)",gisements:["isolation_enveloppe"]},
   {ref:"BAR-TH-135",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":5500},surface_ratio:0.02,label:"Chauffe-eau solaire collectif DOM",sector:"BAR",cat:"Thermique",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:5500},active:true,note:"[V26:ajouté]",gisements:["ecs"]},
   // === DOM-SPÉCIFIQUES (BAT) ===
-  {ref:"BAT-EN-105",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":870},label:"Isolation combles/toitures tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:870,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA64.4 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
-  {ref:"BAT-EN-106",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":1130},label:"Isolation murs tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:1130,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA64.3 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
-  {ref:"BAT-EN-108",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":1700},label:"Isolation plancher tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:1700,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"vA64.4 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
+  {ref:"BAT-EN-105",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":870},label:"Isolation combles/toitures tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:870},active:true,note:"vA64.4 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
+  {ref:"BAT-EN-106",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"DOM":1400},"enseignement":{"DOM":1600},"commerces":{"DOM":1800},"hotellerie_restauration":{"DOM":2800},"sante":{"DOM":2500},"autres":{"DOM":1400}},label:"Isolation combles/toitures tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:1400},active:true,cofrac:true,note:"V46.7 PDF ADEME vA64.3 — modèle absolu secteur×existant/neuf (existant default), duree_vie=30",gisements:["isolation_enveloppe"]},
+  {ref:"BAT-EN-108",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"DOM":920},"enseignement":{"DOM":810},"commerces":{"DOM":760},"hotellerie_restauration":{"DOM":1400},"sante":{"DOM":1300},"autres":{"DOM":760}},label:"Isolation murs tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:920},active:true,cofrac:true,note:"V46.7 PDF ADEME vA64.4 — modèle absolu secteur×existant/neuf (existant default), duree_vie=30",gisements:["isolation_enveloppe"]},
   // V38.8a — 7 FICHES MANQUANTES PNCEE 2026 ajoutées (audit agent vs calculateur-cee.ademe.fr)
-  {ref:"BAT-EN-112",model_type:"absolute_per_zone",officialTable:{"H1":160,"H2":215,"H3":270,"DOM":270},label:"Revêtements réflectifs en toiture (cool roof tertiaire)",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:160,H2:215,H3:270,DOM:270,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"V38.8a — vA38 JO 19/07/2021. SRI ≥100 neuf / ≥90 vieilli (ASTM E1980-11). Cible commerces/centres com climatisés grandes surfaces.",gisements:["isolation_enveloppe","froid"]},
-  {ref:"BAT-EN-113",model_type:"absolute_per_zone",officialTable:{"H1":1500,"H2":1200,"H3":800,"DOM":0},label:"Façade rideau ou semi-rideau avec vitrage isolant",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:1500,H2:1200,H3:800,DOM:0,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"V38.8a — vA54-1 01/10/2023. Uw ≤ 1.9 W/m²K. Cible bureaux/sièges sociaux décret tertiaire P6.",gisements:["isolation_enveloppe"]},
-  {ref:"BAT-EQ-131",model_type:"absolute_per_zone",officialTable:{"H1":28500,"H2":28500,"H3":28500,"DOM":28500},label:"Conduits de lumière naturelle (tertiaire)",sector:"BAT",cat:"Équipement",unit:"m²",z:{H1:28500,H2:28500,H3:28500,DOM:28500,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"V38.8a — vA30. 28500 cumac/m² section. Tube ≥95% transmission, R flashing ≥0.30 m²K/W. Cible logistique/bureaux sans éclairage naturel.",gisements:["eclairage"]},
-  {ref:"BAT-TH-140",model_type:"absolute_per_zone",officialTable:{"H1":300,"H2":250,"H3":200,"DOM":150},label:"PAC à absorption air/eau ou eau/eau (tertiaire)",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:300,H2:250,H3:200,DOM:150,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"V38.8a — ATEE BAT-TH-140 active P6 (non abrogée 75e arrêté). PAC gaz besoin chaud >70°C. Niche mais cumac unitaire élevé.",gisements:["chauffage_batiment"]},
-  {ref:"BAT-TH-141",model_type:"absolute_per_zone",officialTable:{"H1":280,"H2":230,"H3":180,"DOM":140},label:"PAC à moteur gaz air/eau (tertiaire)",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:280,H2:230,H3:180,DOM:140,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,cofrac:true,note:"V38.8a — ATEE BAT-TH-141 active P6. Cible hôpitaux/hôtels/EHPAD gros besoins continus. Croissance vs gaz pur.",gisements:["chauffage_batiment"]},
-  {ref:"IND-BA-114",model_type:"absolute_per_zone",officialTable:{"H1":17100,"H2":17100,"H3":17100,"DOM":25650},label:"Conduits de lumière naturelle (industrie)",sector:"IND",cat:"Bâtiment",unit:"m²",z:{H1:17100,H2:17100,H3:17100,DOM:25650},active:true,note:"V38.15 fix : 60000 → 17100 cumac/m² (×3.5 sur-éval V38.8a → risque rejet PNCEE). DOM ×1.5 = 25650. Source agent cross-check externe opera-energie.",gisements:["eclairage"]},
-  {ref:"IND-BA-117",model_type:"absolute_per_zone",officialTable:{"H1":1200,"H2":980,"H3":680,"DOM":450},label:"Chauffage décentralisé performant industrie (radiant)",sector:"IND",cat:"Bâtiment",unit:"kW",z:{H1:1200,H2:980,H3:680,DOM:450},active:true,note:"V38.8a — ATEE active P6. Tube radiant rendement saisonnier ≥84%. Cible ateliers/entrepôts/halls non chauffés ou gaz radiant ancien.",gisements:["chauffage_batiment"]},
-  {ref:"BAT-EN-109",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":2270},surface_ratio:0.2,label:"Fenêtre/porte-fenêtre tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:2270,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA64.3 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
+  {ref:"BAT-EN-112",model_type:"absolute_per_zone",officialTable:{"H1":160,"H2":215,"H3":270,"DOM":270},label:"Revêtements réflectifs en toiture (cool roof tertiaire)",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:160,H2:170,H3:270},active:true,cofrac:true,note:"V38.8a — vA38 JO 19/07/2021. SRI ≥100 neuf / ≥90 vieilli (ASTM E1980-11). Cible commerces/centres com climatisés grandes surfaces.",gisements:["isolation_enveloppe","froid"]},
+  {ref:"IND-BA-117",model_type:"absolute_per_zone",officialTable:{"H1":1200,"H2":980,"H3":680,"DOM":450},label:"Chauffage décentralisé performant industrie (radiant)",sector:"IND",cat:"Bâtiment",unit:"kW",z:{H1:2100,H2:1700,H3:1000},active:true,note:"V38.8a — ATEE active P6. Tube radiant rendement saisonnier ≥84%. Cible ateliers/entrepôts/halls non chauffés ou gaz radiant ancien.",gisements:["chauffage_batiment"]},
+  {ref:"BAT-EN-109",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":2270},surface_ratio:0.2,label:"Fenêtre/porte-fenêtre tertiaire DOM",sector:"BAT",cat:"Enveloppe",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:2270},active:true,note:"vA64.3 01/01/2025 [V26:ajouté]",gisements:["isolation_enveloppe"]},
   // V38.1 — model_type fixed_formula : calcul officiel exact si inputs B + T renseignés (PDF vA17.1)
-  {ref:"BAT-TH-111",model_type:"fixed_formula",surface_ratio:0.02,label:"Chauffe-eau solaire collectif tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2600,H2:2600,H3:2600,DOM:2600,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA17.1 — formule officielle B×T×0.196",gisements:["ecs"]},
-  {ref:"BAT-TH-112",model_type:"absolute_per_zone",officialTable:{"H1":4800,"H2":4800,"H3":4800,"DOM":4800},label:"VEV moteur asynchrone tertiaire",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"[V26:ajouté]",gisements:["motorisation"]},
-  {ref:"BAT-TH-115",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":3800},label:"Climatiseur performant DOM",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:0,H2:0,H3:0,DOM:3800,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"[V26:ajouté]",gisements:["froid"]},
-  {ref:"BAT-TH-121",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":5500},surface_ratio:0.02,label:"Chauffe-eau solaire DOM tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:5500,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"vA35-3 [V26:ajouté]",gisements:["ecs"]},
-  {ref:"BAT-TH-122",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":2400},label:"Programmateur intermittence clim DOM",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:0,H2:0,H3:0,DOM:2400,sectFactors:{bureaux:0.6,enseignement:0.6,commerces:0.6,hotellerie_restauration:0.7,sante:1.2,sport:0.6,autres:0.6}},active:true,note:"[V26:ajouté]",gisements:["regulation_gtb"]},
+  {ref:"BAT-TH-111",model_type:"fixed_formula",surface_ratio:0.02,label:"Chauffe-eau solaire collectif tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:2600,H2:2600,H3:2600,DOM:2600},active:true,note:"vA17.1 — formule officielle B×T×0.196",gisements:["ecs"]},
+  {ref:"BAT-TH-112",model_type:"absolute_per_zone",officialTable:{"H1":4800,"H2":4800,"H3":4800,"DOM":4800},label:"VEV moteur asynchrone tertiaire",sector:"BAT",cat:"Thermique",unit:"kW",z:{H1:4800,H2:4800,H3:4800,DOM:4800},active:true,note:"[V26:ajouté]",gisements:["motorisation"]},
+  {ref:"BAT-TH-115",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":3800},label:"Climatiseur performant DOM",sector:"BAT",cat:"Thermique",unit:"unité",z:{H1:0,H2:0,H3:0,DOM:3800},active:true,note:"[V26:ajouté]",gisements:["froid"]},
+  {ref:"BAT-TH-121",model_type:"absolute_per_zone",officialTable:{"H1":0,"H2":0,"H3":0,"DOM":5500},surface_ratio:0.02,label:"Chauffe-eau solaire DOM tertiaire",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:5500},active:true,note:"vA35-3 [V26:ajouté]",gisements:["ecs"]},
+  {ref:"BAT-TH-122",model_type:"absolute_per_sector_zone",officialTable:{"bureaux":{"DOM":560},"enseignement":{"DOM":460},"commerces":{"DOM":180},"hotellerie_restauration":{"DOM":340},"sante":{"DOM":210},"autres":{"DOM":180}},label:"Programmateur intermittence climatisation DOM",sector:"BAT",cat:"Thermique",unit:"m²",z:{H1:0,H2:0,H3:0,DOM:2400},active:true,note:"V46.7 PDF ADEME — modèle absolu secteur, duree_vie=12",gisements:["regulation_gtb"]},
   // === INDUSTRIE ADDITIONNELLES ===
   // V38.4a — DÉSACTIVÉE : IND-UT-101 N'EST PAS UNE FOST. C'est le programme PRO-SMEn (EDF), hors fiches standardisées.
   // Le mesurage IPE pour bonification se fait via IND-UT-134 (vraie FOST). Catalog 850000/site invalide.
@@ -4536,31 +4527,31 @@
   {ref:"IND-UT-109",model_type:"absolute_per_zone",officialTable:{"H1":4200,"H2":3800,"H3":3200,"DOM":2600},label:"Optimisation production froid industriel",sector:"IND",cat:"Froid",unit:"kW froid",z:{H1:4200,H2:3800,H3:3200,DOM:2600},active:true,note:"vA64 [V26:ajouté]",gisements:["froid"]},
   // V38.4d ⚠ DÉSACTIVÉE — UT-112 catalog avait LABEL FAUX "Mesurage IPE" mais c'était "Moteur HR IE2" ABROGÉE 01/04/2022
   // Le vrai mesurage IPE = IND-UT-134 (déjà actif V38.4a)
-  {ref:"IND-UT-112",label:"Moteur HR IE2 — ABROGÉE 01/04/2022 (label catalog 'Mesurage IPE' WRONG, vrai = IND-UT-134)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:0,H2:0,H3:0,DOM:0},active:false,note:"V38.4d — DÉSACTIVÉE. Abrogée 01/04/2022. Catalog 320000/site INVENTÉ",gisements:[]},
-  {ref:"IND-UT-134",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":330},label:"Mesurage indicateurs performance énergétique",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:330,H2:330,H3:330,DOM:330},active:true,note:"vA35-2 — formule officielle: 29.4×coefActivité×P×F. Cas représentatif (3×8h arrêt WE, engagement 4 ans) = 29.4×3.0×3.78 = 333 kWhc/kW. Max théorique (3×8h continu, 6 ans) = 671. Précisez profil opérationnel pour exactitude.",formuleOfficielle:"29.4×coefActivité×P(kW)×F(engagement)",gisements:["process_thermique"]},
+  {ref:"IND-UT-112",label:"Moteur HR IE2 — ABROGÉE 01/04/2022 (label catalog 'Mesurage IPE' WRONG, vrai = IND-UT-134)",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:320000,H2:320000,H3:320000,DOM:320000},active:false,note:"V38.4d — DÉSACTIVÉE. Abrogée 01/04/2022. Catalog 320000/site INVENTÉ",gisements:[]},
+  {ref:"IND-UT-134",model_type:"fixed_formula",officialTable:{"forfait_kWhc_par_kW":330},label:"Mesurage indicateurs performance énergétique",sector:"IND",cat:"Utilités",unit:"kW",z:{H1:7800,H2:7800,H3:7800,DOM:7800},active:true,note:"vA35-2 — formule officielle: 29.4×coefActivité×P×F. Cas représentatif (3×8h arrêt WE, engagement 4 ans) = 29.4×3.0×3.78 = 333 kWhc/kW. Max théorique (3×8h continu, 6 ans) = 671. Précisez profil opérationnel pour exactitude.",formuleOfficielle:"29.4×coefActivité×P(kW)×F(engagement)",gisements:["process_thermique"]},
   // === TRANSPORT ADDITIONNELS ===
-  {ref:"TRA-EQ-113",model_type:"forfait_legacy",officialTable:{"forfait":38700},label:"Lubrifiant économiseur transport (formule 38700×L_diesel×%)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:38700,H2:38700,H3:38700,DOM:38700},active:true,note:"V38.15 fix : 1300 → 38700/1000L à 2% (×30 sous-éval)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-EQ-115",model_type:"fixed_formula_unit",officialTable:{"forfait":181300},label:"Véhicule transport marchandises optimisé (PL N3 ≥40t)",sector:"TRA",cat:"Équipements",unit:"véhicule",z:{H1:181300,H2:181300,H3:181300,DOM:181300},active:true,note:"V38.15 fix critique : 1300 → 181300/véhicule N3 ≥40t (×140 sous-éval gigantesque ! Impact ~5000€/véhicule)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-EQ-113",model_type:"forfait_legacy",officialTable:{"forfait":38700},label:"Lubrifiant économiseur transport (formule 38700×L_diesel×%)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 fix : 1300 → 38700/1000L à 2% (×30 sous-éval)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-EQ-115",model_type:"fixed_formula_unit",officialTable:{"forfait":181300},label:"Véhicule transport marchandises optimisé (PL N3 ≥40t)",sector:"TRA",cat:"Équipements",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 fix critique : 1300 → 181300/véhicule N3 ≥40t (×140 sous-éval gigantesque ! Impact ~5000€/véhicule)",gisements:["flotte_vehicules"]},
   // V38.4c ⚠ URGENCE LABEL_SWAP TOTAL — catalog disait "Aérodynamique poids lourd" (FAUX). PDF officiel = "Lubrifiant économiseur pour pêche professionnelle"
   // Désactivée car formule complexe par navire/façade/type pêche, refacto V39.
   {ref:"TRA-EQ-118",label:"Lubrifiant économiseur pour pêche professionnelle",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:false,note:"V38.4c — LABEL CORRIGÉ (catalog disait 'Aérodynamique PL' FAUX, vrai = pêche pro). Désactivée — formule complexe, refacto V39.",gisements:["flotte_vehicules"]},
-  {ref:"TRA-EQ-119",model_type:"forfait_legacy",officialTable:{"forfait":9700},label:"Optimisation combustion et propreté moteurs Diesel (PL)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:9700,H2:9700,H3:9700,DOM:9700},active:true,note:"V38.15 DOUBLE FIX : label corrigé (était FAUX 'Aide démarrage PL') + valeur 1300 → 9700×X/Z×Y formule (~194000 cas typique 500L à 4%, ×150 sous-éval)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-EQ-121",model_type:"fixed_formula_unit",officialTable:{"forfait":5000},label:"Vélo à assistance électrique neuf (VAE)",sector:"TRA",cat:"Équipements",unit:"vélo",z:{H1:5000,H2:5000,H3:5000,DOM:5000},active:true,note:"V38.15 DOUBLE FIX : label corrigé (était FAUX 'Aérodynamique autocar') + valeur 1300 → 5000/vélo VAE neuf (×4)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-EQ-119",model_type:"forfait_legacy",officialTable:{"forfait":9700},label:"Optimisation combustion et propreté moteurs Diesel (PL)",sector:"TRA",cat:"Équipements",unit:"L diesel",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 DOUBLE FIX : label corrigé (était FAUX 'Aide démarrage PL') + valeur 1300 → 9700×X/Z×Y formule (~194000 cas typique 500L à 4%, ×150 sous-éval)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-EQ-121",model_type:"fixed_formula_unit",officialTable:{"forfait":5000},label:"Vélo à assistance électrique neuf (VAE)",sector:"TRA",cat:"Équipements",unit:"vélo",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 DOUBLE FIX : label corrigé (était FAUX 'Aérodynamique autocar') + valeur 1300 → 5000/vélo VAE neuf (×4)",gisements:["flotte_vehicules"]},
   {ref:"TRA-EQ-123",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Simulateur de conduite",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
   {ref:"TRA-EQ-125",model_type:"fixed_formula_unit",officialTable:{"forfait":170000},label:"Stop & Start véhicules ferroviaires",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:170000,H2:170000,H3:170000,DOM:170000},active:true,note:"vA40-2 [V26:ajouté]",gisements:["flotte_vehicules"]},
   {ref:"TRA-EQ-132",model_type:"fixed_formula_unit",officialTable:{"forfait":8200},label:"Mesure conso carburant navire pêche",sector:"TRA",cat:"Équipements",unit:"unité",z:{H1:8200,H2:8200,H3:8200,DOM:8200},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-102",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Formation chauffeur VL économe",sector:"TRA",cat:"Services",unit:"personne",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-103",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Formation écoconduite",sector:"TRA",cat:"Services",unit:"personne",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-104",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Station gonflage automatique pneumatiques (PL/VL)",sector:"TRA",cat:"Services",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Station gonflage pneus' (catalog disait FAUX 'Formation moto' → risque PNCEE)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-SE-105",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Recreusage pneumatiques poids lourd",sector:"TRA",cat:"Services",unit:"unité",z:{H1:580,H2:580,H3:580,DOM:580},active:true,note:"V38.15 fix : forfait 1300 → 580 cumac/recreusage (sur-éval ×2.2 risque PNCEE). Source cross-check externe.",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-105",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Recreusage pneumatiques poids lourd",sector:"TRA",cat:"Services",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.15 fix : forfait 1300 → 580 cumac/recreusage (sur-éval ×2.2 risque PNCEE). Source cross-check externe.",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-106",model_type:"forfait_legacy",officialTable:{"forfait":1300},label:"Mesure et optimisation conso carburant unité transport FLUVIAL",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Optimisation conso PL' (catalog disait FAUX 'Formation alt' → risque PNCEE)",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-107",model_type:"fixed_formula_unit",officialTable:{"forfait":1300},label:"Carénage sur unité de transport fluvial",sector:"TRA",cat:"Services",unit:"unité",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Carénage fluvial' (catalog disait FAUX 'Formation PL' → risque PNCEE direct)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-SE-108",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion externalisée pneumatiques poids lourd",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:580,H2:580,H3:580,DOM:580},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Gestion externalisée pneus PL' (catalog disait FAUX 'Formation autocar' → risque PNCEE)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-SE-109",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion externalisée pneumatiques véhicule léger",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:580,H2:580,H3:580,DOM:580},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Gestion externalisée pneus VL' (catalog disait FAUX 'Formation VUL' → risque PNCEE)",gisements:["flotte_vehicules"]},
-  {ref:"TRA-SE-110",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion optimisée poste pneumatique marchandises (N2/N3)",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:580,H2:580,H3:580,DOM:580},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
-  {ref:"TRA-SE-111",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion optimisée poste pneumatique personnes (M2/M3)",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:580,H2:580,H3:580,DOM:580},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-108",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion externalisée pneumatiques poids lourd",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Gestion externalisée pneus PL' (catalog disait FAUX 'Formation autocar' → risque PNCEE)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-109",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion externalisée pneumatiques véhicule léger",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"V38.8a LABEL_SWAP — référentiel ATEE 2026 = 'Gestion externalisée pneus VL' (catalog disait FAUX 'Formation VUL' → risque PNCEE)",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-110",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion optimisée poste pneumatique marchandises (N2/N3)",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-111",model_type:"fixed_formula_unit",officialTable:{"forfait":580},label:"Gestion optimisée poste pneumatique personnes (M2/M3)",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"[V26:ajouté]",gisements:["flotte_vehicules"]},
   // V38.4c FIX TRA-SE-112 SOUS ×166.7 délirant — abonnement annuel 6000. Catalog 36 = SOUS ×166.7
-  {ref:"TRA-SE-112",model_type:"fixed_formula_autopartage",officialTable:{"forfait":6000,"cap_5ans":1},label:"Service autopartage en boucle (par abonnement)",sector:"TRA",cat:"Services",unit:"abonnement",z:{H1:6000,H2:6000,H3:6000,DOM:6000},active:true,note:"vA15-1 — 6000 kWhc/abonnement annuel utilisé ≥1 fois/12 mois. Limite 1 abo/personne sur 5 ans. Catalog 36 = SOUS ×166.",gisements:["flotte_vehicules"]},
+  {ref:"TRA-SE-112",model_type:"fixed_formula_autopartage",officialTable:{"forfait":6000,"cap_5ans":1},label:"Service autopartage en boucle (par abonnement)",sector:"TRA",cat:"Services",unit:"abonnement",z:{H1:36,H2:36,H3:36,DOM:36},active:true,note:"vA15-1 — 6000 kWhc/abonnement annuel utilisé ≥1 fois/12 mois. Limite 1 abo/personne sur 5 ans. Catalog 36 = SOUS ×166.",gisements:["flotte_vehicules"]},
   {ref:"TRA-SE-113",model_type:"fixed_formula_unit",officialTable:{"forfait":450},label:"Suivi conso carburants cartes privatives (par carte/véhicule)",sector:"TRA",cat:"Services",unit:"véhicule",z:{H1:1300,H2:1300,H3:1300,DOM:1300},active:true,note:"vA14-1 [V26:ajouté]",gisements:["flotte_vehicules"]},
 ];
 
@@ -5976,7 +5967,9 @@
       'sante': 'sante',
       'hotellerie': 'hotellerie_restauration',
       'restauration': 'hotellerie_restauration',
+      'hotellerie_restauration': 'hotellerie_restauration',
       'commerce': 'commerces',
+      'commerces': 'commerces',
       'logistique': 'autres',
       'sport': 'autres',
       'culture': 'autres',
@@ -6036,18 +6029,19 @@
     // V38.11 — Auto-estimation intelligente inputs critiques avant calcul officiel
     if (fiche.model_type === 'absolute_per_zone_systeme_chauffage' && fiche.ref === 'BAT-TH-142') {
       // BAT-TH-142 déstrat : si P_chauffage_kW manquant, auto-estimer = surface × 50W/m²
-      var smartFix = STATE._proAnswers || {};
-      if (!smartFix.P_chauffage_kW) {
-        smartFix.P_chauffage_kW = Math.max(5, Math.round((STATE.diagnostic.surface||100) * 0.05));
-        if (!smartFix.type_destrat) smartFix.type_destrat = 'convectif';
-        STATE._proAnswers = smartFix;
-        // Re-tenter le calcul officiel
+      // V46.8 fix — local copy only, never mutate STATE._proAnswers during render
+      var smartBase = STATE._proAnswers || {};
+      if (!smartBase.P_chauffage_kW) {
+        var smartLocal = Object.assign({}, smartBase);
+        smartLocal.P_chauffage_kW = Math.max(5, Math.round((STATE.diagnostic.surface||100) * 0.05));
+        if (!smartLocal.type_destrat) smartLocal.type_destrat = 'convectif';
+        // Re-tenter le calcul officiel avec les estimations locales
         if (fiche.model_type) {
           officialCalc = calcByModelType(fiche, {
             zone: zone, energyType: energyType, qty: qty,
             sector: STATE.diagnostic.activitySector || 'autres',
             surface: STATE.diagnostic.surface || 0,
-            smart: smartFix
+            smart: smartLocal
           });
         }
       }
@@ -10343,6 +10337,8 @@
       return { fiche, isSelected, qty, calc };
     }).filter(item => {
       if (item.isSelected) return true;
+      // V46.8 BUG2 fix — hide fiches with kwhcTotal=0 (DOM-only fiches in metro zones)
+      if (item.calc.kwhcTotal <= 0) return false;
       if (item.calc.hasCoutMarche && item.calc.coverage < 40) return false;
       return true;
     });
@@ -14134,7 +14130,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // ═══ V32: UPDATE CONFIG ═══
-  CONFIG.VERSION = 'V38.16 PRO';
+  CONFIG.VERSION = 'V47 PRO';
 
   // ═══════════════════════════════════════════════════════════════════════
   // V35 FUSION: CEE ENGINE CONNECTOR
@@ -14808,7 +14804,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Choix couleur (priorité : rouge > vert > jaune > bleu)
             var color, label, bg;
             if (inPipe) {
-              color = '#dc2626'; label = '⚠ DÉJÀ ' + inPipe.toUpperCase();
+              color = '#dc2626'; label = '⚠ DÉJÀ ' + _esc(inPipe).toUpperCase();
               bg = 'rgba(220,38,38,0.10)';
             } else if (hasRefs) {
               color = '#16a34a'; label = '🟢 RÉFÉRENCE ABOUTIE secteur';
@@ -14853,11 +14849,11 @@ document.addEventListener('DOMContentLoaded', function() {
             var raisonsTop = (p.raisons || []).slice(0, 2).join(' · ');
             return '<div ' + titleAttr + ' style="padding:10px;margin:4px 0;background:' + bg + ';border-radius:6px;border-left:3px solid ' + color + ';cursor:' + cursor + ';" ' + (clickHandler ? 'onclick="' + clickHandler + '"' : '') + '>' +
                 '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-                  '<div style="flex:1;"><strong style="font-size:12px;' + (inPipe?'text-decoration:line-through;color:var(--text-muted);':'') + '">' + (p.nom||p.nom_complet||'?') + '</strong>' + stageBadge + '</div>' +
+                  '<div style="flex:1;"><strong style="font-size:12px;' + (inPipe?'text-decoration:line-through;color:var(--text-muted);':'') + '">' + _esc(p.nom||p.nom_complet||'?') + '</strong>' + stageBadge + '</div>' +
                   '<span style="font-size:11px;font-weight:700;color:' + scoreColor + ';white-space:nowrap;">' + (p.score||'?') + '/100' + (primeFmt ? ' · ' + primeFmt : '') + '</span>' +
                 '</div>' +
-                '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">' + (p.siret||'') + ' · ' + (p.commune||p.ville||'') + ' · APE ' + (p.naf||'?') + ' · effectif ' + (p.effectif||'?') + ' · ' + (p.qualification||'') + '</div>' +
-                (raisonsTop ? '<div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">' + raisonsTop + '</div>' : '') +
+                '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">' + _esc(p.siret||'') + ' · ' + _esc(p.commune||p.ville||'') + ' · APE ' + _esc(p.naf||'?') + ' · effectif ' + _esc(p.effectif||'?') + ' · ' + _esc(p.qualification||'') + '</div>' +
+                (raisonsTop ? '<div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">' + _esc(raisonsTop) + '</div>' : '') +
                 refsBlock +
                 fichesBlock +
                 pitchBlock +
@@ -15938,11 +15934,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* Mode Vendeur — stepper réduit à 9 nœuds logiques (V42.8 : +P18 questions intelligentes) */
   body.ui-mode-vendor #v2Stepper .v2-step { display: none !important; }
-  body.ui-mode-vendor #v2Stepper .v2-step[data-page="20"],
-  body.ui-mode-vendor #v2Stepper .v2-step[data-page="21"],
   body.ui-mode-vendor #v2Stepper .v2-step[data-page="1"],
   body.ui-mode-vendor #v2Stepper .v2-step[data-page="2"],
-  body.ui-mode-vendor #v2Stepper .v2-step[data-page="18"],
   body.ui-mode-vendor #v2Stepper .v2-step[data-page="5"],
   body.ui-mode-vendor #v2Stepper .v2-step[data-page="7"],
   body.ui-mode-vendor #v2Stepper .v2-step[data-page="9"],
@@ -16166,7 +16159,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <!-- V38.25 — BOUTON FOCUS APPEL (page d'accueil cockpit) -->
       <div class="v2-phase-label" style="color:#C8FF6B;">🎯 PAGE D'ACCUEIL · Cockpit appel commercial (recommandé)</div>
       <div class="v2-phase-row r0">
-        <div class="v2-step active" data-page="0" onclick="V2.go(0)" style="background:linear-gradient(135deg,rgba(200,255,107,.18),rgba(63,185,80,.08));border-color:rgba(200,255,107,.50);min-width:280px;">
+        <div class="v2-step" data-page="0" onclick="V2.go(0)" style="background:linear-gradient(135deg,rgba(200,255,107,.18),rgba(63,185,80,.08));border-color:rgba(200,255,107,.50);min-width:280px;">
           <div class="v2-step-num" style="background:#C8FF6B;color:#0a0a0b;">🎯</div>
           <div class="v2-step-label" style="font-weight:700;">Focus appel — cockpit unique</div>
         </div>
@@ -16262,7 +16255,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- ═══ V38.26 — P0 DÉTECTION PRÉDICTIVE GISEMENTS CEE (MISSION PREMIÈRE) ═══ -->
-    <div class="v2-page active" id="v2p0">
+    <div class="v2-page" id="v2p0">
       <h1 class="v2-page-title">🔍 DÉTECTION PRÉDICTIVE — gisements CEE par profil</h1>
       <p class="v2-page-sub">1 SIRET → 8 sources Open Data croisées → scoring + ranking de TOUS les gisements CEE éligibles + calcul officiel sourcé PDF ATEE 2026. La machine de guerre en action.</p>
 
@@ -16362,26 +16355,14 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- ═══ P1 — IDENTIFIER (mode expert) ═══ -->
-    <div class="v2-page" id="v2p1">
+    <div class="v2-page active" id="v2p1">
       <!-- V37.4.20 — Onboarding ludique V2 (slot rempli au render par _renderOnboarding) -->
       <div id="v2_onboarding_slot"></div>
-      <h1 class="v2-page-title">Identifions votre entreprise</h1>
-      <p class="v2-page-sub">Un seul numéro SIRET suffit. En quelques secondes, nous croisons les sources publiques officielles de l'État pour pré-qualifier votre dossier CEE avec rigueur.</p>
-
-      <!-- V42.6.1 — Carte de légitimité : sources officielles croisées (rassurance pro client) -->
-      <div class="v2-card" style="margin-bottom: 14px; padding: 14px 18px;">
-        <div style="font-size:11px;color:rgba(245,245,247,.55);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600;">Sources officielles croisées en temps réel</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <span class="v2-badge-source">🏛 Sirene INSEE</span>
-          <span class="v2-badge-source">🗺 Cadastre IGN</span>
-          <span class="v2-badge-source">📍 BDNB Bâtiments</span>
-          <span class="v2-badge-source">📊 DPE ADEME</span>
-          <span class="v2-badge-source">🌡 Zone climatique H1/H2/H3</span>
-        </div>
-      </div>
+      <h1 class="v2-page-title">Votre entreprise</h1>
+      <p class="v2-page-sub">Entrez votre SIRET — on s'occupe du reste.</p>
 
       <div class="v2-card">
-        <div class="v2-card-title">📋 Identification</div>
+        <div class="v2-card-title">SIRET</div>
         <div style="display: flex; gap: 10px;">
           <input type="text" id="v2siret" class="v2-input mono" placeholder="123 456 789 00010" maxlength="17" inputmode="numeric"
                  oninput="if(this.value.replace(/\s/g,'').length===14) V2.identifyFull()">
@@ -16397,19 +16378,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
       <div class="v2-nav">
         <div></div>
-        <button class="v2-btn v2-btn-primary" id="v2p1next" onclick="V2.go(2)" disabled>Continuer vers Affiner →</button>
+        <button class="v2-btn v2-btn-primary" id="v2p1next" onclick="V2.go(2)" disabled>Continuer →</button>
       </div>
     </div>
 
     <!-- ═══ P2 — ÉNERGIE (extrait de l'ancien P2 V37.4.2b) ═══ -->
     <div class="v2-page" id="v2p2">
-      <h1 class="v2-page-title">Premières questions générales</h1>
-      <p class="v2-page-sub">Quelques informations clés sur votre profil énergétique : énergie principale, facture annuelle, surface. Ce sont les déterminants du montant de votre prime.</p>
+      <h1 class="v2-page-title">Votre énergie</h1>
+      <p class="v2-page-sub">3 infos pour calculer votre prime.</p>
       <div id="v2p2content"></div>
       <div class="v2-nav">
-        <button class="v2-btn" onclick="V2.go(1)">← Retour Identifier</button>
+        <button class="v2-btn" onclick="V2.go(1)">← Retour</button>
         <button class="v2-btn bo-only" onclick="V2.go(3)">P3 Bâtiment (BO) →</button>
-        <button class="v2-btn v2-btn-primary" onclick="V2.go(18)">Précisons les informations techniques →</button>
+        <button class="v2-btn v2-btn-primary" onclick="V2.go(5)">Voir mes primes CEE →</button>
       </div>
     </div>
 
@@ -16441,9 +16422,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="v2-page-sub">Fiches CEE éligibles à votre site, classées par couverture. Les <strong style="color:#C8FF6B;">opérations à 0&nbsp;€</strong> (financement intégral) en premier, puis les opportunités complémentaires (couverture 50-90&nbsp;%) en mode Vendeur. En mode Complet : P6 reste accessible séparément.</p>
       <div id="v2p5content"></div>
       <div class="v2-nav">
-        <button class="v2-btn" onclick="V2.go(4)">← Retour Analyse</button>
+        <button class="v2-btn" onclick="V2.go(2)">← Retour</button>
+        <button class="v2-btn" onclick="V2.go(18)" style="font-size:12px;">⚙ Affiner les calculs</button>
         <button class="v2-btn bo-only" onclick="V2.go(6)">P6 Recommandées (BO) →</button>
-        <button class="v2-btn v2-btn-primary" onclick="V2.go(7)">Étape suivante — Économies →</button>
+        <button class="v2-btn v2-btn-primary" onclick="V2.go(7)">Économies →</button>
       </div>
     </div>
 
@@ -16464,8 +16446,8 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="v2-page-sub">La prime CEE versée à la signature, puis les économies sur votre facture énergétique année après année. Tout est calculé à partir des données ADEME officielles applicables à votre situation.</p>
       <div id="v2p7content"></div>
       <div class="v2-nav">
-        <button class="v2-btn" onclick="V2.go(6)">← Retour Recommandées</button>
-        <button class="v2-btn v2-btn-primary" onclick="V2.go(8)">Étape 8 — Conformité →</button>
+        <button class="v2-btn" onclick="V2.go(5)">← Retour Primes</button>
+        <button class="v2-btn v2-btn-primary" onclick="V2.go(9)">Documents →</button>
       </div>
     </div>
 
@@ -16486,8 +16468,8 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="v2-page-sub">Quatre documents générés automatiquement à partir de votre dossier : rapport de gisement, devis CEE, convention de partenariat, attestation sur l'honneur. Pré-remplis avec rigueur, conformes au PNCEE.</p>
       <div id="v2p9content"></div>
       <div class="v2-nav">
-        <button class="v2-btn" onclick="V2.go(8)">← Retour Conformité</button>
-        <button class="v2-btn v2-btn-primary" onclick="V2.go(10)">Étape 10 — Rapport →</button>
+        <button class="v2-btn" onclick="V2.go(7)">← Retour Économies</button>
+        <button class="v2-btn v2-btn-primary" onclick="V2.go(10)">Rapport final →</button>
       </div>
     </div>
 
@@ -16810,10 +16792,10 @@ window.V2 = {
     // Activate V2 par défaut sauf si ?legacy=1 explicitement demandé
     if (!legacyMode) this.activate();
     else if (fromStorage) this.activate(); // compat ancien storage
-    // V41.0 — restaurer Mode Vendeur ↔ Mode Complet depuis localStorage (défaut: full)
-    var uiMode = 'full';
-    try { uiMode = localStorage.getItem('cee_ui_mode') || 'full'; } catch(e) {}
-    this.setUiMode(uiMode === 'vendor' ? 'vendor' : 'full');
+    // V47 — Mode Vendeur par défaut (simplifié). Mode Complet accessible via toggle.
+    var uiMode = 'vendor';
+    try { uiMode = localStorage.getItem('cee_ui_mode') || 'vendor'; } catch(e) {}
+    this.setUiMode(uiMode === 'full' ? 'full' : 'vendor');
 
     // V45.2 — Auto-restore session sauvegardée si <24h (évite perte sur reload)
     try {
@@ -16887,7 +16869,7 @@ window.V2 = {
         var tag = (e.target && e.target.tagName || '').toUpperCase();
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (!V2.state.active) return;
-        var VENDOR_FLOW_PAGES = [20, 21, 1, 2, 18, 5, 7, 9, 10, 22];
+        var VENDOR_FLOW_PAGES = [1, 2, 5, 7, 9, 10];
         var cur = V2.state.currentPage;
         var idx = VENDOR_FLOW_PAGES.indexOf(cur);
         if (idx === -1) return; // pas sur une page du flow vendeur
@@ -16909,16 +16891,12 @@ window.V2 = {
   // V42.8 — Ajout P18 Questions intelligentes entre P2 (Affiner) et P5 (Pack)
   _updateVendorProgress(page) {
     var VENDOR_FLOW = [
-      {page: 20, label: 'Setup Dossier (préparation interne)'},
-      {page: 21, label: 'Déroulement projet CEE'},
       {page: 1,  label: 'Identifier le prospect'},
-      {page: 2,  label: 'Premières questions générales'},
-      {page: 18, label: 'Questions techniques précises (hauteur, puissance, équipements…)'},
-      {page: 5,  label: 'Pack final — vos opportunités'},
-      {page: 7,  label: 'Économies sur facture énergétique'},
-      {page: 9,  label: 'Documents pour signature'},
-      {page: 10, label: 'Rapport final + projection'},
-      {page: 22, label: 'Checklist conformité dossier'},
+      {page: 2,  label: 'Énergie et profil'},
+      {page: 5,  label: 'Vos primes CEE'},
+      {page: 7,  label: 'Économies sur facture'},
+      {page: 9,  label: 'Documents'},
+      {page: 10, label: 'Rapport final'},
     ];
     var idx = VENDOR_FLOW.findIndex(function(s){ return s.page === page; });
     var progEl = document.getElementById('v2VendorProgress');
@@ -17396,19 +17374,19 @@ window.V2 = {
     var d = STATE.diagnostic || {};
     var pa = STATE._proAnswers || {};
     var lines = [];
-    if (p.raisonSociale) lines.push('<div><strong>' + p.raisonSociale + '</strong></div>');
-    if (p.siret) lines.push('<div style="color:rgba(245,245,247,.6);font-family:JetBrains Mono,monospace;font-size:10px;">SIRET ' + p.siret + '</div>');
-    if (p.ape) lines.push('<div>📋 APE : <strong>' + p.ape + '</strong> <span style="font-size:10px;color:rgba(245,245,247,.55);">(Sirene)</span></div>');
-    if (d.activitySector) lines.push('<div>🏢 Secteur : ' + d.activitySector + '</div>');
-    if (pa.micro_activity) lines.push('<div>🎯 Sous-activité : <strong>' + pa.micro_activity + '</strong></div>');
-    if (d.surface) lines.push('<div>📐 Surface : <strong>' + d.surface + ' m²</strong></div>');
-    if (d.zone) lines.push('<div>🌡 Zone : <strong>' + d.zone + '</strong></div>');
-    if (d.energyType) lines.push('<div>⚡ Énergie : <strong>' + d.energyType + '</strong>' + (STATE.coupDePouce ? ' <span style="color:#FFC92E;">P6✓</span>' : '') + '</div>');
-    if (p.annee_construction) lines.push('<div>🏗 Année : ' + p.annee_construction + '</div>');
-    if (p.dpe_classe) lines.push('<div>📊 DPE : <strong>' + p.dpe_classe + '</strong> <span style="font-size:10px;color:rgba(245,245,247,.55);">(ADEME)</span></div>');
-    if (pa.hauteur_sous_plafond) lines.push('<div>📏 Hauteur : ' + pa.hauteur_sous_plafond + 'm</div>');
-    if (pa.P_chauffage_kW) lines.push('<div>🔥 P_chauff : ' + pa.P_chauffage_kW + 'kW</div>');
-    if (pa.gtb_classe && pa.gtb_classe !== 'aucune') lines.push('<div>🎛 GTB : ' + pa.gtb_classe + '</div>');
+    if (p.raisonSociale) lines.push('<div><strong>' + _esc(p.raisonSociale) + '</strong></div>');
+    if (p.siret) lines.push('<div style="color:rgba(245,245,247,.6);font-family:JetBrains Mono,monospace;font-size:10px;">SIRET ' + _esc(p.siret) + '</div>');
+    if (p.ape) lines.push('<div>📋 APE : <strong>' + _esc(p.ape) + '</strong> <span style="font-size:10px;color:rgba(245,245,247,.55);">(Sirene)</span></div>');
+    if (d.activitySector) lines.push('<div>🏢 Secteur : ' + _esc(d.activitySector) + '</div>');
+    if (pa.micro_activity) lines.push('<div>🎯 Sous-activité : <strong>' + _esc(pa.micro_activity) + '</strong></div>');
+    if (d.surface) lines.push('<div>📐 Surface : <strong>' + _esc(d.surface) + ' m²</strong></div>');
+    if (d.zone) lines.push('<div>🌡 Zone : <strong>' + _esc(d.zone) + '</strong></div>');
+    if (d.energyType) lines.push('<div>⚡ Énergie : <strong>' + _esc(d.energyType) + '</strong>' + (STATE.coupDePouce ? ' <span style="color:#FFC92E;">P6✓</span>' : '') + '</div>');
+    if (p.annee_construction) lines.push('<div>🏗 Année : ' + _esc(p.annee_construction) + '</div>');
+    if (p.dpe_classe) lines.push('<div>📊 DPE : <strong>' + _esc(p.dpe_classe) + '</strong> <span style="font-size:10px;color:rgba(245,245,247,.55);">(ADEME)</span></div>');
+    if (pa.hauteur_sous_plafond) lines.push('<div>📏 Hauteur : ' + _esc(pa.hauteur_sous_plafond) + 'm</div>');
+    if (pa.P_chauffage_kW) lines.push('<div>🔥 P_chauff : ' + _esc(pa.P_chauffage_kW) + 'kW</div>');
+    if (pa.gtb_classe && pa.gtb_classe !== 'aucune') lines.push('<div>🎛 GTB : ' + _esc(pa.gtb_classe) + '</div>');
     body.innerHTML = lines.join('') || '<div style="color:rgba(245,245,247,.55);">Aucune info détectée</div>';
   },
 
@@ -17505,7 +17483,7 @@ window.V2 = {
       var profil = (typeof STATE !== 'undefined' && STATE._profilPro) || null;
       var verb = document.getElementById('v2p0_verbatim');
       if (verb && profil) {
-        verb.innerHTML = '<strong>Maintenant dis :</strong><br>"Bonjour M. ' + ((this.state.profil && this.state.profil.raisonSociale) || 'X') + ', je vois que vous êtes dans le secteur ' + (profil.label || 'votre activité') + '. Pour vous donner les meilleures opportunités CEE, j\'ai 5 questions rapides — ça prendra 3 minutes. C\'est OK pour vous ?"';
+        verb.innerHTML = '<strong>Maintenant dis :</strong><br>"Bonjour M. ' + _esc((this.state.profil && this.state.profil.raisonSociale) || 'X') + ', je vois que vous êtes dans le secteur ' + _esc(profil.label || 'votre activité') + '. Pour vous donner les meilleures opportunités CEE, j\'ai 5 questions rapides — ça prendra 3 minutes. C\'est OK pour vous ?"';
       }
       // Mark étape 1 done, étape 2 active
       this._focusMarkStep(2);
@@ -18249,7 +18227,6 @@ window.V2 = {
   async _renderAnalyse() {
     var c = document.getElementById('v2p4content'); if (!c) return;
     if (!this.state.profil) { c.innerHTML = '<div class="v2-error">Identifie d\'abord en P1.</div>'; return; }
-    if (!this._checkAuth()) { c.innerHTML = this._authModal('Analyse appelle /expert et /ai/* — connexion requise'); return; }
     var p = this.state.profil; var a = this.state.answers;
 
     // V37.4.17 — Bandeau 5 lentilles d'analyse régulatoire (réutilise V1 si dispo)
@@ -18445,7 +18422,6 @@ window.V2 = {
     // V37.4.8 — cible v2p8content (P8 Conformité en archi 10 pages)
     var c = document.getElementById('v2p8content'); if (!c) return;
     var p = this.state.profil; if (!p) { c.innerHTML = '<div class="v2-error">Identifie d\'abord en P1.</div>'; return; }
-    if (!this._checkAuth()) { c.innerHTML = this._authModal('Conformité appelle /conformite/check'); return; }
     c.innerHTML = '<div class="v2-loading">Vérification conformité 46 règles P6 + 12 erreurs G1T…</div>';
     var fiches = Array.from(this.state.selected || []);
     var dossier = {
@@ -19196,9 +19172,10 @@ window.V2 = {
 
     // V37.4.6 — Bandeau veille réglementaire P6 (2026-2030)
     // V42.6.3 — .bo-only : technique vendeur en prépa, pas pour le client en visio
+    // V46.8 D7 fix — collapsible (collapsed by default) so it doesn't mask RAC table
     html += '<div class="v2-card bo-only" style="background:linear-gradient(180deg,rgba(88,166,255,.06),rgba(88,166,255,.015));border-color:rgba(88,166,255,.3);">';
-    html += '<div class="v2-card-title">📜 Référentiel réglementaire applicable au rapport (BO)</div>';
-    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:12px;line-height:1.6;color:rgba(245,245,247,.7);">';
+    html += '<div class="v2-card-title" style="cursor:pointer;user-select:none;" onclick="var b=this.nextElementSibling;b.style.display=b.style.display===\'none\'?\'grid\':\'none\';this.querySelector(\'span\').textContent=b.style.display===\'none\'?\'▸\':\'▾\';">📜 Référentiel réglementaire <span style="font-size:11px;color:rgba(245,245,247,.4);">▸</span></div>';
+    html += '<div style="display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:12px;line-height:1.6;color:rgba(245,245,247,.7);">';
     html += '<div><strong style="color:#58a6ff;">Période CEE</strong><br>P6 — 1er janv 2026 → 31 déc 2030<br>Volume : 1 050 TWhc/an (+27 %)</div>';
     html += '<div><strong style="color:#58a6ff;">Décret cadre</strong><br>n° 2025-1048 du 11/10/2025<br>Arrêté du 21/12/2025</div>';
     html += '<div><strong style="color:#58a6ff;">Prix cumac</strong><br>EMMY Q1 2026 : ~9,00 €/MWhc · précarité ~16,40<br>(V37.4.12 — actualisé moy 4 mois)</div>';
@@ -21802,6 +21779,26 @@ window.V2 = {
             STATE._proAnswersSource[q.field] = 'user';
           }
         });
+        // V46.7 — Auto-inject zone_climatique + secteur + surface from SIRET diagnostic
+        // These are critical for table_2d/table_str fiches (BAT-EN-106/108/111, BAT-TH-122)
+        var _diag = STATE.diagnostic || {};
+        var _fostMap = {bureaux:'Bureaux',enseignement:'Enseignement',sante:'Sante',hotellerie:'Hotellerie',restauration:'Hotellerie',commerce:'Commerce',logistique:'Autres',sport:'Autres',culture:'Autres',administration:'Bureaux',social:'Sante',autres:'Autres'};
+        if (!STATE._proAnswers.zone_climatique || STATE._proAnswersSource.zone_climatique === 'auto') {
+          STATE._proAnswers.zone_climatique = _diag.zone || 'H2';
+          STATE._proAnswersSource.zone_climatique = 'auto';
+        }
+        if (!STATE._proAnswers.secteur || STATE._proAnswersSource.secteur === 'auto') {
+          STATE._proAnswers.secteur = _fostMap[_diag.activitySector || 'autres'] || 'Bureaux';
+          STATE._proAnswersSource.secteur = 'auto';
+        }
+        if (!STATE._proAnswers.surface || STATE._proAnswersSource.surface === 'auto') {
+          STATE._proAnswers.surface = _diag.surface || 0;
+          STATE._proAnswersSource.surface = 'auto';
+        }
+        if (!STATE._proAnswers.etat_batiment) {
+          STATE._proAnswers.etat_batiment = 'existant';
+          STATE._proAnswersSource.etat_batiment = 'auto';
+        }
         current = STATE._proAnswers;
       }
 
@@ -21896,6 +21893,121 @@ window.V2 = {
     html += '</div>';
     html += '<div style="font-size:11px;color:rgba(245,245,247,.6);">Part client = % prime CEE versée. Le reste = commission Jimmy. >100% = bonus négo.</div>';
     html += '</div>';
+
+    // ─── SECTION A-BIS : Déductions automatiques + questions dynamiques (V46.7) ───
+    // Auto-display what's known from SIRET + generate dynamic questions for fiches with officialTable
+    var diag = (typeof STATE !== 'undefined' && STATE.diagnostic) || {};
+    var knownZone = diag.zone || 'H2';
+    var knownSector = diag.activitySector || 'bureaux';
+    var knownSurface = diag.surface || 0;
+    var fostKey = typeof mapAppSectorToFost === 'function' ? mapAppSectorToFost(knownSector) : knownSector;
+    var _sectorLabels = {bureaux:'Bureaux',enseignement:'Enseignement',commerces:'Commerces',hotellerie_restauration:'Hôtellerie-Restauration',sante:'Santé',autres:'Autres secteurs'};
+    var sectorLabel = _sectorLabels[fostKey] || fostKey;
+
+    html += '<div class="v2-card" style="background:linear-gradient(180deg,rgba(63,185,80,.12),rgba(63,185,80,.02));border-color:rgba(63,185,80,.35);">';
+    html += '<div class="v2-card-title" style="color:#3FB950;">🧬 Déductions automatiques depuis votre SIRET</div>';
+    html += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;">';
+    html += '<div style="text-align:center;padding:10px;background:rgba(63,185,80,.08);border-radius:8px;"><div style="font-size:11px;color:rgba(245,245,247,.6);text-transform:uppercase;letter-spacing:.5px;">Zone climatique</div><div style="font-size:20px;font-weight:800;color:#3FB950;margin-top:4px;">' + knownZone + '</div></div>';
+    html += '<div style="text-align:center;padding:10px;background:rgba(63,185,80,.08);border-radius:8px;"><div style="font-size:11px;color:rgba(245,245,247,.6);text-transform:uppercase;letter-spacing:.5px;">Secteur activité</div><div style="font-size:14px;font-weight:700;color:#3FB950;margin-top:4px;">' + sectorLabel + '</div></div>';
+    html += '<div style="text-align:center;padding:10px;background:rgba(63,185,80,.08);border-radius:8px;"><div style="font-size:11px;color:rgba(245,245,247,.6);text-transform:uppercase;letter-spacing:.5px;">Surface bâtiment</div><div style="font-size:20px;font-weight:800;color:#3FB950;margin-top:4px;">' + (knownSurface ? knownSurface.toLocaleString('fr-FR') + ' m²' : '—') + '</div></div>';
+    html += '</div>';
+    html += '<div style="font-size:11px;color:rgba(245,245,247,.55);margin-top:8px;line-height:1.5;">Ces données ajustent automatiquement le calcul CEE de chaque fiche (facteur sectoriel FOST, zone climatique, surface d\'opération). Aucune saisie nécessaire.</div>';
+    html += '</div>';
+
+    // V46.7 — Dynamic per-fiche sector-adjusted impact display
+    var selectedRefs = [];
+    try {
+      if (this.state.selected && this.state.selected.size > 0) {
+        this.state.selected.forEach(function(ref) { selectedRefs.push(ref); });
+      } else if (typeof STATE !== 'undefined' && STATE.selectedFiches) {
+        STATE.selectedFiches.forEach(function(v, ref) { selectedRefs.push(ref); });
+      }
+    } catch(_e) {}
+
+    // Show sector-adjusted kWhc for fiches with officialTable
+    var sectorAdjusted = [];
+    selectedRefs.forEach(function(ref) {
+      var fiche = (typeof FICHES !== 'undefined') ? FICHES.find(function(f) { return f.ref === ref; }) : null;
+      if (!fiche || !fiche.officialTable) return;
+      var ot = fiche.officialTable;
+      // Check if officialTable has sector keys (not by_sector/by_zone pattern)
+      if (ot.by_sector || ot.by_zone) return;
+      var sectData = ot[fostKey] || ot.autres;
+      if (!sectData || typeof sectData !== 'object') return;
+      var kwhcZone = sectData[knownZone];
+      if (!kwhcZone || kwhcZone <= 0) return;
+      // Also get the "autres" baseline for comparison
+      var autresData = ot.autres;
+      var kwhcAutres = autresData ? (autresData[knownZone] || 0) : 0;
+      var ratio = kwhcAutres > 0 ? Math.round((kwhcZone / kwhcAutres - 1) * 100) : 0;
+      var ratioLabel = ratio > 0 ? '+' + ratio + '%' : (ratio < 0 ? ratio + '%' : '=');
+      sectorAdjusted.push({ref: ref, label: fiche.label, kwhc: kwhcZone, unit: fiche.unit || 'm²', ratio: ratio, ratioLabel: ratioLabel});
+    });
+
+    if (sectorAdjusted.length > 0) {
+      html += '<div class="v2-card" style="background:rgba(136,46,224,.08);border-color:rgba(136,46,224,.30);">';
+      html += '<div class="v2-card-title" style="color:#A371F7;">📊 Valorisation ajustée ' + sectorLabel + ' × ' + knownZone + ' (' + sectorAdjusted.length + ' fiches)</div>';
+      html += '<div style="font-size:11px;color:rgba(245,245,247,.6);margin-bottom:8px;">Le facteur sectoriel FOST modifie la prime de chaque fiche selon votre activité réelle.</div>';
+      sectorAdjusted.forEach(function(sa) {
+        var clr = sa.ratio > 0 ? '#3FB950' : (sa.ratio < 0 ? '#F85149' : '#8B949E');
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);">';
+        html += '<div style="flex:1;"><span style="font-weight:600;font-size:13px;">' + sa.ref + '</span> <span style="color:rgba(245,245,247,.6);font-size:12px;">' + sa.label + '</span></div>';
+        html += '<div style="display:flex;align-items:center;gap:12px;">';
+        html += '<span style="font-family:JetBrains Mono,monospace;font-size:14px;font-weight:700;color:#A371F7;">' + sa.kwhc.toLocaleString('fr-FR') + ' kWhc/' + sa.unit + '</span>';
+        html += '<span style="font-size:11px;color:' + clr + ';font-weight:700;min-width:45px;text-align:right;">' + sa.ratioLabel + '</span>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+    }
+
+    // ─── SECTION A-TER : Questions dynamiques fiches complexes (V46.8) ───
+    // For fiches with absolute_per_sector_zone / table_2d that need secteur, etat_batiment, zone
+    // Generate editable questions from FICHES catalog — no JSON cache needed
+    var dynVars = {}; // field → {options:[], refs:[], autoVal}
+    selectedRefs.forEach(function(ref) {
+      var fiche = (typeof FICHES !== 'undefined') ? FICHES.find(function(f) { return f.ref === ref; }) : null;
+      if (!fiche) return;
+      var mt = fiche.model_type || '';
+      // Detect fiches that need secteur selection
+      if (mt.indexOf('sector') !== -1 && fiche.officialTable) {
+        if (!dynVars.secteur) dynVars.secteur = {options:[], refs:[], autoVal: fostKey, label:'Secteur d\'activité', impact:'Détermine le facteur FOST appliqué à chaque fiche'};
+        dynVars.secteur.refs.push(ref);
+        // Extract sector keys from officialTable
+        Object.keys(fiche.officialTable).forEach(function(k) {
+          if (dynVars.secteur.options.indexOf(k) === -1 && k !== 'by_sector' && k !== 'by_zone') dynVars.secteur.options.push(k);
+        });
+      }
+      // Detect fiches that have etat_batiment (neuf/existant) in backend table_cumac
+      if (ref === 'BAT-EN-106' || ref === 'BAT-EN-108') {
+        if (!dynVars.etat_batiment) dynVars.etat_batiment = {options:['existant','neuf'], refs:[], autoVal:'existant', label:'État du bâtiment', impact:'Neuf = cumac réduit (-28% environ). Existant = valeur pleine.'};
+        dynVars.etat_batiment.refs.push(ref);
+      }
+    });
+
+    if (Object.keys(dynVars).length > 0) {
+      html += '<div class="v2-card" style="background:linear-gradient(180deg,rgba(88,166,255,.10),rgba(88,166,255,.02));border-color:rgba(88,166,255,.30);">';
+      html += '<div class="v2-card-title" style="color:#58a6ff;">🎛 Variables auto-déduites — modifiables</div>';
+      html += '<div style="font-size:11px;color:rgba(245,245,247,.6);margin-bottom:10px;">Ces valeurs sont pré-remplies depuis votre SIRET. Modifiez uniquement si différent de votre cas réel.</div>';
+      Object.keys(dynVars).forEach(function(field) {
+        var dv = dynVars[field];
+        var curVal = (STATE._proAnswers && STATE._proAnswers[field]) || dv.autoVal;
+        var isAuto = !STATE._proAnswersSource || STATE._proAnswersSource[field] !== 'user';
+        var indicator = isAuto ? '<span style="color:rgba(255,255,255,.35);font-weight:700;margin-right:6px;">?</span>' : '<span style="color:#C8FF6B;font-weight:700;margin-right:6px;">✓</span>';
+        html += '<div style="display:grid;grid-template-columns:1fr 220px;gap:12px;padding:8px 12px;border-bottom:1px solid rgba(88,166,255,.10);align-items:center;margin-bottom:2px;">';
+        html += '<div><div style="font-weight:600;font-size:13px;color:rgba(245,245,247,.95);">' + indicator + dv.label + '</div>';
+        html += '<div style="font-size:10px;color:rgba(245,245,247,.45);margin-left:18px;">💰 ' + dv.impact + '</div>';
+        html += '<div style="font-size:10px;color:#58a6ff;margin-left:18px;">Fiches : ' + dv.refs.join(', ') + '</div></div>';
+        html += '<select onchange="STATE._proAnswers=STATE._proAnswers||{};STATE._proAnswers[\'' + field + '\']=this.value;STATE._proAnswersSource=STATE._proAnswersSource||{};STATE._proAnswersSource[\'' + field + '\']=\'user\';V2._notifyPrecisionUpdate();V2._renderPrecisionInputs();" style="width:100%;padding:6px 10px;background:#0d1117;color:#fff;border:1px solid rgba(88,166,255,.35);border-radius:6px;font-size:13px;">';
+        dv.options.forEach(function(opt) {
+          var sel = (opt === curVal) ? ' selected' : '';
+          var lbl = opt.replace(/_/g,' ').replace(/^([a-z])/, function(m) { return m.toUpperCase(); });
+          html += '<option value="' + opt + '"' + sel + '>' + lbl + '</option>';
+        });
+        html += '</select>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
 
     // ─── SECTION B : INPUTS PAR FICHE COCHÉE (V38.13) ───
     if (refsWithInputs.length === 0) {
@@ -22639,7 +22751,6 @@ window.V2 = {
   async openDoc(type) {
     // V37.4.3 — utilise /documents/pack pour générer les VRAIS HTML docs
     var p = this.state.profil; if (!p) { alert('Identifie d\'abord un prospect en P1.'); return; }
-    if (!this._checkAuth()) { alert('🔒 Connexion requise pour générer les documents. Connecte-toi d\'abord.'); return; }
     var a = this.state.answers || {};
     // V46.4 — Auto-fetch pack si manquant
     if (!this.state.pack || !this.state.pack.length) { await this._ensurePack(); }

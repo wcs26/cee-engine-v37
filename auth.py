@@ -547,3 +547,44 @@ def register_auth_routes(app) -> None:
             "users_count": len(users),
             "bootstrap_available": bool(JWT_SECRET) and len(users) == 0,
         })
+
+    # V46.8 E3 — RGPD data access + erasure (articles 15, 17 RGPD)
+    @app.route("/me/data", methods=["GET"])
+    @require_auth()
+    def _me_data(current_user=None):
+        """RGPD art. 15 — Droit d'accès : retourne toutes les données personnelles."""
+        email = (current_user or {}).get("sub", "")
+        users = _load_users()
+        user_record = users.get(email, {})
+        portable = {k: v for k, v in user_record.items() if k != "password_hash"}
+        return jsonify({
+            "rgpd_export": True,
+            "responsable_traitement": "WCS Bulgaria EOOD, Sofia 1540, Bulgarie",
+            "contact_dpo": "gmeet.mameilleureenergie@gmail.com",
+            "user_data": portable,
+            "note": "Pour obtenir les données de dossiers CEE associés, contactez le DPO.",
+        })
+
+    @app.route("/me/data", methods=["DELETE"])
+    @require_auth()
+    def _me_data_delete(current_user=None):
+        """RGPD art. 17 — Droit à l'effacement : anonymise et supprime le compte."""
+        email = (current_user or {}).get("sub", "")
+        users = _load_users()
+        if email not in users:
+            return jsonify({"error": "utilisateur introuvable"}), 404
+        # Anonymize — keep a tombstone for audit trail (PNCEE 9 ans)
+        users[email] = {
+            "email": f"deleted_{int(time.time())}@anonymized",
+            "name": "SUPPRIME",
+            "role": "deleted",
+            "status": "deleted",
+            "deleted_at": int(time.time()),
+            "deletion_reason": "RGPD art. 17 — demande utilisateur",
+        }
+        _save_users(users)
+        return jsonify({
+            "ok": True,
+            "message": "Données personnelles anonymisées. Votre compte est désactivé.",
+            "note": "Conformément au RGPD art. 17(3)(e), les données nécessaires à la constatation ou l'exercice de droits en justice peuvent être conservées.",
+        })

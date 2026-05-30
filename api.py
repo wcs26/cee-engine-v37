@@ -391,10 +391,24 @@ def _cache_set(key: str, value: Any) -> None:
 # ═══════════════════════════════════════════════════════════════════════════
 
 def _ssl_ctx() -> ssl.SSLContext:
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    # V46.8 E5 fix — proper SSL verification with certifi CA bundle
+    try:
+        import certifi
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        return ctx
+    except Exception:
+        # Fallback: default system CA bundle (works on Linux/Docker)
+        try:
+            ctx = ssl.create_default_context()
+            return ctx
+        except Exception:
+            # Last resort dev-only fallback — log warning
+            import logging
+            logging.warning("SSL: No CA bundle found, disabling verification (dev-only)")
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            return ctx
 
 
 def _fetch_json(
@@ -548,7 +562,7 @@ def health():
     return jsonify({
         "status": "ok" if modules_healthy else "degraded",
         "service": "Cumac (CEE Engine)",
-        "version": "V39.0",
+        "version": "V47",
         "brand": "Cumac",
         "fiches": len(fiches),
         "fiches_actives": fiches_actives,
@@ -1115,6 +1129,11 @@ local (Llama Groq UE uniquement) peut être activé sur demande.</p>
 de rectification, d'effacement, de portabilité, de limitation et d'opposition.
 Pour l'exercer, écrivez à <code>gmeet.mameilleureenergie@gmail.com</code>. Une
 réponse sera apportée dans le délai légal d'un mois.</p>
+<p>Endpoints techniques disponibles (authentification JWT requise) :</p>
+<ul>
+  <li><code>GET /me/data</code> — export de vos données personnelles (art. 15, droit d'accès)</li>
+  <li><code>DELETE /me/data</code> — suppression et anonymisation de votre compte (art. 17, droit à l'effacement)</li>
+</ul>
 <p>Vous pouvez également introduire une réclamation auprès de la
 <a href="https://www.cnil.fr/fr/plaintes" target="_blank">CNIL (France)</a>
 ou de la <a href="https://www.cpdp.bg/" target="_blank">КЗЛД (autorité bulgare)</a>.</p>

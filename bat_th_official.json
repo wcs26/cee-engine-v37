@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "V37.4.25",
-    "date": "2026-05-10",
+    "version": "V46.7",
+    "date": "2026-05-30",
     "source": "Audit agent ecologie.gouv.fr + calculateur-cee.ademe.fr",
     "purpose": "Stockage formules officielles 22 fiches BAT-TH avec modèles INCOMPATIBLES avec sectFactor multiplicateur. Permet : (1) badge UI transparence PDF officiel, (2) refactor moteur calcul V38."
   },
@@ -20,7 +20,9 @@
     "absolute_per_zone_temperature_secteur": "Freecooling zone × T° × DC coef",
     "absolute_per_unit_power": "Forfait par groupe selon puissance",
     "absolute_per_perf_zone_usage_sector_R": "PAC géothermie multi-axes + facteur R",
-    "absolute_per_perf_zone_sector_R": "PAC sans usage ECS + facteur R"
+    "absolute_per_perf_zone_sector_R": "PAC sans usage ECS + facteur R",
+    "absolute_per_sector_neuf_existant": "Table kWhc par (secteur, existant/neuf) — DOM uniquement",
+    "absolute_per_sector": "Table kWhc par secteur seul (sans zone)"
   },
   "fiches": {
     "BAT-TH-108": {
@@ -31,7 +33,10 @@
       "formula": "kWhc = montant(secteur, énergie) × surface × facteur_zone",
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/169/BAT-TH-108",
       "duree_vie_ans": 12,
-      "non_cumulable": ["BAT-TH-109", "BAT-TH-116"]
+      "non_cumulable": [
+        "BAT-TH-109",
+        "BAT-TH-116"
+      ]
     },
     "BAT-TH-109": {
       "label": "Optimiseur de relance en chauffage collectif (auto-adaptatif)",
@@ -41,7 +46,10 @@
       "formula": "kWhc = montant_secteur × surface × facteur_zone",
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/232/BAT-TH-109",
       "duree_vie_ans": 15,
-      "non_cumulable": ["BAT-TH-108", "BAT-TH-116"]
+      "non_cumulable": [
+        "BAT-TH-108",
+        "BAT-TH-116"
+      ]
     },
     "BAT-TH-111": {
       "label": "Chauffe-eau solaire collectif (France métropolitaine)",
@@ -49,7 +57,10 @@
       "model_type": "fixed_formula",
       "unit": "kWh/an besoin ECS",
       "formula": "kWhc = B × T × 0,196",
-      "inputs": {"B": "besoin annuel ECS solaire kWh/an", "T": "taux couverture solaire en %"},
+      "inputs": {
+        "B": "besoin annuel ECS solaire kWh/an",
+        "T": "taux couverture solaire en %"
+      },
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/145/BAT-TH-111",
       "duree_vie_ans": 22,
       "remplace_aussi": "BAT-TH-101 (n'existe pas en tertiaire)"
@@ -120,7 +131,10 @@
       "model_type": "fixed_formula",
       "unit": "kW thermique × heures",
       "formula": "kWhc = D × 9,9 × P_recuperee",
-      "inputs": {"D": "durée annuelle utilisation chaleur récupérée (h)", "P_recuperee": "kW (cap : ≤ 2×P_compresseurs − P_deja_recup)"},
+      "inputs": {
+        "D": "durée annuelle utilisation chaleur récupérée (h)",
+        "P_recuperee": "kW (cap : ≤ 2×P_compresseurs − P_deja_recup)"
+      },
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/268/BAT-TH-139",
       "duree_vie_ans": 14
     },
@@ -160,7 +174,10 @@
       "model_type": "fixed_formula",
       "unit": "kW × °C",
       "formula": "kWhc = 1500 × ΔT × P_kW",
-      "inputs": {"P": "puissance électrique groupe froid (kW)", "ΔT": "augmentation T° consigne eau glacée (°C)"},
+      "inputs": {
+        "P": "puissance électrique groupe froid (kW)",
+        "ΔT": "augmentation T° consigne eau glacée (°C)"
+      },
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/221/BAT-TH-153",
       "duree_vie_ans": 15,
       "exigences": "T° soufflage ≥ 22°C · Parois rigides étanches"
@@ -191,7 +208,9 @@
       "model_type": "fixed_formula",
       "unit": "kWh/an chaleur nette utile",
       "formula": "kWhc = Q × 4,8 (P≤500kW) ou Q × 3,4 (P>500kW)",
-      "inputs": {"Q": "chaleur nette utile produite (kWh/an, < 12 GWh/an)"},
+      "inputs": {
+        "Q": "chaleur nette utile produite (kWh/an, < 12 GWh/an)"
+      },
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/315/BAT-TH-157",
       "duree_vie_ans": 22,
       "exigences": "Biomasse ligneuse · Régulateur classe IV+ · Silo ≥ 225 L"
@@ -246,7 +265,141 @@
       "formula": "kWhc = montant(perf, zone) × surface × facteur_secteur × R",
       "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/373/BAT-TH-164",
       "duree_vie_ans": 22,
-      "non_cumulable": ["BAT-TH-162"]
+      "non_cumulable": [
+        "BAT-TH-162"
+      ]
+    },
+    "BAT-EN-106": {
+      "label": "Isolation de combles ou de toitures (France d'outre-mer)",
+      "version": "vA64.3",
+      "model_type": "absolute_per_sector_neuf_existant",
+      "unit": "m² d'isolant posé",
+      "formula": "kWhc = montant(secteur, existant/neuf) × surface",
+      "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/BAT-EN-106",
+      "duree_vie_ans": 30,
+      "scope": "DOM uniquement",
+      "table": {
+        "Bureaux": {
+          "existant": 1400,
+          "neuf": 1000
+        },
+        "Commerce": {
+          "existant": 1800,
+          "neuf": 1300
+        },
+        "Hotellerie": {
+          "existant": 2800,
+          "neuf": 2000
+        },
+        "Enseignement": {
+          "existant": 1600,
+          "neuf": 1100
+        },
+        "Sante": {
+          "existant": 2500,
+          "neuf": 1800
+        },
+        "Autres": {
+          "existant": 1400,
+          "neuf": 1000
+        }
+      }
+    },
+    "BAT-EN-108": {
+      "label": "Isolation des murs (France d'outre-mer)",
+      "version": "vA64.4",
+      "model_type": "absolute_per_sector_neuf_existant",
+      "unit": "m² d'isolant posé",
+      "formula": "kWhc = montant(secteur, existant/neuf) × surface",
+      "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/BAT-EN-108",
+      "duree_vie_ans": 30,
+      "scope": "DOM uniquement",
+      "table": {
+        "Bureaux": {
+          "existant": 920,
+          "neuf": 660
+        },
+        "Commerce": {
+          "existant": 760,
+          "neuf": 540
+        },
+        "Hotellerie": {
+          "existant": 1400,
+          "neuf": 1000
+        },
+        "Enseignement": {
+          "existant": 810,
+          "neuf": 580
+        },
+        "Sante": {
+          "existant": 1300,
+          "neuf": 960
+        },
+        "Autres": {
+          "existant": 760,
+          "neuf": 540
+        }
+      }
+    },
+    "BAT-EN-111": {
+      "label": "Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique",
+      "version": "vA38.1",
+      "model_type": "absolute_per_sector_zone",
+      "unit": "m² de fenêtre posée",
+      "formula": "kWhc = montant(secteur, zone) × surface",
+      "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/BAT-EN-111",
+      "duree_vie_ans": 24,
+      "scope": "France métropolitaine uniquement",
+      "table": {
+        "Bureaux": {
+          "H1": 3300,
+          "H2": 2800,
+          "H3": 2100
+        },
+        "Hotellerie": {
+          "H1": 3700,
+          "H2": 3200,
+          "H3": 2300
+        },
+        "Commerces": {
+          "H1": 3300,
+          "H2": 2900,
+          "H3": 2100
+        },
+        "Enseignement": {
+          "H1": 4000,
+          "H2": 3500,
+          "H3": 2500
+        },
+        "Sante": {
+          "H1": 6600,
+          "H2": 5500,
+          "H3": 3900
+        },
+        "Autres": {
+          "H1": 3300,
+          "H2": 2800,
+          "H3": 2100
+        }
+      }
+    },
+    "BAT-TH-122": {
+      "label": "Programmateur d'intermittence pour la climatisation (DOM)",
+      "version": "vA-DOM",
+      "model_type": "absolute_per_sector",
+      "unit": "m² climatisé",
+      "formula": "kWhc = montant(secteur) × surface",
+      "pdf_url": "https://calculateur-cee.ademe.fr/pdf/display/BAT-TH-122",
+      "duree_vie_ans": 12,
+      "scope": "DOM uniquement, surface < 10 000 m², PAC ≥ 50 kW",
+      "table": {
+        "Bureaux": 560,
+        "Commerce": 180,
+        "Hotellerie": 340,
+        "Enseignement": 460,
+        "Sante": 210,
+        "Autres": 180
+      }
     }
   }
 }

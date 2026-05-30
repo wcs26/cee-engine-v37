@@ -95,9 +95,12 @@ def register_integrations_routes(app, require_auth_fn) -> None:
         # Yousign API v3 — 3 étapes : Signature Request → Document → Signer → Activate
         # Ici : stub fonctionnel, le vrai flow sera complété quand Jimmy teste
         base_url = "https://api.yousign.app/v3" if yousign_env == "production" else "https://api-sandbox.yousign.app/v3"
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+        # V46.8 E5 fix — proper SSL verification
+        try:
+            import certifi
+            ctx = ssl.create_default_context(cafile=certifi.where())
+        except Exception:
+            ctx = ssl.create_default_context()
 
         try:
             # 1. Créer la Signature Request
@@ -166,9 +169,12 @@ def register_integrations_routes(app, require_auth_fn) -> None:
         if webhook_auth:
             headers["Authorization"] = webhook_auth
 
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+        # V46.8 E5 fix — proper SSL verification
+        try:
+            import certifi
+            ctx = ssl.create_default_context(cafile=certifi.where())
+        except Exception:
+            ctx = ssl.create_default_context()
         try:
             req = urllib.request.Request(
                 webhook_url, data=json.dumps(payload).encode(),

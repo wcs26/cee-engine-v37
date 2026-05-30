@@ -33,10 +33,12 @@ RNB_BASE = "https://rnb-api.beta.gouv.fr/api/alpha/buildings/"
 
 
 def _ssl_ctx():
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    # V46.8 E5 fix — proper SSL verification
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
 
 
 def _fetch_json(url: str, timeout: int = 8) -> dict:
