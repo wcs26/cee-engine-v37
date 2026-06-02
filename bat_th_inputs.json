@@ -17,7 +17,8 @@
           "type": "number",
           "unit": "kWh/an",
           "estimate_from": "surface * 30",
-          "min": 1000
+          "min": 1000,
+          "hint": "Demander à l'installateur solaire ou au bureau d'études. Estimation : surface bâtiment × 30 kWh/an."
         },
         {
           "id": "T",
@@ -26,7 +27,8 @@
           "unit": "%",
           "default": 50,
           "min": 10,
-          "max": 100
+          "max": 100,
+          "hint": "% d'eau chaude produit par les panneaux solaires. L'installateur ou le bureau d'études fournit ce chiffre. 50% = valeur courante."
         }
       ]
     },
@@ -48,14 +50,16 @@
           "label": "Puissance thermique récupérée (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 1
+          "min": 1,
+          "hint": "Puissance de l'échangeur de chaleur installé sur le groupe froid. Sur le devis ou la fiche technique de l'échangeur."
         },
         {
           "id": "P_compresseurs",
           "label": "Puissance compresseurs total (kW) — cap",
           "type": "number",
           "unit": "kW",
-          "min": 1
+          "min": 1,
+          "hint": "Plaque signalétique sur chaque compresseur du groupe froid. Additionner les puissances. Le contrat de maintenance a aussi cette info."
         }
       ]
     },
@@ -202,7 +206,8 @@
           "label": "Puissance chauffage local (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique de la chaudière ou des aérothermes (appareils soufflants accrochés en hauteur). Chercher « P » ou « Puissance nominale » en kW."
         },
         {
           "id": "type_destrat",
@@ -212,7 +217,8 @@
             "convectif",
             "radiatif"
           ],
-          "default": "convectif"
+          "default": "convectif",
+          "hint": "Convectif = l'air chaud est soufflé (aérothermes, soufflants, gaines textiles). Radiatif = la chaleur rayonne sans souffler (tubes radiants suspendus au plafond, panneaux rayonnants). Si doute = convectif."
         }
       ]
     },
@@ -246,7 +252,8 @@
             "atmosphere",
             "eau_seul"
           ],
-          "default": "atmosphere"
+          "default": "atmosphere",
+          "hint": "Comment le groupe froid évacue sa chaleur. Atmosphère = ventilateur qui souffle dehors (le plus courant). Eau seul = tour de refroidissement avec de l'eau (gros bâtiments, data centers)."
         }
       ]
     },
@@ -297,7 +304,8 @@
             "combustible",
             "electricite"
           ],
-          "default": "combustible"
+          "default": "combustible",
+          "hint": "Combustible = gaz, fioul, bois (il y a une flamme). Électricité = radiateurs/convecteurs électriques, PAC (pas de flamme). Si chaudière gaz ou fioul = combustible."
         }
       ]
     },
@@ -314,7 +322,8 @@
             "B",
             "A"
           ],
-          "default": "B"
+          "default": "B",
+          "hint": "GTB = Gestion Technique du Bâtiment = système informatique qui pilote chauffage, clim, éclairage automatiquement. Classe A = le plus performant. Classe B = standard. L'installateur GTB indique la classe visée."
         }
       ]
     },
@@ -359,7 +368,8 @@
             "modulee_detection_presence",
             "debit_constant"
           ],
-          "default": "modulee_proportionnelle"
+          "default": "modulee_proportionnelle",
+          "hint": "VMC SF = Ventilation Mécanique Contrôlée Simple Flux (aspire l'air vicié). Modulée = le débit s'adapte (par sonde CO2 ou détecteur de présence). Débit constant = tourne toujours pareil."
         }
       ]
     },
@@ -377,7 +387,8 @@
             "modulee_detection_presence",
             "debit_constant"
           ],
-          "default": "modulee_proportionnelle"
+          "default": "modulee_proportionnelle",
+          "hint": "VMC DF = Double Flux (aspire l'air vicié ET souffle de l'air neuf préchauffé). Récupère 80% de la chaleur. Modulée = s'adapte à l'occupation."
         }
       ]
     },
@@ -417,7 +428,8 @@
           "type": "number",
           "default": 0.35,
           "min": 0.35,
-          "max": 0.9
+          "max": 0.9,
+          "hint": "Efficacité de l'échangeur de chaleur sur les eaux grises (eaux usées des douches). Sur la fiche technique de l'échangeur. 0.35 = minimum requis, 0.55-0.65 = courant."
         },
         {
           "id": "debits_154",
@@ -445,7 +457,8 @@
             "126_175",
             "sup_175"
           ],
-          "default": "126_175"
+          "default": "126_175",
+          "hint": "ETAS = Efficacité énergétique saisonnière. Sur la fiche technique de la PAC fournie par l'installateur. Plus c'est haut, plus la PAC est performante. 126% = bon, >175% = excellent."
         },
         {
           "id": "usage_162",
@@ -455,21 +468,24 @@
             "chauffage",
             "chauffage_ecs"
           ],
-          "default": "chauffage"
+          "default": "chauffage",
+          "hint": "Chauffage seul = la PAC ne fait que le chauffage. Chauffage + ECS = la PAC produit aussi l'eau chaude sanitaire (douches, robinets)."
         },
         {
           "id": "P_PAC_162",
           "label": "Puissance PAC (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "PAC = Pompe à Chaleur (le bloc avec ventilateur dehors). Puissance sur la fiche technique ou le devis de l'installateur. Chercher « Puissance calorifique nominale » en kW."
         },
         {
           "id": "P_chaufferie_162",
           "label": "Puissance chaufferie totale (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "Puissance totale de tous les générateurs de chaleur (PAC + chaudière d'appoint si existante). Si la PAC est seule = même valeur que puissance PAC."
         }
       ]
     },
@@ -487,21 +503,24 @@
             "126_175",
             "sup_175"
           ],
-          "default": "126_175"
+          "default": "126_175",
+          "hint": "ETAS = Efficacité énergétique saisonnière. Sur la fiche technique de la PAC. 126% = bon, >175% = excellent."
         },
         {
           "id": "P_PAC_163",
           "label": "Puissance PAC (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "Puissance sur la fiche technique ou le devis de l'installateur. Chercher « Puissance calorifique nominale » en kW."
         },
         {
           "id": "P_chaufferie_163",
           "label": "Puissance chaufferie totale (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "Puissance totale de tous les générateurs (PAC + appoint). Si la PAC est seule = même valeur que puissance PAC."
         }
       ]
     },
@@ -519,21 +538,24 @@
             "126_175",
             "sup_175"
           ],
-          "default": "126_175"
+          "default": "126_175",
+          "hint": "ETAS = Efficacité énergétique saisonnière. Sur la fiche technique de la PAC. 126% = bon, >175% = excellent."
         },
         {
           "id": "P_PAC_164",
           "label": "Puissance PAC (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "Puissance sur la fiche technique ou le devis de l'installateur. Chercher « Puissance calorifique nominale » en kW."
         },
         {
           "id": "P_chaufferie_164",
           "label": "Puissance chaufferie totale (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 30
+          "min": 30,
+          "hint": "Puissance totale de tous les générateurs (PAC + appoint). Si la PAC est seule = même valeur que puissance PAC."
         }
       ]
     },
@@ -566,7 +588,8 @@
           "options": [
             "combles_perdus",
             "rampants_toiture"
-          ]
+          ],
+          "hint": "Combles perdus = espace sous le toit non habité (grenier vide, isolant posé au sol). Rampants = sous la pente du toit, espace habité ou aménageable (isolant fixé sous les chevrons)."
         }
       ]
     },

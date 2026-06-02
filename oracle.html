@@ -8540,6 +8540,7 @@
                   field: inp.id, type: inp.type || 'number',
                   defaut: defVal,
                   options: inp.options || null,
+                  hint: inp.hint || null,
                   impact: '🎯 Active calcul officiel exact ' + ref + ' (' + (spec.formula_summary || '') + ')',
                   source: 'PDF officiel ministère écologie'
                 });
@@ -22066,6 +22067,7 @@ window.V2 = {
       html += '<div style="flex:1;min-width:240px;">';
       html += '<div style="font-weight:600;font-size:14px;">' + inp.label + ' <span style="color:#FFC92E;font-family:JetBrains Mono,monospace;font-size:10px;">[' + fid + ']</span></div>';
       html += '<div style="font-size:11px;color:rgba(245,245,247,.55);margin-top:3px;">Active calcul officiel pour : <strong>' + refs.join(', ') + '</strong></div>';
+      if (inp.hint) html += '<div style="font-size:11px;color:rgba(255,149,0,.8);margin-top:3px;">💡 ' + inp.hint + '</div>';
       if (inp.unit) html += '<div style="font-size:11px;color:#58a6ff;">Unité : ' + inp.unit + '</div>';
       html += '</div>';
       html += '<div style="min-width:180px;">';

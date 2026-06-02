@@ -65,7 +65,7 @@
       "formula_summary": "Forfait par logement équipé selon zone × type bâtiment (maison individuelle / immeuble collectif). Valeurs maison plus élevées que collectif.",
       "inputs": [
         {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
+        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison", "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."},
         {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
       ],
       "official_table": {
