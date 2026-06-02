@@ -380,6 +380,17 @@
     }
     .field-why strong { color: var(--accent-cyan); font-weight: 600; }
     .field-why em { font-style: normal; color: var(--accent-orange); }
+    .field-hint {
+      font-size: 11px;
+      color: var(--accent-orange);
+      line-height: 1.45;
+      margin-top: 4px;
+      padding: 5px 10px;
+      background: rgba(255,149,0,.06);
+      border-left: 2px solid var(--accent-orange);
+      border-radius: 0 4px 4px 0;
+      opacity: .9;
+    }
     
     .form-label {
       font-size: 12px;
@@ -3832,13 +3843,13 @@
           { id: 'volume_tank', label: 'Volume du tank (litres)', type: 'select', options: ['< 2000L', '2000-5000L', '5000-10000L', '> 10000L'], why: 'Plus le tank est gros, plus la récup de chaleur est rentable' },
           { id: 'pre_refroidisseur', label: 'Le lait est-il pré-refroidi avant le tank ?', type: 'boolean', why: 'Si non → installation pré-refroidisseur AGRI-EQ-101 = -40% conso élec tank' },
           { id: 'temperature_entree_tank', label: 'Température du lait à l\'entrée du tank ?', type: 'select', options: ['35-38°C (directement)', '20-25°C (pré-refroidi)', '< 20°C (pré-refroidisseur efficace)'], why: 'Si 35-38°C → gros gisement pré-refroidisseur AGRI-EQ-101' },
-          { id: 'puissance_compresseur_tank', label: 'Puissance compresseur tank (kW) ?', type: 'number', why: 'Plaque du compresseur. Dimensionne AGRI-TH-105 et régulation HP flottante.' },
+          { id: 'puissance_compresseur_tank', label: 'Puissance compresseur tank (kW) ?', type: 'number', why: 'Plaque du compresseur. Dimensionne AGRI-TH-105 et régulation HP flottante.', hint: 'Plaque signalétique sur le compresseur du tank à lait (étiquette alu sur le moteur). Chercher « P = ... kW » ou « W ». 1000W = 1kW.' },
           { id: 'pompe_vide', label: 'Pompe à vide pour la traite ?', type: 'boolean', why: 'VEV sur pompe = -30% conso, ROI < 2 ans' },
-          { id: 'puissance_pompe_vide_kw', label: 'Puissance pompe à vide (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 7.5 kW typique pour 16-20 postes.' },
+          { id: 'puissance_pompe_vide_kw', label: 'Puissance pompe à vide (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 7.5 kW typique pour 16-20 postes.', hint: 'La pompe à vide est le moteur qui crée l\'aspiration pour la traite. Plaque signalétique sur le moteur (souvent dans le local technique près de la salle de traite).' },
           { id: 'nb_postes_traite', label: 'Nombre de postes de traite ?', type: 'select', options: ['< 8', '8-16', '16-24', '> 24'], why: 'Dimensionne pompe à vide. Plus de postes = plus d\'économies VEV.' },
           { id: 'nb_vaches', label: 'Combien de vaches en production ?', type: 'select', options: ['< 50', '50-100', '100-200', '> 200'], why: 'Dimensionne tank, traite, ventilation, déjections' },
           { id: 'eau_chaude', label: 'Besoin eau chaude (lavage, salle traite) ?', type: 'boolean', why: 'Si oui → récup chaleur tank couvre l\'ECS (AGRI-TH-105)' },
-          { id: 'puissance_groupes_froids', label: 'Puissance groupes froids hors tank (kW) ?', type: 'number', why: 'Si laiterie sur site : récup chaleur + régulation HP flottante' },
+          { id: 'puissance_groupes_froids', label: 'Puissance groupes froids hors tank (kW) ?', type: 'number', why: 'Si laiterie sur site : récup chaleur + régulation HP flottante', hint: 'Groupe froid = le bloc avec ventilateur qui produit le froid (souvent à l\'extérieur du bâtiment). Plaque signalétique sur le côté, chercher « Puissance absorbée » ou « Puissance frigorifique » en kW.' },
           { id: 'robot_traite', label: 'Robot de traite ?', type: 'boolean', why: 'Robot = conso élec 24h/24. VEV pompes + récup chaleur = gros gisement.' },
           { id: 'racleur_lisier', label: 'Racleur à lisier automatique ?', type: 'boolean', why: 'Moteur > 5.5 kW → VEV éligible IND-UT-114' },
           // 💡 Isolation, chauffage, LED, âge chaudière → déjà dans le questionnaire bâtiment (étape suivante)
@@ -3854,7 +3865,7 @@
           { id: 'nb_places_animaux', label: 'Nombre de places animaux ?', type: 'select', options: ['< 50', '50-100', '100-200', '> 200'], why: 'Dimensionne ventilation, chauffage et volume CEE' },
           { id: 'surface_bat', label: 'Surface bâtiment élevage (m²)', type: 'number', why: 'Surface spécifique de la zone élevage (peut différer du bâtiment principal)' },
           { id: 'ventilation_meca', label: 'Ventilation mécanique dans l\'élevage ?', type: 'boolean', why: 'Si oui → VEV sur extracteurs + récupération chaleur AGRI-TH-113' },
-          { id: 'puissance_ventilation_kw', label: 'Puissance totale extracteurs (kW) ?', type: 'number', why: 'Dimensionne VEV ventilation. Plaque signalétique extracteurs.' },
+          { id: 'puissance_ventilation_kw', label: 'Puissance totale extracteurs (kW) ?', type: 'number', why: 'Dimensionne VEV ventilation. Plaque signalétique extracteurs.', hint: 'Extracteur = gros ventilateur dans le mur ou le toit du bâtiment. Plaque signalétique sur le moteur de chaque extracteur. Additionner les puissances de tous les extracteurs.' },
           { id: 'hauteur_batiment', label: 'Hauteur sous plafond élevage (m) ?', type: 'select', options: ['< 4 m', '4-6 m', '6-8 m', '> 8 m'], why: '> 5m → déstratificateur air IND-BA-110 = récup chaleur sous toiture' },
           { id: 'racleur_lisier', label: 'Racleur ou pompe à lisier ?', type: 'boolean', why: 'Moteur > 5.5 kW → VEV éligible' },
           { id: 'abreuvoir_chauffe', label: 'Abreuvoirs chauffés en hiver ?', type: 'boolean', why: 'Si oui → isolation réseau eau + récup chaleur = économie' }
@@ -3869,12 +3880,12 @@
           { id: 'type_volaille', label: 'Type de volaille', type: 'select', options: ['Poulet chair', 'Pondeuse', 'Dinde', 'Canard'], why: 'Poulet chair = chauffage intensif (35°C poussin). Pondeuse = éclairage programme.' },
           { id: 'nb_batiments_volaille', label: 'Nombre de bâtiments d\'élevage ?', type: 'select', options: ['1', '2-3', '4-6', '> 6'], why: 'Chaque bâtiment = gisement séparé. Multiplie les primes.' },
           { id: 'surface_bat_volaille', label: 'Surface totale bâtiments élevage (m²) ?', type: 'number', why: 'Surface spécifique de la zone volailles (base calcul cumac isolation)' },
-          { id: 'chauffage_volaille', label: 'Type de chauffage des bâtiments volailles ?', type: 'select', options: ['Radiant gaz', 'Canon air chaud gaz', 'Canon air chaud fioul', 'Aérotherme eau chaude', 'Électrique', 'Biomasse'], why: 'Spécifique volailles : radiant/canon gaz = 80% des exploitations. Éligible sortie fossile P6 ×5.' },
-          { id: 'puissance_chauffage_kw', label: 'Puissance chauffage par bâtiment (kW) ?', type: 'number', why: 'Dimensionne le remplacement. Poulet chair = 30-50 W/m². Plaque radiant/canon.' },
+          { id: 'chauffage_volaille', label: 'Type de chauffage des bâtiments volailles ?', type: 'select', options: ['Radiant gaz', 'Canon air chaud gaz', 'Canon air chaud fioul', 'Aérotherme eau chaude', 'Électrique', 'Biomasse'], why: 'Spécifique volailles : radiant/canon gaz = 80% des exploitations. Éligible sortie fossile P6 ×5.', hint: 'Radiant gaz = plaque suspendue au plafond qui chauffe par rayonnement (rouge quand allumé). Canon air chaud = gros tube qui souffle de l\'air chaud. Aérotherme = radiateur soufflant raccordé à un circuit d\'eau.' },
+          { id: 'puissance_chauffage_kw', label: 'Puissance chauffage par bâtiment (kW) ?', type: 'number', why: 'Dimensionne le remplacement. Poulet chair = 30-50 W/m². Plaque radiant/canon.', hint: 'Plaque signalétique sur chaque appareil de chauffage (radiant, canon). Additionner toutes les puissances du bâtiment. Si plaque illisible, noter marque + modèle.' },
           { id: 'consommation_gaz_propane', label: 'Consommation gaz/propane annuelle (€ ou tonnes) ?', type: 'number', why: 'Chauffage volailles = 50-70% de la facture. Ce chiffre permet de calculer les économies réelles.' },
-          { id: 'echangeur_air', label: 'Échangeur air/air existant ?', type: 'boolean', why: 'Si non → AGRI-TH-113 récupération chaleur ventilation = -30% chauffage' },
+          { id: 'echangeur_air', label: 'Échangeur air/air existant ?', type: 'boolean', why: 'Si non → AGRI-TH-113 récupération chaleur ventilation = -30% chauffage', hint: 'Échangeur air/air = boîtier dans lequel l\'air chaud sortant réchauffe l\'air froid entrant. Souvent un gros caisson métallique avec 2 gaines (entrée/sortie) sur le mur ou le toit du bâtiment.' },
           { id: 'nb_ventilateurs', label: 'Nombre de ventilateurs par bâtiment ?', type: 'select', options: ['< 4', '4-8', '8-12', '> 12'], why: 'VEV sur chaque ventilateur = 20-40% économies' },
-          { id: 'puissance_ventilateurs_kw', label: 'Puissance unitaire ventilateur (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 1.5-3 kW typique.' },
+          { id: 'puissance_ventilateurs_kw', label: 'Puissance unitaire ventilateur (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 1.5-3 kW typique.', hint: 'Plaque signalétique sur le moteur du ventilateur (souvent à l\'arrière). Chercher « P = ... kW ». Si plusieurs ventilateurs identiques, noter la puissance d\'un seul.' },
           { id: 'eclairage_programme', label: 'Éclairage programmé (photopériode) ?', type: 'boolean', why: 'Pondeuses = 16h/jour obligatoire. LED programmé = -60% poste éclairage.' },
           { id: 'brumisation', label: 'Brumisation / pad cooling ?', type: 'boolean', why: 'Forte conso eau + élec en été. Pompe brumisation → VEV éligible.' }
           // 💡 Isolation toiture, âge chauffage, LED → questionnaire bâtiment universel
@@ -3888,13 +3899,13 @@
           { id: 'type_atelier', label: 'Type d\'atelier principal', type: 'select', options: ['Maternité', 'Post-sevrage', 'Engraissement', 'Mixte (naisseur-engraisseur)'], why: 'Maternité = chauffage intensif (28°C). Post-sevrage = ventilation critique. Engraissement = volume.' },
           { id: 'nb_places_porcs', label: 'Nombre de places total ?', type: 'select', options: ['< 200', '200-500', '500-1000', '> 1000'], why: 'Dimensionne ventilation + chauffage. 500+ places = gros gisement.' },
           { id: 'surface_bat_porc', label: 'Surface bâtiments élevage (m²) ?', type: 'number', why: 'Surface spécifique de la zone porc (base calcul isolation)' },
-          { id: 'chauffage_porc_type', label: 'Type de chauffage porcherie ?', type: 'select', options: ['Gaz propane', 'Gaz naturel', 'Fioul', 'Électrique (plaques/lampes)', 'PAC', 'Aucun'], why: 'Spécifique porc : gaz propane = le plus courant. Éligible Coup de Pouce P6.' },
-          { id: 'puissance_chauffage_porc', label: 'Puissance chauffage totale (kW) ?', type: 'number', why: 'Maternité = 50-100 W/place, post-sevrage = 30-50 W/place.' },
+          { id: 'chauffage_porc_type', label: 'Type de chauffage porcherie ?', type: 'select', options: ['Gaz propane', 'Gaz naturel', 'Fioul', 'Électrique (plaques/lampes)', 'PAC', 'Aucun'], why: 'Spécifique porc : gaz propane = le plus courant. Éligible Coup de Pouce P6.', hint: 'Propane = citerne blanche à l\'extérieur de l\'exploitation. Gaz naturel = raccordé au réseau (compteur jaune). Plaques/lampes élec = visible au-dessus des cases en maternité.' },
+          { id: 'puissance_chauffage_porc', label: 'Puissance chauffage totale (kW) ?', type: 'number', why: 'Maternité = 50-100 W/place, post-sevrage = 30-50 W/place.', hint: 'Plaque signalétique sur chaque appareil de chauffage (éleveuse gaz, plaques électriques). Additionner les puissances. Si propane : la consommation annuelle en tonnes permet d\'estimer (1 tonne ≈ 13 000 kWh).' },
           { id: 'nb_ventilateurs_porc', label: 'Nombre de ventilateurs/extracteurs ?', type: 'select', options: ['< 5', '5-10', '10-20', '> 20'], why: 'VEV sur chaque extracteur = 20-40% économies' },
-          { id: 'puissance_ventilateurs_porc', label: 'Puissance unitaire extracteur (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 0.75-2.2 kW typique en porc.' },
-          { id: 'echangeur_chaleur', label: 'Échangeur air/air existant ?', type: 'boolean', why: 'Si non → AGRI-TH-113 récupération chaleur ventilation = -30% chauffage' },
+          { id: 'puissance_ventilateurs_porc', label: 'Puissance unitaire extracteur (kW) ?', type: 'number', why: 'Dimensionne IND-UT-114 VEV. 0.75-2.2 kW typique en porc.', hint: 'Plaque signalétique sur le moteur de l\'extracteur (ventilateur dans le mur). Si tous identiques, un seul suffit — le système multipliera.' },
+          { id: 'echangeur_chaleur', label: 'Échangeur air/air existant ?', type: 'boolean', why: 'Si non → AGRI-TH-113 récupération chaleur ventilation = -30% chauffage', hint: 'Échangeur = boîtier où l\'air chaud sortant réchauffe l\'air froid entrant (2 gaines croisées). Souvent un caisson métallique avec 2 gaines sur le mur du bâtiment.' },
           { id: 'compresseur_air', label: 'Compresseur air (alimentation, nettoyage) ?', type: 'boolean', why: 'Si oui → VEV + détection fuites' },
-          { id: 'puissance_compresseur_air', label: 'Puissance compresseur air (kW) ?', type: 'number', why: 'VEV + détection fuites = -30% conso. Plaque signalétique.' },
+          { id: 'puissance_compresseur_air', label: 'Puissance compresseur air (kW) ?', type: 'number', why: 'VEV + détection fuites = -30% conso. Plaque signalétique.', hint: 'Compresseur air = la machine qui fait du « pschitt » (air comprimé pour outils, nettoyage). Gros bloc avec un réservoir cylindrique. Plaque signalétique sur le moteur : chercher « P » en kW.' },
           { id: 'lavage_hp', label: 'Lavage haute pression fréquent (vide sanitaire) ?', type: 'boolean', why: 'Grosse conso ECS + élec. Récup chaleur eaux grises envisageable.' },
           { id: 'soupe_machine', label: 'Machine à soupe / distribution automatique ?', type: 'boolean', why: 'Moteur mélangeur + pompe = VEV éligible si > 5.5 kW' }
           // 💡 Isolation, âge chauffage, LED, facture énergie → questionnaire bâtiment universel
@@ -3931,18 +3942,18 @@
         gisements: ['froid', 'vapeur', 'air_comprime', 'motorisation', 'regulation_gtb', 'process_thermique', 'ecs'],
         questions: [
           // ═══ SPÉCIFIQUE AGROALIMENTAIRE (process industriel, pas dans le questionnaire bâtiment) ═══
-          { id: 'froid_indus', label: 'Groupes froid / chambres froides ?', type: 'boolean', why: 'Récup chaleur condenseur = chauffage/ECS gratuit' },
+          { id: 'froid_indus', label: 'Groupes froid / chambres froides ?', type: 'boolean', why: 'Récup chaleur condenseur = chauffage/ECS gratuit', hint: 'Chambre froide = pièce isolée avec une porte épaisse pour stocker au froid. Groupe froid = la machine dehors avec un ventilateur qui produit le froid (comme une grosse clim).' },
           { id: 'chambre_froide', label: 'Combien de chambres froides ?', type: 'select', options: ['1-2', '3-5', '> 5'], why: 'Chaque chambre = calorifugeage + récup chaleur' },
-          { id: 'puissance_froid_totale', label: 'Puissance froid totale (kW) ?', type: 'number', why: 'Dimensionne récup chaleur + régulation HP. Plaque compresseurs.' },
+          { id: 'puissance_froid_totale', label: 'Puissance froid totale (kW) ?', type: 'number', why: 'Dimensionne récup chaleur + régulation HP. Plaque compresseurs.', hint: 'Plaque signalétique sur chaque groupe froid (bloc moteur/compresseur, souvent à l\'extérieur). Chercher « Puissance frigorifique » ou « Puissance absorbée » en kW. Additionner tous les groupes.' },
           { id: 'temperature_froid', label: 'Température chambres froides ?', type: 'select', options: ['Froid positif (0-4°C)', 'Froid négatif (-18°C)', 'Surgelé (-25°C)', 'Mixte'], why: 'Plus c\'est froid, plus la récup condenseur est rentable' },
           { id: 'annee_groupes_froids', label: 'Année installation groupes froids ?', type: 'select', options: ['< 5 ans', '5-10 ans', '10-15 ans', '> 15 ans', 'Ne sais pas'], why: 'Si > 10 ans → régulation HP/BP flottante sans remplacement' },
           { id: 'recup_chaleur_process', label: 'Récupérez-vous la chaleur des process ?', type: 'boolean', why: 'Si non → PAC haute temp sur chaleur fatale = gisement énorme' },
-          { id: 'vapeur_process', label: 'Chaudière vapeur / process chaud ?', type: 'boolean', why: 'Calorifugeage réseau + économiseur de fumées' },
-          { id: 'puissance_chaudiere_vapeur', label: 'Puissance chaudière vapeur (kW ou t/h) ?', type: 'number', why: 'Dimensionne économiseur fumées IND-UT-104 + calorifugeage IND-UT-121' },
-          { id: 'longueur_reseau_vapeur', label: 'Longueur réseau vapeur/eau chaude (m) ?', type: 'select', options: ['< 50 m', '50-200 m', '200-500 m', '> 500 m'], why: 'Calorifugeage IND-UT-121 = prime au mètre linéaire' },
-          { id: 'isolation_reseau_vapeur', label: 'Tuyaux vapeur/eau chaude calorifugés ?', type: 'boolean', why: 'Si non → 10-15% de pertes réseau. Astuce: touchez les tuyaux, si c\'est chaud c\'est pas isolé !' },
-          { id: 'air_comprime', label: 'Compresseurs d\'air ?', type: 'boolean', why: 'VEV + détection fuites = -30% conso' },
-          { id: 'puissance_comp', label: 'Puissance totale compresseurs air (kW)', type: 'select', options: ['< 15 kW', '15-50 kW', '50-100 kW', '> 100 kW'], why: 'Plaque signalétique du compresseur' },
+          { id: 'vapeur_process', label: 'Chaudière vapeur / process chaud ?', type: 'boolean', why: 'Calorifugeage réseau + économiseur de fumées', hint: 'Chaudière vapeur = gros appareil dans la chaufferie qui produit de la vapeur (tuyaux chauds avec des vannes rouges). Utilisée pour cuisson, stérilisation, nettoyage. Bruit caractéristique de sifflement.' },
+          { id: 'puissance_chaudiere_vapeur', label: 'Puissance chaudière vapeur (kW ou t/h) ?', type: 'number', why: 'Dimensionne économiseur fumées IND-UT-104 + calorifugeage IND-UT-121', hint: 'Plaque signalétique sur la chaudière vapeur (grosse plaque alu/inox). Chercher « t/h » (tonnes de vapeur par heure) ou « kW ». 1 t/h ≈ 700 kW. Le rapport de contrôle annuel obligatoire a aussi cette info.' },
+          { id: 'longueur_reseau_vapeur', label: 'Longueur réseau vapeur/eau chaude (m) ?', type: 'select', options: ['< 50 m', '50-200 m', '200-500 m', '> 500 m'], why: 'Calorifugeage IND-UT-121 = prime au mètre linéaire', hint: 'Suivre les tuyaux depuis la chaufferie jusqu\'aux points d\'utilisation. Estimer en pas (1 pas ≈ 0.7m). Compter aller + retour. Si doute : le plan des réseaux est souvent en chaufferie.' },
+          { id: 'isolation_reseau_vapeur', label: 'Tuyaux vapeur/eau chaude calorifugés ?', type: 'boolean', why: 'Si non → 10-15% de pertes réseau. Astuce: touchez les tuyaux, si c\'est chaud c\'est pas isolé !', hint: 'Passer la main PRÈS du tuyau (pas toucher si vapeur !). Si on sent la chaleur = pas isolé. Tuyau isolé = recouvert d\'une coque grise ou de laine + alu. Tuyau nu = métal visible = perte d\'énergie.' },
+          { id: 'air_comprime', label: 'Compresseurs d\'air ?', type: 'boolean', why: 'VEV + détection fuites = -30% conso', hint: 'Compresseur d\'air = machine bruyante qui alimente les outils pneumatiques (visseuses, pistolets à peinture, soufflettes). Souvent dans un local dédié avec un gros réservoir cylindrique.' },
+          { id: 'puissance_comp', label: 'Puissance totale compresseurs air (kW)', type: 'select', options: ['< 15 kW', '15-50 kW', '50-100 kW', '> 100 kW'], why: 'Plaque signalétique du compresseur', hint: 'Plaque signalétique sur le moteur du compresseur. Chercher « P » ou « kW ». Si plusieurs compresseurs, additionner. La facture d\'achat ou le contrat de maintenance ont aussi cette info.' },
           { id: 'debit_air_comprime', label: 'Débit compresseur (m³/min) ?', type: 'number', why: 'Dimensionne VEV + détection fuites' },
           { id: 'taux_fuite_air', label: 'Taux de fuite air comprimé ?', type: 'select', options: ['Non mesuré', '< 10%', '10-20%', '20-30%', '> 30%'], why: 'Moyenne industrie = 25% de fuites ! Détection = 0€.' },
           { id: 'nb_moteurs_5kw', label: 'Moteurs > 5.5 kW : combien ?', type: 'select', options: ['< 5', '5-10', '10-20', '> 20'], why: 'VEV par moteur = fiche CEE' },
@@ -3959,9 +3970,9 @@
         gisements: ['air_comprime', 'motorisation', 'ventilation', 'process_thermique'],
         questions: [
           // ═══ SPÉCIFIQUE MÉTALLURGIE (process, pas dans le questionnaire bâtiment) ═══
-          { id: 'nb_compresseurs', label: 'Nombre de compresseurs air ?', type: 'select', options: ['1', '2-3', '4-6', '> 6'], why: 'Chaque compresseur = VEV + récup chaleur. 2+ = pilotage séquentiel.' },
-          { id: 'puissance_compresseurs_total', label: 'Puissance totale compresseurs (kW) ?', type: 'number', why: 'Dimensionne IND-UT-102 VEV. 50+ kW = prime très intéressante.' },
-          { id: 'taux_fuite_air', label: 'Taux de fuite air comprimé ?', type: 'select', options: ['Non mesuré', '< 10%', '10-20%', '20-30%', '> 30%'], why: 'Moyenne métal = 30% ! Détection ultrason = gisement gratuit.' },
+          { id: 'nb_compresseurs', label: 'Nombre de compresseurs air ?', type: 'select', options: ['1', '2-3', '4-6', '> 6'], why: 'Chaque compresseur = VEV + récup chaleur. 2+ = pilotage séquentiel.', hint: 'Compter les machines dans le local compresseurs. Chaque compresseur a son propre moteur et réservoir (ou alimente un réseau commun).' },
+          { id: 'puissance_compresseurs_total', label: 'Puissance totale compresseurs (kW) ?', type: 'number', why: 'Dimensionne IND-UT-102 VEV. 50+ kW = prime très intéressante.', hint: 'Plaque signalétique sur chaque compresseur : chercher « P = ... kW ». Additionner tous les compresseurs. Le contrat de maintenance liste souvent toutes les machines avec leurs puissances.' },
+          { id: 'taux_fuite_air', label: 'Taux de fuite air comprimé ?', type: 'select', options: ['Non mesuré', '< 10%', '10-20%', '20-30%', '> 30%'], why: 'Moyenne métal = 30% ! Détection ultrason = gisement gratuit.', hint: 'Si le compresseur tourne la nuit alors que personne ne travaille = il y a des fuites. « Non mesuré » = probablement 20-30%. Un audit ultrason détecte les fuites (gratuit via CEE).' },
           { id: 'machines_cn', label: 'Machines à commande numérique ?', type: 'boolean', why: 'Conso élec constante + refroidissement. VEV pompes hydrauliques.' },
           { id: 'nb_moteurs_5kw', label: 'Moteurs > 5.5 kW : combien ?', type: 'select', options: ['< 5', '5-10', '10-20', '> 20'], why: 'Pompes, aspirations, convoyeurs. VEV par moteur.' },
           { id: 'puissance_moteurs_totale', label: 'Puissance moteurs totale (kW) ?', type: 'number', why: 'Proportionnel au volume cumac et prime VEV.' },
@@ -4105,15 +4116,15 @@
           { id: 'annee_construction', label: 'Année de construction', type: 'select', options: ['Avant 1975', '1975-1990', '1990-2005', 'Après 2005'], why: 'Pour évaluer le potentiel d\'isolation' },
           { id: 'isolation_existante', label: 'Isolation existante', type: 'select', options: ['Aucune', 'Partielle', 'Complète (>10 ans)', 'Récente (<10 ans)'], why: 'Pour identifier les fiches applicables' },
           // V36: Questions prédictives de précision
-          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture/combles (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Ne sais pas'], why: 'Ajuste le cumac. Avant 1975 = souvent 0. Après 2000 = souvent 10-20 cm.' },
-          { id: 'type_chauffage_detail', label: 'Type exact de chauffage ?', type: 'select', options: ['Chaudière gaz murale', 'Chaudière gaz sol', 'Chaudière fioul', 'PAC air/eau', 'PAC air/air', 'Radiateurs électriques', 'Poêle bois', 'Ne sais pas'], why: 'Gaz/fioul → Coup de Pouce P6 ×3-5. Radiateurs élec → PAC air/air ou air/eau.' },
-          { id: 'puissance_chaudiere', label: 'Puissance chaudière (kW) ?', type: 'select', options: ['< 20 kW', '20-30 kW', '30-50 kW', '> 50 kW', 'Ne sais pas'], why: 'Dimensionne la PAC de remplacement. Plaque sur la chaudière.' },
-          { id: 'annee_chaudiere', label: 'Année installation chaudière ?', type: 'select', options: ['< 5 ans', '5-10 ans', '10-15 ans', '15-20 ans', '> 20 ans', 'Ne sais pas'], why: 'Si > 15 ans → remplacement imminent. La CEE finance ce que vous auriez payé de toute façon.' },
-          { id: 'type_emetteurs', label: 'Type d\'émetteurs ?', type: 'select', options: ['Radiateurs fonte', 'Radiateurs acier', 'Plancher chauffant', 'Convecteurs électriques', 'Ne sais pas'], why: 'Plancher chauffant = compatible PAC basse T° = meilleur COP. Fonte = inertie.' },
-          { id: 'production_ecs_type', label: 'Production ECS ?', type: 'select', options: ['Chaudière (même)', 'Ballon électrique', 'Ballon solaire', 'PAC ECS', 'Ne sais pas'], why: 'Remplacement chaudière couvre souvent ECS aussi. Ballon élec = PAC ECS rentable.' },
-          { id: 'ventilation_type', label: 'Type de ventilation ?', type: 'select', options: ['Aucune (naturelle)', 'VMC simple flux', 'VMC hygro A/B', 'VMC double flux', 'Ne sais pas'], why: 'Double flux = récup 80% chaleur. Hygro B = meilleur compromis rénovation.' },
+          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture/combles (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Ne sais pas'], why: 'Ajuste le cumac. Avant 1975 = souvent 0. Après 2000 = souvent 10-20 cm.', hint: 'Monter aux combles : la laine de verre/roche est visible au sol ou entre les chevrons. Mesurer avec un mètre. Pas d\'accès ? Regarder la trappe de visite au plafond.' },
+          { id: 'type_chauffage_detail', label: 'Type exact de chauffage ?', type: 'select', options: ['Chaudière gaz murale', 'Chaudière gaz sol', 'Chaudière fioul', 'PAC air/eau', 'PAC air/air', 'Radiateurs électriques', 'Poêle bois', 'Ne sais pas'], why: 'Gaz/fioul → Coup de Pouce P6 ×3-5. Radiateurs élec → PAC air/air ou air/eau.', hint: 'Chaudière murale = accrochée au mur (cuisine/salle de bain). Chaudière sol = gros appareil posé au sol (souvent au sous-sol ou garage). Cuve fioul dehors = chaudière fioul. Bloc blanc dehors avec ventilateur = PAC.' },
+          { id: 'puissance_chaudiere', label: 'Puissance chaudière (kW) ?', type: 'select', options: ['< 20 kW', '20-30 kW', '30-50 kW', '> 50 kW', 'Ne sais pas'], why: 'Dimensionne la PAC de remplacement. Plaque sur la chaudière.', hint: 'Lire la petite plaque métallique (aluminium) collée sur la chaudière. Chercher « Puissance » ou « P » suivi de kW. Exemple : « P = 24 kW ». Si illisible, la marque + modèle suffit pour retrouver en ligne.' },
+          { id: 'annee_chaudiere', label: 'Année installation chaudière ?', type: 'select', options: ['< 5 ans', '5-10 ans', '10-15 ans', '15-20 ans', '> 20 ans', 'Ne sais pas'], why: 'Si > 15 ans → remplacement imminent. La CEE finance ce que vous auriez payé de toute façon.', hint: 'Regarder la plaque signalétique sur la chaudière ou la facture d\'installation. Sinon demander : « Depuis quand avez-vous cette chaudière ? »' },
+          { id: 'type_emetteurs', label: 'Type d\'émetteurs ?', type: 'select', options: ['Radiateurs fonte', 'Radiateurs acier', 'Plancher chauffant', 'Convecteurs électriques', 'Ne sais pas'], why: 'Plancher chauffant = compatible PAC basse T° = meilleur COP. Fonte = inertie.', hint: 'Radiateur fonte = lourd, côtes épaisses, ancien. Radiateur acier = plat, léger, moderne. Convecteur électrique = radiateur électrique fixé au mur avec grille. Plancher chauffant = pas de radiateur visible, chaleur vient du sol.' },
+          { id: 'production_ecs_type', label: 'Production ECS ?', type: 'select', options: ['Chaudière (même)', 'Ballon électrique', 'Ballon solaire', 'PAC ECS', 'Ne sais pas'], why: 'Remplacement chaudière couvre souvent ECS aussi. Ballon élec = PAC ECS rentable.', hint: 'ECS = Eau Chaude Sanitaire = l\'eau chaude des robinets/douche. Ballon électrique = gros cylindre blanc (souvent dans un placard). Si la chaudière fait aussi l\'eau chaude, c\'est « Chaudière (même) ».' },
+          { id: 'ventilation_type', label: 'Type de ventilation ?', type: 'select', options: ['Aucune (naturelle)', 'VMC simple flux', 'VMC hygro A/B', 'VMC double flux', 'Ne sais pas'], why: 'Double flux = récup 80% chaleur. Hygro B = meilleur compromis rénovation.', hint: 'VMC = Ventilation Mécanique Contrôlée = le petit moteur qui aspire l\'air par les bouches dans cuisine/salle de bain. Simple flux = aspire seulement. Double flux = aspire ET souffle (2 gaines). Si juste des grilles aux fenêtres = ventilation naturelle.' },
           { id: 'nb_fenetres', label: 'Nombre de fenêtres ?', type: 'select', options: ['< 5', '5-10', '10-15', '> 15'], why: 'BAR-EN-104 remplacement menuiseries. Prime par fenêtre.' },
-          { id: 'type_vitrage', label: 'Type de vitrage actuel ?', type: 'select', options: ['Simple vitrage', 'Double vitrage ancien (>15 ans)', 'Double vitrage récent', 'Triple vitrage', 'Ne sais pas'], why: 'Simple vitrage → remplacement urgent. Double ancien → gain modéré.' },
+          { id: 'type_vitrage', label: 'Type de vitrage actuel ?', type: 'select', options: ['Simple vitrage', 'Double vitrage ancien (>15 ans)', 'Double vitrage récent', 'Triple vitrage', 'Ne sais pas'], why: 'Simple vitrage → remplacement urgent. Double ancien → gain modéré.', hint: 'Simple vitrage = une seule épaisseur de verre (froid au toucher, buée fréquente). Double vitrage = regarder la tranche : on voit 2 vitres avec un espace entre. Ancien = joints noirs/abîmés, parfois de la buée entre les vitres.' },
           { id: 'facture_chauffage', label: 'Facture chauffage annuelle (€) ?', type: 'number', why: 'Permet calcul économies réelles. Maison 100m² = 1000-2500€/an en moyenne.' },
           { id: 'facture_elec', label: 'Facture électricité annuelle (€) ?', type: 'number', why: 'Si chauffage électrique → cette facture inclut tout. Permet calcul ROI.' }
         ],
@@ -4129,15 +4140,15 @@
           { id: 'chauffage_type', label: 'Énergie chauffage', type: 'select', options: ['Gaz collectif', 'Fioul collectif', 'Réseau de chaleur', 'Électrique individuel', 'Autre'], why: 'Pour détecter le potentiel Coup de Pouce P6' },
           { id: 'annee_construction', label: 'Année de construction', type: 'select', options: ['Avant 1975', '1975-1990', '1990-2005', 'Après 2005'], why: 'Pour évaluer le potentiel d\'isolation' },
           // V36: Questions prédictives de précision
-          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Ne sais pas'], why: 'Ajuste le cumac. Copro avant 1975 = souvent 0-5 cm.' },
-          { id: 'type_chauffage_collectif', label: 'Type de chaudière collective ?', type: 'select', options: ['Chaudière gaz standard', 'Chaudière gaz condensation', 'Chaudière fioul', 'PAC collective', 'Réseau chaleur', 'Ne sais pas'], why: 'Gaz/fioul → Coup de Pouce P6. Gaz condensation → gain moindre que standard.' },
-          { id: 'puissance_chaudiere_collectif', label: 'Puissance chaudière collective (kW) ?', type: 'select', options: ['< 100 kW', '100-200 kW', '200-500 kW', '> 500 kW', 'Ne sais pas'], why: 'Dimensionne PAC collective. Plaque sur chaudière en chaufferie.' },
-          { id: 'annee_chaudiere_collectif', label: 'Année installation chaudière ?', type: 'select', options: ['< 5 ans', '5-10 ans', '10-15 ans', '15-20 ans', '> 20 ans', 'Ne sais pas'], why: 'Si > 15 ans → remplacement = financé par CEE + Coup de Pouce.' },
-          { id: 'isolation_murs_collectif', label: 'Isolation murs extérieurs ?', type: 'select', options: ['Aucune', 'ITE (extérieur)', 'ITI (intérieur)', 'Partielle', 'Ne sais pas'], why: 'ITE copro = gros volume de primes (surface × nb étages). BAR-EN-102.' },
+          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Ne sais pas'], why: 'Ajuste le cumac. Copro avant 1975 = souvent 0-5 cm.', hint: 'Accéder aux combles par la trappe technique. La laine minérale (jaune/marron) est visible. Pas d\'accès ? Le syndic ou le DPE de l\'immeuble ont cette info.' },
+          { id: 'type_chauffage_collectif', label: 'Type de chaudière collective ?', type: 'select', options: ['Chaudière gaz standard', 'Chaudière gaz condensation', 'Chaudière fioul', 'PAC collective', 'Réseau chaleur', 'Ne sais pas'], why: 'Gaz/fioul → Coup de Pouce P6. Gaz condensation → gain moindre que standard.', hint: 'Descendre à la chaufferie (sous-sol). Condensation = tuyau PVC blanc d\'évacuation des condensats. Standard = conduit cheminée classique. Cuve fioul visible = chaudière fioul. Demander au gardien si pas d\'accès.' },
+          { id: 'puissance_chaudiere_collectif', label: 'Puissance chaudière collective (kW) ?', type: 'select', options: ['< 100 kW', '100-200 kW', '200-500 kW', '> 500 kW', 'Ne sais pas'], why: 'Dimensionne PAC collective. Plaque sur chaudière en chaufferie.', hint: 'Plaque signalétique métallique sur la chaudière en chaufferie. Chercher « Puissance nominale » ou « Pn » en kW. Le contrat de maintenance ou le rapport annuel du chauffagiste ont aussi cette info.' },
+          { id: 'annee_chaudiere_collectif', label: 'Année installation chaudière ?', type: 'select', options: ['< 5 ans', '5-10 ans', '10-15 ans', '15-20 ans', '> 20 ans', 'Ne sais pas'], why: 'Si > 15 ans → remplacement = financé par CEE + Coup de Pouce.', hint: 'Sur la plaque signalétique de la chaudière ou dans le carnet d\'entretien en chaufferie. Le syndic et le chauffagiste (contrat P3) ont cette information.' },
+          { id: 'isolation_murs_collectif', label: 'Isolation murs extérieurs ?', type: 'select', options: ['Aucune', 'ITE (extérieur)', 'ITI (intérieur)', 'Partielle', 'Ne sais pas'], why: 'ITE copro = gros volume de primes (surface × nb étages). BAR-EN-102.', hint: 'ITE = Isolation par l\'Extérieur = couche d\'enduit/bardage visible sur la façade (murs épais, rebords de fenêtre profonds). ITI = par l\'Intérieur = doublage dans les appartements (murs creux quand on tape). Aucune = murs en pierre/béton brut.' },
           { id: 'nb_fenetres_total', label: 'Nombre total de fenêtres (copro) ?', type: 'select', options: ['< 50', '50-100', '100-200', '> 200'], why: 'Remplacement menuiseries collectif = volume important. Prime par fenêtre.' },
-          { id: 'ventilation_collectif', label: 'Type de VMC collective ?', type: 'select', options: ['Aucune (naturelle)', 'VMC simple flux', 'VMC hygro', 'Double flux', 'Ne sais pas'], why: 'Passage VMC hygro B = BAR-TH-127. Double flux = BAR-TH-125.' },
-          { id: 'equilibrage_reseau', label: 'Réseau chauffage équilibré récemment ?', type: 'select', options: ['Oui (< 5 ans)', 'Non jamais', 'Ne sais pas'], why: 'BAR-SE-104 équilibrage = prime > coût (ratio 300-500%). Gain immédiat.' },
-          { id: 'calorifugeage', label: 'Tuyaux chauffage/ECS calorifugés ?', type: 'boolean', why: 'Si non → BAR-TH-160 calorifugeage = souvent 0€ de reste à charge.' },
+          { id: 'ventilation_collectif', label: 'Type de VMC collective ?', type: 'select', options: ['Aucune (naturelle)', 'VMC simple flux', 'VMC hygro', 'Double flux', 'Ne sais pas'], why: 'Passage VMC hygro B = BAR-TH-127. Double flux = BAR-TH-125.', hint: 'VMC = le système qui aspire l\'air vicié par les bouches dans cuisine/WC/salle de bain. Regarder sur le toit : le caisson VMC est un bloc métallique avec un moteur. Hygro = bouches qui s\'ouvrent selon l\'humidité.' },
+          { id: 'equilibrage_reseau', label: 'Réseau chauffage équilibré récemment ?', type: 'select', options: ['Oui (< 5 ans)', 'Non jamais', 'Ne sais pas'], why: 'BAR-SE-104 équilibrage = prime > coût (ratio 300-500%). Gain immédiat.', hint: 'Équilibrage = réglage des vannes sur chaque radiateur pour que la chaleur soit identique dans tous les logements. Signe que ça n\'a pas été fait : certains apparts surchauffent, d\'autres sont froids. Demander au syndic.' },
+          { id: 'calorifugeage', label: 'Tuyaux chauffage/ECS calorifugés ?', type: 'boolean', why: 'Si non → BAR-TH-160 calorifugeage = souvent 0€ de reste à charge.', hint: 'Calorifugeage = isolation des tuyaux. Descendre au sous-sol/parking : les tuyaux de chauffage sont-ils entourés d\'une gaine isolante (mousse grise/noire) ou nus (métal visible) ? Tuyaux nus = grosse perte de chaleur = prime facile.' },
           { id: 'facture_chauffage_collectif', label: 'Facture chauffage collective (€/an) ?', type: 'number', why: 'Permet calcul économies par logement. Copro 50 lots = 20-50k€/an typique.' }
         ],
         recommendedFiches: ['BAR-EN-101', 'BAR-EN-102', 'BAR-EN-103', 'BAR-TH-164', 'BAR-TH-171', 'BAR-TH-148', 'BAR-TH-125', 'BAR-TH-127']
@@ -4151,8 +4162,8 @@
           { id: 'chauffage_predominant', label: 'Énergie prédominante', type: 'select', options: ['Gaz', 'Fioul', 'Électrique', 'Mixte'], why: 'Pour détecter le potentiel Coup de Pouce P6' },
           { id: 'travaux_prevus', label: 'Travaux envisagés', type: 'select', options: ['Isolation toiture', 'Isolation murs', 'Remplacement chaudière', 'Rénovation globale', 'Non défini'], why: 'Pour prioriser les fiches à fort ROI' },
           // V36: Questions prédictives de précision
-          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture moyenne (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Mixte/variable'], why: 'Ajuste le cumac. Patrimoine ancien souvent sous-isolé.' },
-          { id: 'dpe_moyen', label: 'DPE moyen du patrimoine ?', type: 'select', options: ['A-B', 'C-D', 'E-F', 'G', 'Non réalisé'], why: 'DPE F-G = passoire thermique = interdiction location. Urgence rénovation.' },
+          { id: 'epaisseur_isolation_toiture', label: 'Épaisseur isolation toiture moyenne (cm) ?', type: 'select', options: ['0 (non isolé)', '< 5 cm', '5-10 cm', '10-20 cm', '> 20 cm', 'Mixte/variable'], why: 'Ajuste le cumac. Patrimoine ancien souvent sous-isolé.', hint: 'Le DPE ou l\'audit énergétique de chaque immeuble mentionne l\'épaisseur d\'isolation. Le syndic ou le gestionnaire de patrimoine a ces documents.' },
+          { id: 'dpe_moyen', label: 'DPE moyen du patrimoine ?', type: 'select', options: ['A-B', 'C-D', 'E-F', 'G', 'Non réalisé'], why: 'DPE F-G = passoire thermique = interdiction location. Urgence rénovation.', hint: 'DPE = Diagnostic de Performance Énergétique = la lettre de A à G affichée sur les annonces immobilières. Le gestionnaire de patrimoine ou le syndic ont le DPE de chaque immeuble.' },
           { id: 'nb_chaudieres', label: 'Nombre de chaudières collectives ?', type: 'select', options: ['1', '2-5', '5-10', '> 10'], why: 'Chaque chaudière gaz/fioul = Coup de Pouce P6. Volume multiplié par le nombre.' },
           { id: 'age_moyen_chaudieres', label: 'Âge moyen des chaudières ?', type: 'select', options: ['< 10 ans', '10-15 ans', '15-20 ans', '> 20 ans', 'Variable'], why: 'Si > 15 ans → plan de renouvellement = financé massivement par CEE + P6.' },
           { id: 'budget_travaux', label: 'Budget travaux prévu (€) ?', type: 'select', options: ['< 50k€', '50-200k€', '200-500k€', '> 500k€', 'Non défini'], why: 'Permet de calibrer l\'ambition. Les CEE financent 40-100% selon les gestes.' },
@@ -8464,7 +8475,8 @@
             q: 'Âge de la chaudière ?', field: 'age_chaudiere', type: 'select',
             options: ['<10_ans','10-15_ans','15-20_ans','>20_ans','ne_sais_pas'], defaut: ageEstime,
             impact: '🔥 Chaudière > 15 ans → remplacement PAC = Coup de Pouce P6',
-            source: anneeBat ? 'Estimation depuis construction ' + anneeBat : null
+            source: anneeBat ? 'Estimation depuis construction ' + anneeBat : null,
+            hint: 'Plaque signalétique sur la chaudière (petite plaque alu/inox). Sinon demander : « Depuis quand avez-vous cette chaudière ? ». La facture d\'installation ou le contrat d\'entretien ont aussi la date.'
           });
         }
 
@@ -8551,7 +8563,8 @@
           q: 'Hauteur sous plafond/faîtage (m) ?', field: 'hauteur_sous_plafond', type: 'number',
           defaut: hauteurDefaut,
           impact: '📦 Si ≥ 5m : déstrat BAT-TH-142 ÉLIGIBLE → souvent 100% pris en charge (entrepôt 1000m² H=8m + 200kW chauff = 6 200 000 cumac = ~50 000€ prime > coût travaux)',
-          source: surfCalc > 1000 ? 'Estim : surface > 1000m² = probable bât. industriel/logistique H≥6m' : 'Critique pour BAT-TH-142'
+          source: surfCalc > 1000 ? 'Estim : surface > 1000m² = probable bât. industriel/logistique H≥6m' : 'Critique pour BAT-TH-142',
+          hint: 'Mesurer du sol au plafond (ou au point le plus haut sous le toit). Entrepôt/usine = souvent 6-12m. Commerce = 3-4m. Si doute, compter les étages visibles de l\'extérieur × 3m.'
         });
 
         // --- 1bis) BAT-TH-142 : P_chauffage_kW + type_destrat OBLIGATOIRES
@@ -8719,6 +8732,7 @@
               proHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">';
               proHtml += '<div style="flex:1;">';
               proHtml += '<div style="font-size:12px;font-weight:600;color:var(--text-primary);">' + qq.q + '</div>';
+              if (qq.hint) proHtml += '<div style="font-size:10px;color:var(--accent-orange);margin-top:2px;">💡 ' + qq.hint + '</div>';
               proHtml += '<div style="font-size:10px;margin-top:2px;">';
               proHtml += '<span style="color:var(--accent-green);">💰 ' + qq.impact + '</span>';
               if (qq.source) proHtml += ' <span style="color:var(--text-muted);">| 📊 ' + qq.source + '</span>';
@@ -9029,6 +9043,7 @@
                 proHtml += '<span style="color:var(--accent-green);">📋 ' + qq.fiches + '</span>';
                 if (qq.prime_estimee) proHtml += ' <span style="color:var(--accent-orange);font-weight:700;">~' + qq.prime_estimee.toLocaleString('fr-FR') + '€</span>';
                 proHtml += '</div>';
+                if (qq.hint) proHtml += '<div style="font-size:9px;color:var(--accent-orange);margin-top:1px;">💡 ' + qq.hint + '</div>';
                 proHtml += '<div style="font-size:9px;color:var(--text-muted);margin-top:1px;">💰 ' + qq.impact + '</div>';
                 if (qq.source) proHtml += '<div style="font-size:9px;color:var(--accent-blue);">📊 ' + qq.source + '</div>';
                 proHtml += '</div>';
@@ -9989,7 +10004,8 @@
       const extraStyleInline = isExtra ? 'display:none;' : '';
       html += `<div class="q-item${extraCls}" style="${extraStyleInline}margin-bottom:12px;padding:10px 14px;background:var(--bg-tertiary);border-radius:8px;border:1px solid var(--border);">`;
       html += `<div style="font-size:13px;font-weight:500;margin-bottom:6px;">${q.label}</div>`;
-      if (q.why) html += `<div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;">${q.why}</div>`;
+      if (q.why) html += `<div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">${q.why}</div>`;
+      if (q.hint) html += `<div class="field-hint" style="margin-bottom:8px;">💡 ${q.hint}</div>`;
 
       if (q.type === 'boolean') {
         const answered = STATE.gisementConfidence[q.id];
@@ -20506,6 +20522,7 @@ window.V2 = {
           (act.questions || []).slice(0, 8).forEach(function(q) {
             html += '<div style="margin-bottom:6px;"><strong style="color:#58a6ff;">' + q.label + '</strong>';
             if (q.why) html += '<div style="color:rgba(245,245,247,.55);font-size:11px;font-style:italic;">→ ' + q.why + '</div>';
+            if (q.hint) html += '<div style="color:rgba(255,149,0,.8);font-size:11px;">💡 ' + q.hint + '</div>';
             html += '</div>';
           });
           if (qCount > 8) html += '<div style="color:rgba(245,245,247,.45);font-size:11px;">… et ' + (qCount - 8) + ' autres questions.</div>';
@@ -21826,6 +21843,7 @@ window.V2 = {
         h += '<div style="display:grid;grid-template-columns:1fr 220px;gap:12px;padding:8px 12px;border-bottom:1px solid ' + border + ';background:' + bg + ';border-radius:4px;margin-bottom:2px;align-items:center;">';
         h += '<div style="font-size:13px;color:' + labelColor + ';">';
         h += '<div style="font-weight:600;">' + indicator + q.label + (q.unit ? ' <span style="font-size:11px;color:#58a6ff;">(' + q.unit + ')</span>' : '') + '</div>';
+        if (q.hint) h += '<div style="font-size:10px;color:rgba(255,149,0,.75);margin-left:18px;">💡 ' + q.hint + '</div>';
         h += '<div style="font-size:10px;color:rgba(245,245,247,.45);margin-left:18px;">💰 ' + q.impact + '</div>';
         h += '</div>';
         var attrId = 'microQ_' + q.field;
