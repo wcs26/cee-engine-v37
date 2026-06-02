@@ -17,17 +17,35 @@
           "label": "Puissance chauffage zone équipée (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 1
+          "min": 1,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 4000,
-        "zones": ["H1", "H2", "H3", "DOM"],
+        "zones": [
+          "H1",
+          "H2",
+          "H3",
+          "DOM"
+        ],
         "condition": "h sous plafond ≥ 5 m"
       },
       "test_cases": [
-        {"smart": {"P_kW": 50}, "expected": 200000, "desc": "50 kW déstratification = 200k cumac"},
-        {"smart": {"P_kW": 200}, "expected": 800000, "desc": "200 kW = 800k cumac"}
+        {
+          "smart": {
+            "P_kW": 50
+          },
+          "expected": 200000,
+          "desc": "50 kW déstratification = 200k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 200
+          },
+          "expected": 800000,
+          "desc": "200 kW = 800k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA29-1 ATEE",
@@ -43,21 +61,42 @@
           "label": "Surface murs isolés (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
           "label": "Zone climatique (DOM uniquement)",
           "type": "select",
-          "options": ["DOM"]
+          "options": [
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 0, "H2": 0, "H3": 0, "DOM": 270
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 270
       },
       "test_cases": [
-        {"smart": {"surface_m2": 100, "zone": "DOM"}, "expected": 27000, "desc": "100 m² murs DOM = 27k cumac"},
-        {"smart": {"surface_m2": 500, "zone": "DOM"}, "expected": 135000, "desc": "500 m² = 135k cumac"}
+        {
+          "smart": {
+            "surface_m2": 100,
+            "zone": "DOM"
+          },
+          "expected": 27000,
+          "desc": "100 m² murs DOM = 27k cumac"
+        },
+        {
+          "smart": {
+            "surface_m2": 500,
+            "zone": "DOM"
+          },
+          "expected": 135000,
+          "desc": "500 m² = 135k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA13-1 ATEE",
@@ -73,21 +112,42 @@
           "label": "Surface combles/toitures isolées (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
           "label": "Zone climatique (DOM uniquement)",
           "type": "select",
-          "options": ["DOM"]
+          "options": [
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 0, "H2": 0, "H3": 0, "DOM": 110
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 110
       },
       "test_cases": [
-        {"smart": {"surface_m2": 200, "zone": "DOM"}, "expected": 22000, "desc": "200 m² toiture DOM = 22k cumac"},
-        {"smart": {"surface_m2": 1000, "zone": "DOM"}, "expected": 110000, "desc": "1000 m² = 110k cumac"}
+        {
+          "smart": {
+            "surface_m2": 200,
+            "zone": "DOM"
+          },
+          "expected": 22000,
+          "desc": "200 m² toiture DOM = 22k cumac"
+        },
+        {
+          "smart": {
+            "surface_m2": 1000,
+            "zone": "DOM"
+          },
+          "expected": 110000,
+          "desc": "1000 m² = 110k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA13-2 ATEE",
@@ -103,21 +163,45 @@
           "label": "Surface plancher isolée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
           "label": "Zone climatique",
           "type": "select",
-          "options": ["H1", "H2", "H3", "DOM"]
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 21, "H2": 17, "H3": 12, "DOM": 8
+        "H1": 21,
+        "H2": 17,
+        "H3": 12,
+        "DOM": 8
       },
       "test_cases": [
-        {"smart": {"surface_m2": 500, "zone": "H1"}, "expected": 10500, "desc": "500 m² H1 = 10.5k cumac"},
-        {"smart": {"surface_m2": 1000, "zone": "H2"}, "expected": 17000, "desc": "1000 m² H2 = 17k cumac"}
+        {
+          "smart": {
+            "surface_m2": 500,
+            "zone": "H1"
+          },
+          "expected": 10500,
+          "desc": "500 m² H1 = 10.5k cumac"
+        },
+        {
+          "smart": {
+            "surface_m2": 1000,
+            "zone": "H2"
+          },
+          "expected": 17000,
+          "desc": "1000 m² H2 = 17k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA13-3 ATEE",
@@ -148,8 +232,22 @@
         "cap_rule": "P_recup ≤ P_compresseurs"
       },
       "test_cases": [
-        {"smart": {"P_recup_kW": 30, "P_compresseurs_kW": 75}, "expected": 192000, "desc": "30 kW récup compresseur = 192k cumac"},
-        {"smart": {"P_recup_kW": 100, "P_compresseurs_kW": 200}, "expected": 640000, "desc": "100 kW récup = 640k cumac"}
+        {
+          "smart": {
+            "P_recup_kW": 30,
+            "P_compresseurs_kW": 75
+          },
+          "expected": 192000,
+          "desc": "30 kW récup compresseur = 192k cumac"
+        },
+        {
+          "smart": {
+            "P_recup_kW": 100,
+            "P_compresseurs_kW": 200
+          },
+          "expected": 640000,
+          "desc": "100 kW récup = 640k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-3 ATEE",
@@ -166,7 +264,8 @@
           "type": "number",
           "unit": "kW",
           "min": 100,
-          "max": 20000
+          "max": 20000,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
@@ -174,8 +273,20 @@
         "limite_puissance_kW": 20000
       },
       "test_cases": [
-        {"smart": {"P_kW": 1000}, "expected": 550000, "desc": "1 MW brûleur micro-modulant = 550k cumac"},
-        {"smart": {"P_kW": 5000}, "expected": 2750000, "desc": "5 MW = 2.75M cumac"}
+        {
+          "smart": {
+            "P_kW": 1000
+          },
+          "expected": 550000,
+          "desc": "1 MW brûleur micro-modulant = 550k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 5000
+          },
+          "expected": 2750000,
+          "desc": "5 MW = 2.75M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-5 ATEE",
@@ -197,15 +308,38 @@
           "id": "zone",
           "label": "Zone climatique",
           "type": "select",
-          "options": ["H1", "H2", "H3", "DOM"]
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 12400, "H2": 10200, "H3": 7300, "DOM": 4900
+        "H1": 12400,
+        "H2": 10200,
+        "H3": 7300,
+        "DOM": 4900
       },
       "test_cases": [
-        {"smart": {"P_recup_kW": 50, "zone": "H1"}, "expected": 620000, "desc": "50 kW récup fumées H1 = 620k cumac"},
-        {"smart": {"P_recup_kW": 200, "zone": "H2"}, "expected": 2040000, "desc": "200 kW H2 = 2.04M cumac"}
+        {
+          "smart": {
+            "P_recup_kW": 50,
+            "zone": "H1"
+          },
+          "expected": 620000,
+          "desc": "50 kW récup fumées H1 = 620k cumac"
+        },
+        {
+          "smart": {
+            "P_recup_kW": 200,
+            "zone": "H2"
+          },
+          "expected": 2040000,
+          "desc": "200 kW H2 = 2.04M cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-13 ATEE",
@@ -221,16 +355,34 @@
           "label": "Puissance compresseurs froid (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 10400,
-        "zones": ["H1", "H2", "H3", "DOM"]
+        "zones": [
+          "H1",
+          "H2",
+          "H3",
+          "DOM"
+        ]
       },
       "test_cases": [
-        {"smart": {"P_kW": 100}, "expected": 1040000, "desc": "100 kW HP flottante = 1.04M cumac"},
-        {"smart": {"P_kW": 500}, "expected": 5200000, "desc": "500 kW = 5.2M cumac"}
+        {
+          "smart": {
+            "P_kW": 100
+          },
+          "expected": 1040000,
+          "desc": "100 kW HP flottante = 1.04M cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 5200000,
+          "desc": "500 kW = 5.2M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-16 ATEE",
@@ -246,7 +398,8 @@
           "label": "Puissance électrique compresseur BP (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
@@ -254,8 +407,20 @@
         "condition": "Pression de service < 4 bar"
       },
       "test_cases": [
-        {"smart": {"P_kW": 50}, "expected": 965000, "desc": "50 kW compresseur BP = 965k cumac"},
-        {"smart": {"P_kW": 150}, "expected": 2895000, "desc": "150 kW = 2.9M cumac"}
+        {
+          "smart": {
+            "P_kW": 50
+          },
+          "expected": 965000,
+          "desc": "50 kW compresseur BP = 965k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 150
+          },
+          "expected": 2895000,
+          "desc": "150 kW = 2.9M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-20 ATEE",
@@ -271,15 +436,28 @@
           "label": "Puissance équivalente sécheur (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 1
+          "min": 1,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 2300
       },
       "test_cases": [
-        {"smart": {"P_kW": 20}, "expected": 46000, "desc": "20 kW sécheur adsorption = 46k cumac"},
-        {"smart": {"P_kW": 100}, "expected": 230000, "desc": "100 kW = 230k cumac"}
+        {
+          "smart": {
+            "P_kW": 20
+          },
+          "expected": 46000,
+          "desc": "20 kW sécheur adsorption = 46k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 100
+          },
+          "expected": 230000,
+          "desc": "100 kW = 230k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-22 ATEE",
@@ -295,7 +473,8 @@
           "label": "Puissance totale centrale air comprimé (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
@@ -303,8 +482,20 @@
         "condition": "Centrale ≥ 2 compresseurs"
       },
       "test_cases": [
-        {"smart": {"P_kW": 100}, "expected": 56000, "desc": "100 kW centrale = 56k cumac"},
-        {"smart": {"P_kW": 500}, "expected": 280000, "desc": "500 kW = 280k cumac"}
+        {
+          "smart": {
+            "P_kW": 100
+          },
+          "expected": 56000,
+          "desc": "100 kW centrale = 56k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 280000,
+          "desc": "500 kW = 280k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-24 ATEE",
@@ -320,15 +511,28 @@
           "label": "Puissance utile chaudière vapeur (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 100
+          "min": 100,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 70
       },
       "test_cases": [
-        {"smart": {"P_kW": 1000}, "expected": 70000, "desc": "1 MW vapeur traitée = 70k cumac"},
-        {"smart": {"P_kW": 5000}, "expected": 350000, "desc": "5 MW = 350k cumac"}
+        {
+          "smart": {
+            "P_kW": 1000
+          },
+          "expected": 70000,
+          "desc": "1 MW vapeur traitée = 70k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 5000
+          },
+          "expected": 350000,
+          "desc": "5 MW = 350k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-25 ATEE",
@@ -344,15 +548,28 @@
           "label": "Puissance moteur entraîné (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 0.75
+          "min": 0.75,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 6100
       },
       "test_cases": [
-        {"smart": {"P_kW": 11}, "expected": 67100, "desc": "11 kW transmission = 67.1k cumac"},
-        {"smart": {"P_kW": 75}, "expected": 457500, "desc": "75 kW = 457.5k cumac"}
+        {
+          "smart": {
+            "P_kW": 11
+          },
+          "expected": 67100,
+          "desc": "11 kW transmission = 67.1k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 75
+          },
+          "expected": 457500,
+          "desc": "75 kW = 457.5k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-27 ATEE",
@@ -368,15 +585,28 @@
           "label": "Puissance électrique installée presse (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 12000
       },
       "test_cases": [
-        {"smart": {"P_kW": 50}, "expected": 600000, "desc": "50 kW presse électrique = 600k cumac"},
-        {"smart": {"P_kW": 200}, "expected": 2400000, "desc": "200 kW = 2.4M cumac"}
+        {
+          "smart": {
+            "P_kW": 50
+          },
+          "expected": 600000,
+          "desc": "50 kW presse électrique = 600k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 200
+          },
+          "expected": 2400000,
+          "desc": "200 kW = 2.4M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-29 ATEE",
@@ -392,15 +622,28 @@
           "label": "Puissance utile chaudière (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 100
+          "min": 100,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 340
       },
       "test_cases": [
-        {"smart": {"P_kW": 1000}, "expected": 340000, "desc": "1 MW condenseur = 340k cumac"},
-        {"smart": {"P_kW": 3000}, "expected": 1020000, "desc": "3 MW = 1.02M cumac"}
+        {
+          "smart": {
+            "P_kW": 1000
+          },
+          "expected": 340000,
+          "desc": "1 MW condenseur = 340k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 3000
+          },
+          "expected": 1020000,
+          "desc": "3 MW = 1.02M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-30 ATEE",
@@ -416,15 +659,31 @@
           "label": "Surface isolée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         }
       ],
       "official_table": {
-        "H1": 4200, "H2": 4200, "H3": 4200, "DOM": 4200
+        "H1": 4200,
+        "H2": 4200,
+        "H3": 4200,
+        "DOM": 4200
       },
       "test_cases": [
-        {"smart": {"surface_m2": 100}, "expected": 420000, "desc": "100 m² calorifuge = 420k cumac"},
-        {"smart": {"surface_m2": 500}, "expected": 2100000, "desc": "500 m² = 2.1M cumac"}
+        {
+          "smart": {
+            "surface_m2": 100
+          },
+          "expected": 420000,
+          "desc": "100 m² calorifuge = 420k cumac"
+        },
+        {
+          "smart": {
+            "surface_m2": 500
+          },
+          "expected": 2100000,
+          "desc": "500 m² = 2.1M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-31 ATEE",
@@ -441,7 +700,8 @@
           "type": "number",
           "unit": "kW",
           "min": 0.75,
-          "max": 375
+          "max": 375,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
@@ -449,8 +709,20 @@
         "classe": "IE4 IEC 60034-30-1"
       },
       "test_cases": [
-        {"smart": {"P_kW": 11}, "expected": 24200, "desc": "11 kW moteur IE4 = 24.2k cumac"},
-        {"smart": {"P_kW": 75}, "expected": 165000, "desc": "75 kW = 165k cumac"}
+        {
+          "smart": {
+            "P_kW": 11
+          },
+          "expected": 24200,
+          "desc": "11 kW moteur IE4 = 24.2k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 75
+          },
+          "expected": 165000,
+          "desc": "75 kW = 165k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-32 ATEE",
@@ -466,15 +738,28 @@
           "label": "Puissance moteur piloté (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 6100
       },
       "test_cases": [
-        {"smart": {"P_kW": 50}, "expected": 305000, "desc": "50 kW pilotage récup = 305k cumac"},
-        {"smart": {"P_kW": 200}, "expected": 1220000, "desc": "200 kW = 1.22M cumac"}
+        {
+          "smart": {
+            "P_kW": 50
+          },
+          "expected": 305000,
+          "desc": "50 kW pilotage récup = 305k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 200
+          },
+          "expected": 1220000,
+          "desc": "200 kW = 1.22M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-33 ATEE",
@@ -490,15 +775,28 @@
           "label": "Puissance froid groupe (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 9400
       },
       "test_cases": [
-        {"smart": {"P_kW": 100}, "expected": 940000, "desc": "100 kW free-cooling = 940k cumac"},
-        {"smart": {"P_kW": 500}, "expected": 4700000, "desc": "500 kW = 4.7M cumac"}
+        {
+          "smart": {
+            "P_kW": 100
+          },
+          "expected": 940000,
+          "desc": "100 kW free-cooling = 940k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 4700000,
+          "desc": "500 kW = 4.7M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-35 ATEE",
@@ -514,7 +812,8 @@
           "label": "Puissance thermique PAC (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "delta_T",
@@ -539,8 +838,24 @@
         "condition": "PAC valorisant chaleur fatale ≥ 30°C, COP ≥ 3"
       },
       "test_cases": [
-        {"smart": {"P_kW": 100, "delta_T": 30, "heures_an": 6000}, "expected": 1420000, "desc": "100 kW PAC fatale = 1.42M cumac"},
-        {"smart": {"P_kW": 500, "delta_T": 40, "heures_an": 7000}, "expected": 7100000, "desc": "500 kW = 7.1M cumac"}
+        {
+          "smart": {
+            "P_kW": 100,
+            "delta_T": 30,
+            "heures_an": 6000
+          },
+          "expected": 1420000,
+          "desc": "100 kW PAC fatale = 1.42M cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500,
+            "delta_T": 40,
+            "heures_an": 7000
+          },
+          "expected": 7100000,
+          "desc": "500 kW = 7.1M cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-37 ATEE (P6 2026)",
@@ -556,7 +871,8 @@
           "label": "Puissance électrique/air produite (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "T_source",
@@ -580,8 +896,24 @@
         "condition": "ORC ou cycle Brayton sur chaleur fatale > 80°C"
       },
       "test_cases": [
-        {"smart": {"P_kW": 50, "T_source": 200, "heures_an": 7000}, "expected": 600000, "desc": "50 kW ORC = 600k cumac"},
-        {"smart": {"P_kW": 500, "T_source": 300, "heures_an": 8000}, "expected": 6000000, "desc": "500 kW = 6M cumac"}
+        {
+          "smart": {
+            "P_kW": 50,
+            "T_source": 200,
+            "heures_an": 7000
+          },
+          "expected": 600000,
+          "desc": "50 kW ORC = 600k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500,
+            "T_source": 300,
+            "heures_an": 8000
+          },
+          "expected": 6000000,
+          "desc": "500 kW = 6M cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-38 ATEE (P6 2026)",
@@ -597,7 +929,8 @@
           "label": "Puissance thermique stockée (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "capacite_kWh",
@@ -621,8 +954,24 @@
         "condition": "Stockage chaleur fatale ≥ 100 kWh, valorisé hors période production"
       },
       "test_cases": [
-        {"smart": {"P_kW": 50, "capacite_kWh": 1000, "heures_an": 4000}, "expected": 710000, "desc": "50 kW stockage fatal = 710k cumac"},
-        {"smart": {"P_kW": 200, "capacite_kWh": 5000, "heures_an": 5000}, "expected": 2840000, "desc": "200 kW = 2.84M cumac"}
+        {
+          "smart": {
+            "P_kW": 50,
+            "capacite_kWh": 1000,
+            "heures_an": 4000
+          },
+          "expected": 710000,
+          "desc": "50 kW stockage fatal = 710k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 200,
+            "capacite_kWh": 5000,
+            "heures_an": 5000
+          },
+          "expected": 2840000,
+          "desc": "200 kW = 2.84M cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-39 ATEE (P6 2026)",
@@ -645,8 +994,20 @@
         "forfait_kWhc_par_L_min": 30
       },
       "test_cases": [
-        {"smart": {"debit_L_min": 1000}, "expected": 30000, "desc": "1000 L/min mise veille = 30k cumac"},
-        {"smart": {"debit_L_min": 5000}, "expected": 150000, "desc": "5000 L/min = 150k cumac"}
+        {
+          "smart": {
+            "debit_L_min": 1000
+          },
+          "expected": 30000,
+          "desc": "1000 L/min mise veille = 30k cumac"
+        },
+        {
+          "smart": {
+            "debit_L_min": 5000
+          },
+          "expected": 150000,
+          "desc": "5000 L/min = 150k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-40 ATEE",
@@ -662,7 +1023,8 @@
           "label": "Puissance utile four (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 100
+          "min": 100,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
@@ -670,8 +1032,20 @@
         "condition": "Four industriel T° > 600°C, brûleur régénératif/récupératif"
       },
       "test_cases": [
-        {"smart": {"P_kW": 500}, "expected": 6000000, "desc": "500 kW four régénératif = 6M cumac"},
-        {"smart": {"P_kW": 2000}, "expected": 24000000, "desc": "2 MW = 24M cumac"}
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 6000000,
+          "desc": "500 kW four régénératif = 6M cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 2000
+          },
+          "expected": 24000000,
+          "desc": "2 MW = 24M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-18 ATEE",
@@ -687,15 +1061,31 @@
           "label": "Surface conduits lumière installés (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 0.5
+          "min": 0.5,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         }
       ],
       "official_table": {
-        "H1": 60000, "H2": 60000, "H3": 60000, "DOM": 60000
+        "H1": 60000,
+        "H2": 60000,
+        "H3": 60000,
+        "DOM": 60000
       },
       "test_cases": [
-        {"smart": {"surface_m2": 5}, "expected": 300000, "desc": "5 m² conduits = 300k cumac"},
-        {"smart": {"surface_m2": 20}, "expected": 1200000, "desc": "20 m² = 1.2M cumac"}
+        {
+          "smart": {
+            "surface_m2": 5
+          },
+          "expected": 300000,
+          "desc": "5 m² conduits = 300k cumac"
+        },
+        {
+          "smart": {
+            "surface_m2": 20
+          },
+          "expected": 1200000,
+          "desc": "20 m² = 1.2M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA29-14 ATEE",
@@ -711,21 +1101,45 @@
           "label": "Puissance radiants installés (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "zone",
           "label": "Zone climatique",
           "type": "select",
-          "options": ["H1", "H2", "H3", "DOM"]
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 1200, "H2": 980, "H3": 680, "DOM": 450
+        "H1": 1200,
+        "H2": 980,
+        "H3": 680,
+        "DOM": 450
       },
       "test_cases": [
-        {"smart": {"P_kW": 50, "zone": "H1"}, "expected": 60000, "desc": "50 kW radiants H1 = 60k cumac"},
-        {"smart": {"P_kW": 200, "zone": "H2"}, "expected": 196000, "desc": "200 kW H2 = 196k cumac"}
+        {
+          "smart": {
+            "P_kW": 50,
+            "zone": "H1"
+          },
+          "expected": 60000,
+          "desc": "50 kW radiants H1 = 60k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 200,
+            "zone": "H2"
+          },
+          "expected": 196000,
+          "desc": "200 kW H2 = 196k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA29-17 ATEE",
@@ -742,21 +1156,45 @@
           "type": "number",
           "unit": "kW",
           "min": 50,
-          "max": 20000
+          "max": 20000,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "zone",
           "label": "Zone climatique",
           "type": "select",
-          "options": ["H1", "H2", "H3", "DOM"]
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 175, "H2": 150, "H3": 120, "DOM": 90
+        "H1": 175,
+        "H2": 150,
+        "H3": 120,
+        "DOM": 90
       },
       "test_cases": [
-        {"smart": {"P_kW": 1000, "zone": "H1"}, "expected": 175000, "desc": "1 MW micro-modulant condensation H1 = 175k cumac"},
-        {"smart": {"P_kW": 5000, "zone": "H2"}, "expected": 750000, "desc": "5 MW H2 = 750k cumac"}
+        {
+          "smart": {
+            "P_kW": 1000,
+            "zone": "H1"
+          },
+          "expected": 175000,
+          "desc": "1 MW micro-modulant condensation H1 = 175k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 5000,
+            "zone": "H2"
+          },
+          "expected": 750000,
+          "desc": "5 MW H2 = 750k cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-6 ATEE",
@@ -772,15 +1210,28 @@
           "label": "Puissance électrique totale compresseurs (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 3600
       },
       "test_cases": [
-        {"smart": {"P_kW": 100}, "expected": 360000, "desc": "100 kW compresseurs détection fuites = 360k cumac"},
-        {"smart": {"P_kW": 500}, "expected": 1800000, "desc": "500 kW = 1.8M cumac"}
+        {
+          "smart": {
+            "P_kW": 100
+          },
+          "expected": 360000,
+          "desc": "100 kW compresseurs détection fuites = 360k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 1800000,
+          "desc": "500 kW = 1.8M cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-8 ATEE",
@@ -796,21 +1247,45 @@
           "label": "Puissance froid installée (kW froid)",
           "type": "number",
           "unit": "kW froid",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "zone",
           "label": "Zone climatique",
           "type": "select",
-          "options": ["H1", "H2", "H3", "DOM"]
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ],
       "official_table": {
-        "H1": 4200, "H2": 3800, "H3": 3200, "DOM": 2600
+        "H1": 4200,
+        "H2": 3800,
+        "H3": 3200,
+        "DOM": 2600
       },
       "test_cases": [
-        {"smart": {"P_kW": 100, "zone": "H1"}, "expected": 420000, "desc": "100 kW froid H1 = 420k cumac"},
-        {"smart": {"P_kW": 500, "zone": "H2"}, "expected": 1900000, "desc": "500 kW H2 = 1.9M cumac"}
+        {
+          "smart": {
+            "P_kW": 100,
+            "zone": "H1"
+          },
+          "expected": 420000,
+          "desc": "100 kW froid H1 = 420k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 500,
+            "zone": "H2"
+          },
+          "expected": 1900000,
+          "desc": "500 kW H2 = 1.9M cumac"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA22-9 ATEE",
@@ -826,15 +1301,28 @@
           "label": "Puissance totale site mesurée (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 50
+          "min": 50,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ],
       "official_table": {
         "forfait_kWhc_par_kW": 330
       },
       "test_cases": [
-        {"smart": {"P_kW": 500}, "expected": 165000, "desc": "500 kW mesurage IPE = 165k cumac"},
-        {"smart": {"P_kW": 2000}, "expected": 660000, "desc": "2 MW = 660k cumac"}
+        {
+          "smart": {
+            "P_kW": 500
+          },
+          "expected": 165000,
+          "desc": "500 kW mesurage IPE = 165k cumac"
+        },
+        {
+          "smart": {
+            "P_kW": 2000
+          },
+          "expected": 660000,
+          "desc": "2 MW = 660k cumac"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-34 ATEE",

@@ -8528,16 +8528,17 @@
               var spec = inputsCatalog[ref];
               if (!spec || !spec.inputs) return;
               spec.inputs.forEach(function(inp) {
-                if (alreadyAsked.has(inp.id)) return;
-                alreadyAsked.add(inp.id);
+                var inpId = inp.id || inp.name;
+                if (!inpId || alreadyAsked.has(inpId)) return;
+                alreadyAsked.add(inpId);
                 var defVal = inp.default || '';
                 // Estimations intelligentes
-                if (!defVal && inp.id === 'P_chauffage_kW' && surfCalc) defVal = Math.max(5, Math.round(surfCalc * 0.05)); // 50 W/m² typique industrie
-                if (!defVal && inp.id === 'hauteur_sous_plafond' && surfCalc) defVal = surfCalc > 2000 ? 8 : surfCalc > 1000 ? 6 : 3;
+                if (!defVal && inpId === 'P_chauffage_kW' && surfCalc) defVal = Math.max(5, Math.round(surfCalc * 0.05)); // 50 W/m² typique industrie
+                if (!defVal && inpId === 'hauteur_sous_plafond' && surfCalc) defVal = surfCalc > 2000 ? 8 : surfCalc > 1000 ? 6 : 3;
                 if (!defVal && inp.estimate_from === 'surface * 30' && surfCalc) defVal = Math.round(surfCalc * 30);
                 smartQuestions.push({
                   q: '[' + ref + '] ' + inp.label,
-                  field: inp.id, type: inp.type || 'number',
+                  field: inpId, type: inp.type || 'number',
                   defaut: defVal,
                   options: inp.options || null,
                   hint: inp.hint || null,
@@ -22039,7 +22040,8 @@ window.V2 = {
     var inputsByField = {};
     refsWithInputs.forEach(ref => {
       cache.fiches[ref].inputs.forEach(inp => {
-        var fid = inp.id;
+        var fid = inp.id || inp.name;
+        if (!fid) return;
         if (!inputsByField[fid]) {
           inputsByField[fid] = { input: inp, refs: [] };
         }

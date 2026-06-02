@@ -12,14 +12,58 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par unité installée selon zone climatique (H1/H2/H3/DOM). Surface capteurs ≥ 2 m² requise; CESI certifié SolarKeymark.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de CESI installés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de CESI installés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 18500, "H2": 21000, "H3": 24200, "DOM": 29000},
+      "official_table": {
+        "H1": 18500,
+        "H2": 21000,
+        "H3": 24200,
+        "DOM": 29000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 18500, "desc": "1 CESI zone H1"},
-        {"smart": {"zone": "H2", "qty": 2}, "expected": 42000, "desc": "2 CESI zone H2"},
-        {"smart": {"zone": "DOM", "qty": 1}, "expected": 29000, "desc": "1 CESI DOM"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 18500,
+          "desc": "1 CESI zone H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 2
+          },
+          "expected": 42000,
+          "desc": "2 CESI zone H2"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 1
+          },
+          "expected": 29000,
+          "desc": "1 CESI DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA29-1 ATEE BAR-TH-101",
@@ -30,13 +74,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par logement chauffé par la chaufferie collective équipée, selon zone climatique.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H1"},
-        {"id": "qty", "label": "Nombre de logements", "type": "number", "default": 30}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H1",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements",
+          "type": "number",
+          "default": 30,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 1380, "H2": 1130, "H3": 810, "DOM": 540},
+      "official_table": {
+        "H1": 1380,
+        "H2": 1130,
+        "H3": 810,
+        "DOM": 540
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 30}, "expected": 41400, "desc": "30 logements H1"},
-        {"smart": {"zone": "H2", "qty": 50}, "expected": 56500, "desc": "50 logements H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 30
+          },
+          "expected": 41400,
+          "desc": "30 logements H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 50
+          },
+          "expected": 56500,
+          "desc": "50 logements H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA15-1 ATEE BAR-TH-123",
@@ -47,13 +128,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par chaudière condensation installée selon zone (logement individuel). ETAS ≥ 92%.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de chaudières", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de chaudières",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 27700, "H2": 22700, "H3": 16300, "DOM": 10900},
+      "official_table": {
+        "H1": 27700,
+        "H2": 22700,
+        "H3": 16300,
+        "DOM": 10900
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 27700, "desc": "1 chaudière H1"},
-        {"smart": {"zone": "H2", "qty": 1}, "expected": 22700, "desc": "1 chaudière H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 27700,
+          "desc": "1 chaudière H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 1
+          },
+          "expected": 22700,
+          "desc": "1 chaudière H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA39-2 ATEE BAR-TH-124",
@@ -64,17 +182,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par logement équipé selon zone × type bâtiment (maison individuelle / immeuble collectif). Valeurs maison plus élevées que collectif.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison", "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."},
-        {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 10400, "H2": 8400, "H3": 6200, "DOM": 4100},
-        "appartement": {"H1": 4900, "H2": 4000, "H3": 2900, "DOM": 1900}
+        "maison": {
+          "H1": 10400,
+          "H2": 8400,
+          "H3": 6200,
+          "DOM": 4100
+        },
+        "appartement": {
+          "H1": 4900,
+          "H2": 4000,
+          "H3": 2900,
+          "DOM": 1900
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 10400, "desc": "VMC DF maison H1"},
-        {"smart": {"zone": "H2", "type_logement": "appartement", "qty": 10}, "expected": 40000, "desc": "10 appts VMC DF H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 10400,
+          "desc": "VMC DF maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "type_logement": "appartement",
+            "qty": 10
+          },
+          "expected": 40000,
+          "desc": "10 appts VMC DF H2"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA34-2 ATEE BAR-TH-125",
@@ -85,17 +257,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par logement équipé VMC SF hygro-B selon zone × type logement (maison/appartement).",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
-        {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 9100, "H2": 7400, "H3": 5500, "DOM": 3600},
-        "appartement": {"H1": 4300, "H2": 3500, "H3": 2600, "DOM": 1700}
+        "maison": {
+          "H1": 9100,
+          "H2": 7400,
+          "H3": 5500,
+          "DOM": 3600
+        },
+        "appartement": {
+          "H1": 4300,
+          "H2": 3500,
+          "H3": 2600,
+          "DOM": 1700
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 9100, "desc": "VMC SF hygro maison H1"},
-        {"smart": {"zone": "H3", "type_logement": "appartement", "qty": 20}, "expected": 52000, "desc": "20 appts H3"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 9100,
+          "desc": "VMC SF hygro maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H3",
+            "type_logement": "appartement",
+            "qty": 20
+          },
+          "expected": 52000,
+          "desc": "20 appts H3"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA21-2 ATEE BAR-TH-127",
@@ -106,13 +332,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par PAC air/air installée en résidentiel selon zone. SCOP ≥ 3,9.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de PAC installées", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de PAC installées",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 13200, "H2": 10800, "H3": 7700, "DOM": 5100},
+      "official_table": {
+        "H1": 13200,
+        "H2": 10800,
+        "H3": 7700,
+        "DOM": 5100
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 13200, "desc": "1 PAC air/air H1"},
-        {"smart": {"zone": "H2", "qty": 2}, "expected": 21600, "desc": "2 PAC air/air H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 13200,
+          "desc": "1 PAC air/air H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 2
+          },
+          "expected": 21600,
+          "desc": "2 PAC air/air H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA17-2 ATEE BAR-TH-129",
@@ -123,13 +386,47 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par climatiseur performant DOM uniquement. Classe A+++. SEER ≥ 8,5.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["DOM"], "default": "DOM"},
-        {"id": "qty", "label": "Nombre de climatiseurs", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "DOM"
+          ],
+          "default": "DOM",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de climatiseurs",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 0, "H2": 0, "H3": 0, "DOM": 3800},
+      "official_table": {
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 3800
+      },
       "test_cases": [
-        {"smart": {"zone": "DOM", "qty": 1}, "expected": 3800, "desc": "1 climatiseur DOM"},
-        {"smart": {"zone": "DOM", "qty": 5}, "expected": 19000, "desc": "5 climatiseurs DOM"}
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 1
+          },
+          "expected": 3800,
+          "desc": "1 climatiseur DOM"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 5
+          },
+          "expected": 19000,
+          "desc": "5 climatiseurs DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA13-1 ATEE BAR-TH-141",
@@ -140,17 +437,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par logement équipé ventilation hybride hygro selon zone × type logement.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
-        {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 10400, "H2": 8400, "H3": 6200, "DOM": 4100},
-        "appartement": {"H1": 4900, "H2": 4000, "H3": 2900, "DOM": 1900}
+        "maison": {
+          "H1": 10400,
+          "H2": 8400,
+          "H3": 6200,
+          "DOM": 4100
+        },
+        "appartement": {
+          "H1": 4900,
+          "H2": 4000,
+          "H3": 2900,
+          "DOM": 1900
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 10400, "desc": "VMC hybride maison H1"},
-        {"smart": {"zone": "H2", "type_logement": "appartement", "qty": 5}, "expected": 20000, "desc": "5 appts VMC hybride H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 10400,
+          "desc": "VMC hybride maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "type_logement": "appartement",
+            "qty": 5
+          },
+          "expected": 20000,
+          "desc": "5 appts VMC hybride H2"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA8-1 ATEE BAR-TH-155",
@@ -161,13 +512,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par émetteur électrique installé (radiateur connecté avec régulation avancée) selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre d'émetteurs installés", "type": "number", "default": 5}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre d'émetteurs installés",
+          "type": "number",
+          "default": 5,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 3300, "H2": 2700, "H3": 1900, "DOM": 1300},
+      "official_table": {
+        "H1": 3300,
+        "H2": 2700,
+        "H3": 1900,
+        "DOM": 1300
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 5}, "expected": 16500, "desc": "5 émetteurs H1"},
-        {"smart": {"zone": "H2", "qty": 8}, "expected": 21600, "desc": "8 émetteurs H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 5
+          },
+          "expected": 16500,
+          "desc": "5 émetteurs H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 8
+          },
+          "expected": 21600,
+          "desc": "8 émetteurs H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA9-1 ATEE BAR-TH-158",
@@ -178,13 +566,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par PAC hybride installée selon zone. Système combiné PAC + chaudière condensation gaz.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de PAC hybrides installées", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de PAC hybrides installées",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 68000, "H2": 56000, "H3": 37000, "DOM": 25000},
+      "official_table": {
+        "H1": 68000,
+        "H2": 56000,
+        "H3": 37000,
+        "DOM": 25000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 68000, "desc": "1 PAC hybride H1"},
-        {"smart": {"zone": "H2", "qty": 1}, "expected": 56000, "desc": "1 PAC hybride H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 68000,
+          "desc": "1 PAC hybride H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 1
+          },
+          "expected": 56000,
+          "desc": "1 PAC hybride H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA22-2 ATEE BAR-TH-159",
@@ -195,13 +620,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par point singulier isolé (vanne, robinet, bride, échangeur) sur réseau hydraulique de chauffage/ECS collectif.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de points singuliers isolés", "type": "number", "default": 10}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de points singuliers isolés",
+          "type": "number",
+          "default": 10,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 2400, "H2": 2000, "H3": 1400, "DOM": 900},
+      "official_table": {
+        "H1": 2400,
+        "H2": 2000,
+        "H3": 1400,
+        "DOM": 900
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 10}, "expected": 24000, "desc": "10 points H1"},
-        {"smart": {"zone": "H2", "qty": 25}, "expected": 50000, "desc": "25 points H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 10
+          },
+          "expected": 24000,
+          "desc": "10 points H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 25
+          },
+          "expected": 50000,
+          "desc": "25 points H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA10-1 ATEE BAR-TH-161",
@@ -212,13 +674,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² de capteurs PVT installés selon zone. Surface utile capteurs.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Surface capteurs PVT (m²)", "type": "number", "default": 10}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface capteurs PVT (m²)",
+          "type": "number",
+          "default": 10,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 2600, "H2": 2100, "H3": 1500, "DOM": 1000},
+      "official_table": {
+        "H1": 2600,
+        "H2": 2100,
+        "H3": 1500,
+        "DOM": 1000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 10}, "expected": 26000, "desc": "10 m² PVT H1"},
-        {"smart": {"zone": "H2", "qty": 15}, "expected": 31500, "desc": "15 m² PVT H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 10
+          },
+          "expected": 26000,
+          "desc": "10 m² PVT H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 15
+          },
+          "expected": 31500,
+          "desc": "15 m² PVT H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA5-1 ATEE BAR-TH-162",
@@ -229,13 +728,50 @@
       "model_type": "forfait_legacy",
       "formula_summary": "Calcul complexe basé sur économies d'énergie réalisées (kWh/m²/an avant-après) × surface habitable. Bonus selon % réduction. Audit énergétique obligatoire. Différencié par énergie chauffage initiale.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de logements rénovés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements rénovés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 140000, "H2": 114000, "H3": 82000, "DOM": 55000},
+      "official_table": {
+        "H1": 140000,
+        "H2": 114000,
+        "H3": 82000,
+        "DOM": 55000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 140000, "desc": "1 maison rénovée globalement H1 (forfait moyen)"},
-        {"smart": {"zone": "H2", "qty": 1}, "expected": 114000, "desc": "1 maison H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 140000,
+          "desc": "1 maison rénovée globalement H1 (forfait moyen)"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 1
+          },
+          "expected": 114000,
+          "desc": "1 maison H2"
+        }
       ],
       "difficulty": "V39",
       "pdf_source": "vA46-2 ATEE BAR-TH-164",
@@ -246,13 +782,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par kW de puissance chaudière biomasse collective installée selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H1"},
-        {"id": "qty", "label": "Puissance chaudière (kW)", "type": "number", "default": 100}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H1",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Puissance chaudière (kW)",
+          "type": "number",
+          "default": 100,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 5400, "H2": 4400, "H3": 3200, "DOM": 2100},
+      "official_table": {
+        "H1": 5400,
+        "H2": 4400,
+        "H3": 3200,
+        "DOM": 2100
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 100}, "expected": 540000, "desc": "100 kW biomasse H1"},
-        {"smart": {"zone": "H2", "qty": 200}, "expected": 880000, "desc": "200 kW biomasse H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 100
+          },
+          "expected": 540000,
+          "desc": "100 kW biomasse H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 200
+          },
+          "expected": 880000,
+          "desc": "200 kW biomasse H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA12-2 ATEE BAR-TH-165",
@@ -263,13 +836,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² de capteurs solaires thermiques collectifs installés selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Surface capteurs (m²)", "type": "number", "default": 20}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface capteurs (m²)",
+          "type": "number",
+          "default": 20,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 2800, "H2": 2300, "H3": 1600, "DOM": 1100},
+      "official_table": {
+        "H1": 2800,
+        "H2": 2300,
+        "H3": 1600,
+        "DOM": 1100
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 20}, "expected": 56000, "desc": "20 m² solaire collectif H1"},
-        {"smart": {"zone": "DOM", "qty": 50}, "expected": 55000, "desc": "50 m² DOM"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 20
+          },
+          "expected": 56000,
+          "desc": "20 m² solaire collectif H1"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 50
+          },
+          "expected": 55000,
+          "desc": "50 m² DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA8-1 ATEE BAR-TH-168",
@@ -280,13 +890,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par kW de puissance PAC collective air/eau ECS installée selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Puissance PAC (kW)", "type": "number", "default": 50}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Puissance PAC (kW)",
+          "type": "number",
+          "default": 50,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 12100, "H2": 9900, "H3": 7100, "DOM": 4700},
+      "official_table": {
+        "H1": 12100,
+        "H2": 9900,
+        "H3": 7100,
+        "DOM": 4700
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 50}, "expected": 605000, "desc": "50 kW PAC ECS H1"},
-        {"smart": {"zone": "H2", "qty": 100}, "expected": 990000, "desc": "100 kW H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 50
+          },
+          "expected": 605000,
+          "desc": "50 kW PAC ECS H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 100
+          },
+          "expected": 990000,
+          "desc": "100 kW H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA6-1 ATEE BAR-TH-169",
@@ -297,13 +944,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par kW de puissance récupérée sur serveurs (datacenter résidentiel/tertiaire). Indépendant de la zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Puissance récupérée (kW)", "type": "number", "default": 10}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Puissance récupérée (kW)",
+          "type": "number",
+          "default": 10,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 18000, "H2": 18000, "H3": 18000, "DOM": 18000},
+      "official_table": {
+        "H1": 18000,
+        "H2": 18000,
+        "H3": 18000,
+        "DOM": 18000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 10}, "expected": 180000, "desc": "10 kW récup H1"},
-        {"smart": {"zone": "H2", "qty": 25}, "expected": 450000, "desc": "25 kW récup"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 10
+          },
+          "expected": 180000,
+          "desc": "10 kW récup H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 25
+          },
+          "expected": 450000,
+          "desc": "25 kW récup"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA3-1 ATEE BAR-TH-170",
@@ -314,17 +998,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par PAC air/eau installée selon zone × type logement (maison/appartement).",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
-        {"id": "qty", "label": "Nombre de PAC installées", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de PAC installées",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 68000, "H2": 56000, "H3": 37000, "DOM": 25000},
-        "appartement": {"H1": 32000, "H2": 26000, "H3": 17000, "DOM": 12000}
+        "maison": {
+          "H1": 68000,
+          "H2": 56000,
+          "H3": 37000,
+          "DOM": 25000
+        },
+        "appartement": {
+          "H1": 32000,
+          "H2": 26000,
+          "H3": 17000,
+          "DOM": 12000
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 68000, "desc": "1 PAC air/eau maison H1"},
-        {"smart": {"zone": "H2", "type_logement": "appartement", "qty": 5}, "expected": 130000, "desc": "5 PAC air/eau appts H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 68000,
+          "desc": "1 PAC air/eau maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "type_logement": "appartement",
+            "qty": 5
+          },
+          "expected": 130000,
+          "desc": "5 PAC air/eau appts H2"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA61-1 ATEE BAR-TH-171",
@@ -335,17 +1073,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par PAC géothermique eau/eau ou sol/eau selon zone × type logement.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
-        {"id": "qty", "label": "Nombre de PAC installées", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de PAC installées",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 93000, "H2": 77000, "H3": 51000, "DOM": 34000},
-        "appartement": {"H1": 44000, "H2": 36000, "H3": 24000, "DOM": 16000}
+        "maison": {
+          "H1": 93000,
+          "H2": 77000,
+          "H3": 51000,
+          "DOM": 34000
+        },
+        "appartement": {
+          "H1": 44000,
+          "H2": 36000,
+          "H3": 24000,
+          "DOM": 16000
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 93000, "desc": "1 PAC géo maison H1"},
-        {"smart": {"zone": "H2", "type_logement": "maison", "qty": 1}, "expected": 77000, "desc": "1 PAC géo maison H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 93000,
+          "desc": "1 PAC géo maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 77000,
+          "desc": "1 PAC géo maison H2"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA28-1 ATEE BAR-TH-172",
@@ -356,13 +1148,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par logement équipé d'un système de régulation pièce par pièce (thermostat connecté multi-zones).",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 21600, "H2": 17800, "H3": 11800, "DOM": 7900},
+      "official_table": {
+        "H1": 21600,
+        "H2": 17800,
+        "H3": 11800,
+        "DOM": 7900
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 21600, "desc": "1 logement régulation H1"},
-        {"smart": {"zone": "H2", "qty": 3}, "expected": 53400, "desc": "3 logements H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 21600,
+          "desc": "1 logement régulation H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 3
+          },
+          "expected": 53400,
+          "desc": "3 logements H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA4-1 ATEE BAR-TH-173",
@@ -373,13 +1202,50 @@
       "model_type": "forfait_legacy",
       "formula_summary": "Calcul basé sur sauts de classe énergétique DPE (≥2 sauts requis). Bonus selon nombre de classes gagnées. Audit énergétique + accompagnement Mon Accompagnateur Rénov' obligatoire.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de maisons rénovées", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de maisons rénovées",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 460000, "H2": 376000, "H3": 271000, "DOM": 180000},
+      "official_table": {
+        "H1": 460000,
+        "H2": 376000,
+        "H3": 271000,
+        "DOM": 180000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 460000, "desc": "1 maison rénovation ampleur H1 (forfait moyen)"},
-        {"smart": {"zone": "H2", "qty": 1}, "expected": 376000, "desc": "1 maison H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 460000,
+          "desc": "1 maison rénovation ampleur H1 (forfait moyen)"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 1
+          },
+          "expected": 376000,
+          "desc": "1 maison H2"
+        }
       ],
       "difficulty": "V39",
       "pdf_source": "vA20-2 ATEE BAR-TH-174",
@@ -390,13 +1256,50 @@
       "model_type": "forfait_legacy",
       "formula_summary": "Calcul basé sur sauts de classe DPE (≥2 sauts) pour appartement individuel en copropriété. Bonus selon classes gagnées + audit + MAR.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre d'appartements rénovés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre d'appartements rénovés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 350000, "H2": 286000, "H3": 206000, "DOM": 137000},
+      "official_table": {
+        "H1": 350000,
+        "H2": 286000,
+        "H3": 206000,
+        "DOM": 137000
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 350000, "desc": "1 appt rénovation ampleur H1 (forfait moyen)"},
-        {"smart": {"zone": "H2", "qty": 1}, "expected": 286000, "desc": "1 appt H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 350000,
+          "desc": "1 appt rénovation ampleur H1 (forfait moyen)"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 1
+          },
+          "expected": 286000,
+          "desc": "1 appt H2"
+        }
       ],
       "difficulty": "V39",
       "pdf_source": "vA12-1 ATEE BAR-TH-175",
@@ -407,13 +1310,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par chauffe-eau électrique équipé d'une régulation programmable selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de chauffe-eau équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de chauffe-eau équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 3100, "H2": 2500, "H3": 1800, "DOM": 1200},
+      "official_table": {
+        "H1": 3100,
+        "H2": 2500,
+        "H3": 1800,
+        "DOM": 1200
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 3100, "desc": "1 régul CE Joule H1"},
-        {"smart": {"zone": "H2", "qty": 5}, "expected": 12500, "desc": "5 régul H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 3100,
+          "desc": "1 régul CE Joule H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 5
+          },
+          "expected": 12500,
+          "desc": "5 régul H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA2-1 ATEE BAR-TH-176",
@@ -424,13 +1364,50 @@
       "model_type": "forfait_legacy",
       "formula_summary": "Calcul par logement basé sur économies réalisées (gain Cep ≥ 35%) × surface. Audit énergétique obligatoire. Bonus selon % gain.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H1"},
-        {"id": "qty", "label": "Nombre de logements collectifs rénovés", "type": "number", "default": 30}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H1",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements collectifs rénovés",
+          "type": "number",
+          "default": 30,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 2100, "H2": 2100, "H3": 2100, "DOM": 1400},
+      "official_table": {
+        "H1": 2100,
+        "H2": 2100,
+        "H3": 2100,
+        "DOM": 1400
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 30}, "expected": 63000, "desc": "30 logements collectifs rénovés H1 (forfait moyen)"},
-        {"smart": {"zone": "DOM", "qty": 50}, "expected": 70000, "desc": "50 logts DOM"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 30
+          },
+          "expected": 63000,
+          "desc": "30 logements collectifs rénovés H1 (forfait moyen)"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 50
+          },
+          "expected": 70000,
+          "desc": "50 logts DOM"
+        }
       ],
       "difficulty": "V39",
       "pdf_source": "vA9-1 ATEE BAR-TH-177",
@@ -441,17 +1418,71 @@
       "model_type": "absolute_per_zone_qty_factor",
       "formula_summary": "Forfait par système géothermique installé (sondes verticales) selon zone × type logement.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "type_logement", "label": "Type logement", "type": "select", "options": ["maison", "appartement"], "default": "maison"},
-        {"id": "qty", "label": "Nombre de systèmes installés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "type_logement",
+          "label": "Type logement",
+          "type": "select",
+          "options": [
+            "maison",
+            "appartement"
+          ],
+          "default": "maison",
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de systèmes installés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
       "official_table": {
-        "maison": {"H1": 72000, "H2": 59000, "H3": 42000, "DOM": 28000},
-        "appartement": {"H1": 34000, "H2": 28000, "H3": 20000, "DOM": 13000}
+        "maison": {
+          "H1": 72000,
+          "H2": 59000,
+          "H3": 42000,
+          "DOM": 28000
+        },
+        "appartement": {
+          "H1": 34000,
+          "H2": 28000,
+          "H3": 20000,
+          "DOM": 13000
+        }
       },
       "test_cases": [
-        {"smart": {"zone": "H1", "type_logement": "maison", "qty": 1}, "expected": 72000, "desc": "1 géo maison H1"},
-        {"smart": {"zone": "H2", "type_logement": "maison", "qty": 1}, "expected": 59000, "desc": "1 géo maison H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 72000,
+          "desc": "1 géo maison H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "type_logement": "maison",
+            "qty": 1
+          },
+          "expected": 59000,
+          "desc": "1 géo maison H2"
+        }
       ],
       "difficulty": "moyen",
       "pdf_source": "vA4-1 ATEE BAR-TH-178",
@@ -462,13 +1493,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par kW de puissance PAC collective air/eau (chauffage/ECS bâtiment collectif) selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Puissance PAC (kW)", "type": "number", "default": 100}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Puissance PAC (kW)",
+          "type": "number",
+          "default": 100,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 5400, "H2": 4400, "H3": 3200, "DOM": 2100},
+      "official_table": {
+        "H1": 5400,
+        "H2": 4400,
+        "H3": 3200,
+        "DOM": 2100
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 100}, "expected": 540000, "desc": "100 kW PAC collective air/eau H1"},
-        {"smart": {"zone": "H2", "qty": 200}, "expected": 880000, "desc": "200 kW H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 100
+          },
+          "expected": 540000,
+          "desc": "100 kW PAC collective air/eau H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 200
+          },
+          "expected": 880000,
+          "desc": "200 kW H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA3-1 ATEE BAR-TH-179",
@@ -479,13 +1547,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par kW de puissance PAC collective eau/eau ou géothermique sol/eau (collectif) selon zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Puissance PAC (kW)", "type": "number", "default": 100}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Puissance PAC (kW)",
+          "type": "number",
+          "default": 100,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 6500, "H2": 5300, "H3": 3800, "DOM": 2500},
+      "official_table": {
+        "H1": 6500,
+        "H2": 5300,
+        "H3": 3800,
+        "DOM": 2500
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 100}, "expected": 650000, "desc": "100 kW PAC géo collective H1"},
-        {"smart": {"zone": "H2", "qty": 200}, "expected": 1060000, "desc": "200 kW H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 100
+          },
+          "expected": 650000,
+          "desc": "100 kW PAC géo collective H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 200
+          },
+          "expected": 1060000,
+          "desc": "200 kW H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA3-1 ATEE BAR-TH-180",
@@ -496,13 +1601,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par logement équipé d'un système d'affichage en temps réel des consommations.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de logements équipés", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements équipés",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 1460, "H2": 1190, "H3": 860, "DOM": 570},
+      "official_table": {
+        "H1": 1460,
+        "H2": 1190,
+        "H3": 860,
+        "DOM": 570
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 1460, "desc": "1 logement affichage H1"},
-        {"smart": {"zone": "H2", "qty": 50}, "expected": 59500, "desc": "50 logts H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 1460,
+          "desc": "1 logement affichage H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 50
+          },
+          "expected": 59500,
+          "desc": "50 logts H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA3-1 ATEE BAR-EQ-115",
@@ -513,13 +1655,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par logement couvert par un CPE services. Engagement contractuel sur économies mesurées.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de logements", "type": "number", "default": 30}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements",
+          "type": "number",
+          "default": 30,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 7200, "H2": 5900, "H3": 4200, "DOM": 2800},
+      "official_table": {
+        "H1": 7200,
+        "H2": 5900,
+        "H3": 4200,
+        "DOM": 2800
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 30}, "expected": 216000, "desc": "30 logements CPE H1"},
-        {"smart": {"zone": "H2", "qty": 50}, "expected": 295000, "desc": "50 logements H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 30
+          },
+          "expected": 216000,
+          "desc": "30 logements CPE H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 50
+          },
+          "expected": 295000,
+          "desc": "50 logements H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA2-1 ATEE BAR-SE-105",
@@ -530,13 +1709,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par logement bénéficiaire du service de suivi (durée minimale 3 ans).",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de logements suivis", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de logements suivis",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 810, "H2": 660, "H3": 470, "DOM": 320},
+      "official_table": {
+        "H1": 810,
+        "H2": 660,
+        "H3": 470,
+        "DOM": 320
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 810, "desc": "1 logement suivi H1"},
-        {"smart": {"zone": "H2", "qty": 100}, "expected": 66000, "desc": "100 logts H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 810,
+          "desc": "1 logement suivi H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 100
+          },
+          "expected": 66000,
+          "desc": "100 logts H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA2-1 ATEE BAR-SE-106",
@@ -547,13 +1763,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par opération de désembouage hydraulique individuelle (maison/logement).",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre d'opérations de désembouage", "type": "number", "default": 1}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre d'opérations de désembouage",
+          "type": "number",
+          "default": 1,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 11800, "H2": 9700, "H3": 6900, "DOM": 4600},
+      "official_table": {
+        "H1": 11800,
+        "H2": 9700,
+        "H3": 6900,
+        "DOM": 4600
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 1}, "expected": 11800, "desc": "1 désembouage H1"},
-        {"smart": {"zone": "H2", "qty": 2}, "expected": 19400, "desc": "2 opérations H2"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 1
+          },
+          "expected": 11800,
+          "desc": "1 désembouage H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 2
+          },
+          "expected": 19400,
+          "desc": "2 opérations H2"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA2-1 ATEE BAR-SE-108",
@@ -564,13 +1817,50 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par point d'eau équipé d'un système hydro-économe (mousseur, douchette, mitigeur thermostatique). Indépendant de la zone.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["H1", "H2", "H3", "DOM"], "default": "H2"},
-        {"id": "qty", "label": "Nombre de points d'eau équipés", "type": "number", "default": 5}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "H1",
+            "H2",
+            "H3",
+            "DOM"
+          ],
+          "default": "H2",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Nombre de points d'eau équipés",
+          "type": "number",
+          "default": 5,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 920, "H2": 920, "H3": 920, "DOM": 920},
+      "official_table": {
+        "H1": 920,
+        "H2": 920,
+        "H3": 920,
+        "DOM": 920
+      },
       "test_cases": [
-        {"smart": {"zone": "H1", "qty": 5}, "expected": 4600, "desc": "5 points d'eau H1"},
-        {"smart": {"zone": "H2", "qty": 10}, "expected": 9200, "desc": "10 points d'eau"}
+        {
+          "smart": {
+            "zone": "H1",
+            "qty": 5
+          },
+          "expected": 4600,
+          "desc": "5 points d'eau H1"
+        },
+        {
+          "smart": {
+            "zone": "H2",
+            "qty": 10
+          },
+          "expected": 9200,
+          "desc": "10 points d'eau"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA4-1 ATEE BAR-EQ-112",
@@ -581,13 +1871,47 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² isolé en combles/toitures DOM uniquement. R ≥ 1,5 m².K/W.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["DOM"], "default": "DOM"},
-        {"id": "qty", "label": "Surface isolée (m²)", "type": "number", "default": 100}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "DOM"
+          ],
+          "default": "DOM",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface isolée (m²)",
+          "type": "number",
+          "default": 100,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 0, "H2": 0, "H3": 0, "DOM": 600},
+      "official_table": {
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 600
+      },
       "test_cases": [
-        {"smart": {"zone": "DOM", "qty": 100}, "expected": 60000, "desc": "100 m² combles DOM"},
-        {"smart": {"zone": "DOM", "qty": 200}, "expected": 120000, "desc": "200 m² DOM"}
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 100
+          },
+          "expected": 60000,
+          "desc": "100 m² combles DOM"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 200
+          },
+          "expected": 120000,
+          "desc": "200 m² DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA20-1 ATEE BAR-EN-106",
@@ -598,13 +1922,47 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² isolé en murs DOM uniquement. R ≥ 0,5 m².K/W.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["DOM"], "default": "DOM"},
-        {"id": "qty", "label": "Surface murs isolés (m²)", "type": "number", "default": 50}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "DOM"
+          ],
+          "default": "DOM",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface murs isolés (m²)",
+          "type": "number",
+          "default": 50,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 0, "H2": 0, "H3": 0, "DOM": 590},
+      "official_table": {
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 590
+      },
       "test_cases": [
-        {"smart": {"zone": "DOM", "qty": 50}, "expected": 29500, "desc": "50 m² murs DOM"},
-        {"smart": {"zone": "DOM", "qty": 100}, "expected": 59000, "desc": "100 m² DOM"}
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 50
+          },
+          "expected": 29500,
+          "desc": "50 m² murs DOM"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 100
+          },
+          "expected": 59000,
+          "desc": "100 m² DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA15-1 ATEE BAR-EN-107",
@@ -615,13 +1973,47 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² de toiture protégée (peinture réflective ou pare-soleil) DOM uniquement.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["DOM"], "default": "DOM"},
-        {"id": "qty", "label": "Surface toiture protégée (m²)", "type": "number", "default": 100}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "DOM"
+          ],
+          "default": "DOM",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface toiture protégée (m²)",
+          "type": "number",
+          "default": 100,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 0, "H2": 0, "H3": 0, "DOM": 400},
+      "official_table": {
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 400
+      },
       "test_cases": [
-        {"smart": {"zone": "DOM", "qty": 100}, "expected": 40000, "desc": "100 m² toiture DOM"},
-        {"smart": {"zone": "DOM", "qty": 200}, "expected": 80000, "desc": "200 m² DOM"}
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 100
+          },
+          "expected": 40000,
+          "desc": "100 m² toiture DOM"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 200
+          },
+          "expected": 80000,
+          "desc": "200 m² DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA9-1 ATEE BAR-EN-109",
@@ -632,13 +2024,47 @@
       "model_type": "absolute_per_zone",
       "formula_summary": "Forfait par m² de capteurs solaires thermiques pour ECS collectif DOM uniquement.",
       "inputs": [
-        {"id": "zone", "label": "Zone climatique", "type": "select", "options": ["DOM"], "default": "DOM"},
-        {"id": "qty", "label": "Surface capteurs (m²)", "type": "number", "default": 20}
+        {
+          "id": "zone",
+          "label": "Zone climatique",
+          "type": "select",
+          "options": [
+            "DOM"
+          ],
+          "default": "DOM",
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
+        },
+        {
+          "id": "qty",
+          "label": "Surface capteurs (m²)",
+          "type": "number",
+          "default": 20,
+          "hint": "Nombre d'équipements installés ou de logements concernés. Compter sur place ou demander au gestionnaire."
+        }
       ],
-      "official_table": {"H1": 0, "H2": 0, "H3": 0, "DOM": 5500},
+      "official_table": {
+        "H1": 0,
+        "H2": 0,
+        "H3": 0,
+        "DOM": 5500
+      },
       "test_cases": [
-        {"smart": {"zone": "DOM", "qty": 20}, "expected": 110000, "desc": "20 m² CESC DOM"},
-        {"smart": {"zone": "DOM", "qty": 50}, "expected": 275000, "desc": "50 m² DOM"}
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 20
+          },
+          "expected": 110000,
+          "desc": "20 m² CESC DOM"
+        },
+        {
+          "smart": {
+            "zone": "DOM",
+            "qty": 50
+          },
+          "expected": 275000,
+          "desc": "50 m² DOM"
+        }
       ],
       "difficulty": "facile",
       "pdf_source": "vA12-1 ATEE BAR-TH-135",

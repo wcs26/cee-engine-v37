@@ -43,7 +43,8 @@
           "type": "number",
           "unit": "h",
           "default": 4500,
-          "min": 100
+          "min": 100,
+          "hint": "Nombre d'heures par an où la chaleur récupérée est utilisée. 4500h = fonctionnement standard (18h/jour, 250 jours)."
         },
         {
           "id": "P_recuperee",
@@ -73,7 +74,8 @@
           "label": "Puissance électrique groupe froid (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "deltaT",
@@ -82,7 +84,8 @@
           "unit": "°C",
           "default": 4,
           "min": 1,
-          "max": 10
+          "max": 10,
+          "hint": "De combien on augmente la température de l'eau glacée (ex: passer de 7°C à 11°C = +4°C). L'exploitant technique le sait."
         }
       ]
     },
@@ -97,14 +100,16 @@
           "type": "number",
           "unit": "kWh/an",
           "min": 10000,
-          "max": 12000000
+          "max": 12000000,
+          "hint": "Chaleur totale produite par la chaudière biomasse sur l'année. Sur la facture de bois/pellets ou le compteur de chaleur."
         },
         {
           "id": "P_kW",
           "label": "Puissance chaudière biomasse (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 50
+          "min": 50,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         }
       ]
     },
@@ -124,7 +129,8 @@
           "label": "Puissance froid souscrite au réseau (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 10
+          "min": 10,
+          "hint": "Puissance souscrite au réseau de froid = sur le contrat d'abonnement au réseau. Demander au gestionnaire du bâtiment."
         }
       ]
     },
@@ -138,7 +144,8 @@
           "label": "Puissance compresseurs (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "application_135",
@@ -148,7 +155,8 @@
             "refrigeration",
             "climatisation_hors_dc",
             "climatisation_dc"
-          ]
+          ],
+          "hint": "Réfrigération = chambres froides. Climatisation hors DC = bureaux/commerces. Climatisation DC = data center."
         }
       ]
     },
@@ -162,7 +170,8 @@
           "label": "Puissance compresseurs (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "application_145",
@@ -171,7 +180,8 @@
           "options": [
             "refrigeration_hors_confort",
             "climatisation_confort_local"
-          ]
+          ],
+          "hint": "Réfrigération = chambres froides, process froid. Climatisation confort = clim des locaux."
         }
       ]
     },
@@ -185,14 +195,16 @@
           "label": "Puissance par groupe électrogène (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 800
+          "min": 800,
+          "hint": "Plaque signalétique sur le groupe électrogène. Chercher « Puissance nominale » en kW. Concerne uniquement data centers et hôpitaux."
         },
         {
           "id": "N_groupes",
           "label": "Nombre de groupes électrogènes",
           "type": "number",
           "default": 1,
-          "min": 1
+          "min": 1,
+          "hint": "Compter les groupes électrogènes (gros moteurs diesel de secours, souvent en sous-sol ou sur le toit)."
         }
       ]
     },
@@ -232,7 +244,8 @@
           "label": "Puissance compresseurs (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "application_134",
@@ -242,7 +255,8 @@
             "climatisation_confort_hors_dc",
             "climatisation_dc",
             "refrigeration_hors_confort"
-          ]
+          ],
+          "hint": "Réfrigération = chambres froides, vitrines frigo. Climatisation confort = clim des bureaux. Climatisation DC = refroidissement data center."
         },
         {
           "id": "condensation_134",
@@ -267,7 +281,8 @@
           "label": "Puissance compresseurs (kW)",
           "type": "number",
           "unit": "kW",
-          "min": 5
+          "min": 5,
+          "hint": "Plaque signalétique sur l'équipement : chercher « P » ou « Puissance nominale » en kW. Le contrat de maintenance a aussi cette info."
         },
         {
           "id": "T_consigne_156",
@@ -277,7 +292,8 @@
             "15_18C",
             "18_20C"
           ],
-          "default": "18_20C"
+          "default": "18_20C",
+          "hint": "Température du réseau d'eau glacée. 15-18°C = réseau haute température. 18-20°C = réseau tiède. L'exploitant technique a cette info."
         },
         {
           "id": "secteur_156",
@@ -287,7 +303,8 @@
             "climatisation_hors_dc",
             "climatisation_dc"
           ],
-          "default": "climatisation_hors_dc"
+          "default": "climatisation_hors_dc",
+          "hint": "Climatisation hors DC = bureaux, commerces, hôtels. Climatisation DC = data center (prime ×4.5)."
         }
       ]
     },
@@ -340,7 +357,8 @@
             "chauffage_seul",
             "chauffage_ecs"
           ],
-          "default": "chauffage_seul"
+          "default": "chauffage_seul",
+          "hint": "Chauffage seul = le réseau de chaleur ne fournit que le chauffage. Chauffage + ECS = il fournit aussi l'eau chaude sanitaire."
         },
         {
           "id": "puiss_127",
@@ -350,7 +368,8 @@
             "inf_400kW",
             "sup_400kW"
           ],
-          "default": "inf_400kW"
+          "default": "inf_400kW",
+          "hint": "Puissance souscrite auprès du réseau de chaleur. Sur le contrat d'abonnement. < 400 kW = petit bâtiment, > 400 kW = gros."
         }
       ]
     },
@@ -414,13 +433,15 @@
             "terrain_camping",
             "salon_coiffure"
           ],
-          "default": "hotellerie"
+          "default": "hotellerie",
+          "hint": "Type de bâtiment où sont récupérées les eaux grises (eaux usées des douches/lavabos)."
         },
         {
           "id": "N_154",
           "label": "Nombre d'unités (chambres/douches/salons)",
           "type": "number",
-          "min": 1
+          "min": 1,
+          "hint": "Nombre de chambres d'hôtel, douches sportives, ou salons de coiffure équipés du récupérateur."
         },
         {
           "id": "epsilon_154",
@@ -439,7 +460,8 @@
             "egaux",
             "inegaux"
           ],
-          "default": "egaux"
+          "default": "egaux",
+          "hint": "Débits égaux = même débit d'eau chaude et d'eau froide dans l'échangeur. Inégaux = débits différents. L'installateur le précise."
         }
       ]
     },
@@ -569,7 +591,8 @@
           "label": "Surface d'isolant posée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -579,7 +602,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         },
         {
           "id": "type_pose",
@@ -603,7 +627,8 @@
           "label": "Surface d'isolant posée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -613,7 +638,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -627,7 +653,8 @@
           "label": "Surface d'isolant posée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -637,7 +664,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -651,7 +679,8 @@
           "label": "Surface fenêtre/porte-fenêtre (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 0.5
+          "min": 0.5,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -661,7 +690,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -675,7 +705,8 @@
           "label": "Surface isolant (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -685,7 +716,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -699,7 +731,8 @@
           "label": "Surface fermeture isolante (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 0.5
+          "min": 0.5,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "zone",
@@ -709,7 +742,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -723,7 +757,8 @@
           "label": "Surface toiture protégée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 5
+          "min": 5,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         },
         {
           "id": "type_logement",
@@ -732,7 +767,8 @@
           "options": [
             "maison_individuelle",
             "batiment_collectif"
-          ]
+          ],
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
         }
       ]
     },
@@ -745,7 +781,8 @@
           "id": "N_appartements",
           "label": "Nombre d'appartements",
           "type": "number",
-          "min": 2
+          "min": 2,
+          "hint": "Nombre de logements raccordés au réseau de chauffage collectif. Demander au syndic."
         },
         {
           "id": "zone",
@@ -755,7 +792,8 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         }
       ]
     },
@@ -772,14 +810,16 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         },
         {
           "id": "N_appareils",
           "label": "Nombre d'appareils",
           "type": "number",
           "min": 1,
-          "default": 1
+          "default": 1,
+          "hint": "Nombre de poêles/inserts bois installés. Compter les appareils."
         }
       ]
     },
@@ -796,14 +836,16 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         },
         {
           "id": "N_chaudieres",
           "label": "Nombre de chaudières",
           "type": "number",
           "min": 1,
-          "default": 1
+          "default": 1,
+          "hint": "Nombre de chaudières à remplacer. Compter les appareils en chaufferie ou dans chaque logement."
         }
       ]
     },
@@ -820,14 +862,16 @@
             "H1",
             "H2",
             "H3"
-          ]
+          ],
+          "hint": "Déterminée automatiquement par le code postal. H1 = Nord/Est (froid), H2 = Ouest/Centre, H3 = Méditerranée (doux), DOM = Outre-mer."
         },
         {
           "id": "N_SSC",
           "label": "Nombre de SSC",
           "type": "number",
           "min": 1,
-          "default": 1
+          "default": 1,
+          "hint": "SSC = Système Solaire Combiné (panneaux solaires thermiques pour chauffage + eau chaude). Compter les installations."
         }
       ]
     },
@@ -843,14 +887,16 @@
           "options": [
             "maison_individuelle",
             "appartement"
-          ]
+          ],
+          "hint": "Maison = habitation individuelle avec toit propre. Appartement = logement dans un immeuble collectif."
         },
         {
           "id": "N_CET",
           "label": "Nombre CET",
           "type": "number",
           "min": 1,
-          "default": 1
+          "default": 1,
+          "hint": "CET = Chauffe-Eau Thermodynamique = ballon d'eau chaude avec petite pompe à chaleur intégrée. Compter les ballons."
         }
       ]
     },
@@ -870,14 +916,16 @@
             "commerces",
             "hotellerie_restauration",
             "autres"
-          ]
+          ],
+          "hint": "Secteur d'activité du bâtiment raccordé au réseau de chaleur."
         },
         {
           "id": "surface_m2_127",
           "label": "Surface chauffée (m²)",
           "type": "number",
           "unit": "m²",
-          "min": 50
+          "min": 50,
+          "hint": "Surface totale chauffée par la chaufferie raccordée au réseau. Sur le DPE ou le contrat de chauffage."
         }
       ]
     },
@@ -891,7 +939,8 @@
           "label": "Nombre d'appartements raccordés",
           "type": "number",
           "unit": "appartement",
-          "min": 1
+          "min": 1,
+          "hint": "Surface réellement traitée par les travaux (pas la surface totale du bâtiment). Sur le devis de l'entreprise ou mesurer sur place."
         }
       ]
     },
@@ -906,7 +955,8 @@
           "type": "number",
           "unit": "kWh/an",
           "min": 1000,
-          "max": 11999999
+          "max": 11999999,
+          "hint": "Chaleur récupérée et injectée dans le réseau sur l'année. Sur le compteur de chaleur ou le rapport d'exploitation."
         }
       ]
     },
@@ -920,7 +970,8 @@
           "label": "Puissance éclairage régulée (W)",
           "type": "number",
           "unit": "W",
-          "min": 100
+          "min": 100,
+          "hint": "Puissance totale de l'éclairage extérieur régulé en watts. Additionner les puissances de chaque luminaire équipé."
         }
       ]
     },
@@ -934,7 +985,8 @@
           "label": "Nombre luminaires LED rééquipés",
           "type": "number",
           "unit": "luminaire",
-          "min": 1
+          "min": 1,
+          "hint": "Compter les luminaires (lampadaires, projecteurs) remplacés par des LED. Chaque point lumineux = 1 luminaire."
         },
         {
           "id": "mode_gestion",
@@ -944,7 +996,8 @@
             "gradation_seule",
             "gradation_et_detection_presence"
           ],
-          "default": "gradation_et_detection_presence"
+          "default": "gradation_et_detection_presence",
+          "hint": "Gradation = les luminaires LED varient d'intensité selon l'heure. + Détection présence = s'allument quand quelqu'un passe (meilleure prime)."
         }
       ]
     }
