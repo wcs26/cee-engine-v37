@@ -1,3 +1,7 @@
 # CEE Engine V37 — dependencies de dev/test
 pytest>=7.4
 pytest-timeout>=2.2
+# Outils CI (installes a la volee dans ci.yml → ajoutes ici pour reproductibilite locale)
+coverage>=7.4
+bandit>=1.7
+safety>=3.0

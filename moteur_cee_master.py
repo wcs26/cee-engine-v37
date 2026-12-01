@@ -47,13 +47,29 @@ FOST_MAP = {
 
 _ENGINE_DIR = os.path.dirname(__file__)
 
+# Cache mtime-aware : evite de re-parser fiches.json (248 Ko) a chaque appel
+# (load_fiches() est appele 8x dans api.py). Le cache est invalide si le fichier
+# change sur disque (ex. apres un scrape ADEME). ⚠️ Les objets renvoyes sont
+# PARTAGES : les appelants doivent les traiter en lecture seule (verifie 01/12/2026 :
+# tous les appelants font des comprehensions/iterations, aucune mutation en place).
+_JSON_CACHE = {}
+
 
 def _load_json(filename):
     path = os.path.join(_ENGINE_DIR, filename)
     if not os.path.exists(path):
         return {}
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        mtime = None
+    cached = _JSON_CACHE.get(path)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
     with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    _JSON_CACHE[path] = (mtime, data)
+    return data
 
 
 def load_fiches():
